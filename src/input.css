@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@source "../**/*.html";
+
+@theme {
+  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-paper: #f4f2ed;
+  --color-mist: #ece9e1;
+  --color-line: #d6d2c8;
+  --color-ink: #111820;
+  --color-steel: #25313d;
+  --color-signal: #cf4a2f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+  }
+
+  ::selection {
+    @apply bg-signal/20 text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-3 outline-signal;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .label {
+    @apply font-mono text-[11px] font-medium uppercase tracking-[0.18em];
+  }
+
+  .skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-signal focus:px-4 focus:py-2 focus:text-white;
+  }
+
+  .btn-signal {
+    @apply inline-flex items-center justify-center gap-2 bg-signal px-6 py-3.5 text-sm font-semibold text-white transition duration-200 hover:bg-[#b84028] active:translate-y-px;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-current px-6 py-3.5 text-sm font-semibold transition duration-200 hover:bg-current/10 active:translate-y-px;
+  }
+
+  .text-link {
+    @apply inline-flex items-center gap-2 text-sm font-semibold underline decoration-line underline-offset-4 transition-colors hover:decoration-signal;
+  }
+
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .doc {
+    @apply max-w-3xl text-[1.05rem] leading-[1.75] text-ink/75;
+  }
+
+  .doc h1 {
+    @apply mb-4 font-display text-5xl font-semibold tracking-[-0.04em] text-ink sm:text-6xl;
+  }
+
+  .doc h2 {
+    @apply mb-4 mt-14 font-display text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl;
+  }
+
+  .doc h3 {
+    @apply mb-3 mt-11 font-display text-xl font-semibold tracking-[-0.02em] text-ink;
+  }
+
+  .doc p {
+    @apply mb-5;
+  }
+
+  .doc a {
+    @apply text-signal underline underline-offset-4;
+  }
+
+  .doc ul {
+    @apply mb-6 list-disc space-y-2 pl-6 marker:text-signal;
+  }
+
+  .doc ol {
+    @apply mb-6 list-decimal space-y-2 pl-6 marker:font-mono marker:text-signal;
+  }
+
+  .doc hr {
+    @apply my-12 border-line;
+  }
+
+  .doc strong {
+    @apply font-semibold text-ink;
+  }
+
+  .doc table {
+    @apply my-8 w-full border-collapse border border-line text-sm;
+  }
+
+  .doc th {
+    @apply border border-line bg-mist px-4 py-3 text-left font-mono text-[11px] uppercase tracking-wider text-ink;
+  }
+
+  .doc td {
+    @apply border border-line px-4 py-3 align-top;
+  }
+
+  .doc .muted {
+    @apply font-mono text-xs uppercase tracking-widest text-ink/45;
+  }
+}

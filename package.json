@@ -1,0 +1,14 @@
+{
+  "name": "candibly-site",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "build:css": "tailwindcss -i ./src/input.css -o ./assets/tailwind.css --minify",
+    "build:pages": "python3 tools/build_pages.py",
+    "build": "npm run build:pages && npm run build:css"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

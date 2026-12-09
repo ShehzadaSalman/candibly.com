@@ -1,2403 +1,454 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5CXY9WGXW"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-N5CXY9WGXW');</script>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-    <title>Candibly | AI Receptionist for HVAC, Plumbing & Electrical Teams</title>
-    <meta name="description"
-        content="Candibly is the AI receptionist platform for US home service businesses. Capture missed calls, book more jobs, and streamline scheduling 24/7." />
-    <meta name="robots" content="index,follow" />
-    <link rel="canonical" href="https://www.candibly.online/" />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.candibly.online/" />
-    <meta property="og:title" content="Candibly | AI Receptionist for HVAC, Plumbing & Electrical Teams" />
-    <meta property="og:description"
-        content="Professional AI receptionist built for US trade businesses. Candibly captures missed calls, generates qualified leads, and books jobs 24/7." />
-    <meta property="og:image" content="https://www.candibly.online/images/full-image.png" />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload"
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lato:wght@300;400;700&display=swap"
-        as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lato:wght@300;400;700&display=swap"
-            rel="stylesheet" />
-    </noscript>
-    <script defer src="https://cloud.umami.is/script.js"
-        data-website-id="67b778ca-65dd-44af-b478-767d3ff4fb06"></script>
-    <style>
-        :root {
-            --navy: #0d1f35;
-            --navy2: #162d4a;
-            --red: #d62d20;
-            --red2: #b52318;
-            --gold: #f0a500;
-            --light: #f5f7fa;
-            --white: #ffffff;
-            --text: #2d3748;
-            --muted: #64748b;
-            --border: #dde3ec;
-            --radius: 6px;
-            --shadow: 0 4px 24px rgba(13, 31, 53, 0.10);
-            --shadow-lg: 0 12px 48px rgba(13, 31, 53, 0.16);
-        }
-
-        *,
-        *::before,
-        *::after {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Lato', sans-serif;
-            background: var(--white);
-            color: var(--text);
-            line-height: 1.65;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        h1,
-        h2,
-        h3,
-        h4,
-        h5 {
-            font-family: 'Barlow Condensed', sans-serif;
-            text-transform: uppercase;
-            letter-spacing: 0.01em;
-            line-height: 1.05;
-            color: var(--navy);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        img {
-            display: block;
-            max-width: 100%;
-        }
-
-        ul {
-            list-style: none;
-        }
-
-        .container {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 0 24px;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            text-transform: uppercase;
-            padding: 14px 32px;
-            border-radius: var(--radius);
-            cursor: pointer;
-            transition: all .2s ease;
-            border: 2px solid transparent;
-            white-space: nowrap;
-        }
-
-        .btn-red {
-            background: var(--red);
-            color: var(--white);
-            border-color: var(--red);
-            box-shadow: 0 6px 20px rgba(214, 45, 32, .30);
-        }
-
-        .btn-red:hover {
-            background: var(--red2);
-            border-color: var(--red2);
-            transform: translateY(-2px);
-            box-shadow: 0 10px 28px rgba(214, 45, 32, .38);
-        }
-
-        .btn-white {
-            background: var(--white);
-            color: var(--navy);
-            border-color: var(--white);
-        }
-
-        .btn-white:hover {
-            background: var(--light);
-        }
-
-        .btn-outline-navy {
-            background: transparent;
-            color: var(--navy);
-            border-color: var(--navy);
-        }
-
-        .btn-outline-navy:hover {
-            background: var(--navy);
-            color: var(--white);
-        }
-
-        .btn-lg {
-            padding: 17px 40px;
-            font-size: 19px;
-        }
-
-        .btn-sm {
-            padding: 10px 22px;
-            font-size: 14px;
-        }
-
-        .eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: var(--red);
-            margin-bottom: 14px;
-        }
-
-        .eyebrow::before {
-            content: '';
-            display: block;
-            width: 28px;
-            height: 3px;
-            background: var(--red);
-            border-radius: 2px;
-            flex-shrink: 0;
-        }
-
-        .topbar {
-            background: var(--navy);
-            padding: 9px 0;
-        }
-
-        .topbar p {
-            font-size: 13px;
-            color: rgba(255, 255, 255, .7);
-            font-weight: 400;
-            letter-spacing: .02em;
-        }
-
-        .topbar strong {
-            color: var(--gold);
-        }
-
-        .header {
-            background: var(--white);
-            border-bottom: 1px solid var(--border);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            box-shadow: 0 2px 12px rgba(13, 31, 53, .07);
-        }
-
-        .header-inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 0;
-        }
-
-        .header-logo img {
-            height: 46px;
-            width: auto;
-        }
-
-        .header-phone-mobile {
-            display: none;
-            align-items: center;
-            gap: 8px;
-            margin-top: 8px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            letter-spacing: .03em;
-            color: var(--navy);
-        }
-
-        .header-phone-mobile i {
-            color: var(--red);
-            font-size: 15px;
-        }
-
-        .header-cta-wrap {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .header-phone {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: .04em;
-            color: var(--navy);
-        }
-
-        .header-phone i {
-            color: var(--red);
-            font-size: 16px;
-        }
-
-        .hero {
-            background: var(--navy);
-            position: relative;
-            overflow: hidden;
-            padding: 80px 0 0;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: url('https://images.unsplash.com/photo-1615856210162-9ae33390b1a2?q=80&w=1771&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D');
-            opacity: .2;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 60px;
-            align-items: start;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-content {
-            padding-bottom: 24px;
-        }
-
-        .hero-eyebrow {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(240, 165, 0, .15);
-            border: 1px solid rgba(240, 165, 0, .4);
-            border-radius: 4px;
-            padding: 6px 14px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: .1em;
-            text-transform: uppercase;
-            color: var(--gold);
-            margin-bottom: 20px;
-        }
-
-        .hero h1 {
-            font-size: clamp(44px, 5.5vw, 72px);
-            color: var(--white);
-            margin-bottom: 22px;
-            line-height: 1.0;
-        }
-
-        .hero h1 span {
-            color: var(--red);
-        }
-
-        .hero-sub {
-            font-size: 18px;
-            color: rgba(255, 255, 255, .72);
-            font-weight: 300;
-            line-height: 1.7;
-            margin-bottom: 36px;
-            max-width: 480px;
-        }
-
-        .hero-btns {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-            margin-bottom: 40px;
-        }
-
-        .hero-trust {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            padding-top: 28px;
-            border-top: 1px solid rgba(255, 255, 255, .12);
-        }
-
-        .hero-trust-stars {
-            color: var(--gold);
-            font-size: 14px;
-            letter-spacing: 2px;
-        }
-
-        .hero-trust p {
-            font-size: 13px;
-            color: rgba(255, 255, 255, .55);
-        }
-
-        .hero-trust strong {
-            color: rgba(255, 255, 255, .85);
-        }
-
-        .hero-card {
-            background: var(--white);
-            border-radius: 12px;
-            padding: 28px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
-            align-self: center;
-            margin-bottom: 0;
-            position: relative;
-            min-height: 302px;
-        }
-
-        .hero-card::before {
-            content: 'LIVE DEMO';
-            position: absolute;
-            top: -14px;
-            left: 28px;
-            background: var(--red);
-            color: white;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .1em;
-            padding: 4px 12px;
-            border-radius: 4px;
-        }
-
-        .audio-head {
-            display: flex;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-
-        .audio-avatar {
-            width: 52px;
-            height: 52px;
-            border-radius: 50%;
-            overflow: hidden;
-            background: var(--light);
-            flex-shrink: 0;
-            border: 3px solid var(--border);
-        }
-
-        .audio-avatar img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .audio-name {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .audio-role {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 2px;
-        }
-
-        .live-dot {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            font-size: 11px;
-            font-weight: 700;
-            color: #16a34a;
-            font-family: 'Barlow Condensed', sans-serif;
-            letter-spacing: .05em;
-            text-transform: uppercase;
-        }
-
-        .live-dot::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #16a34a;
-            animation: blink 1.4s ease-in-out infinite;
-        }
-
-        @keyframes blink {
-
-            0%,
-            100% {
-                opacity: 1
-            }
-
-            50% {
-                opacity: .3
-            }
-        }
-
-        .waveform {
-            display: flex;
-            align-items: center;
-            gap: 3px;
-            height: 44px;
-            margin-bottom: 16px;
-        }
-
-        .wv {
-            width: 4px;
-            border-radius: 4px;
-            background: var(--navy);
-            opacity: .2;
-            transition: height .1s;
-        }
-
-        .wv.active {
-            background: var(--red);
-            opacity: 1;
-            animation: wvanim 1.2s ease-in-out infinite;
-        }
-
-        @keyframes wvanim {
-
-            0%,
-            100% {
-                transform: scaleY(.3)
-            }
-
-            50% {
-                transform: scaleY(1)
-            }
-        }
-
-        .audio-controls {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 16px;
-        }
-
-        .play-btn {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--navy);
-            color: white;
-            border: none;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 14px;
-            flex-shrink: 0;
-            transition: background .2s, transform .2s;
-        }
-
-        .play-btn:hover {
-            background: var(--red);
-            transform: scale(1.05);
-        }
-
-        .track {
-            flex: 1;
-        }
-
-        .track-bar {
-            background: var(--border);
-            border-radius: 4px;
-            height: 5px;
-            margin-bottom: 6px;
-            cursor: pointer;
-        }
-
-        .track-fill {
-            background: var(--red);
-            border-radius: 4px;
-            height: 5px;
-            width: 0%;
-            transition: width .1s linear;
-        }
-
-        .track-times {
-            display: flex;
-            justify-content: space-between;
-            font-size: 11px;
-            color: var(--muted);
-        }
-
-        .audio-note {
-            background: var(--light);
-            border-radius: 6px;
-            padding: 10px 14px;
-            font-size: 13px;
-            color: var(--muted);
-            border-left: 3px solid var(--red);
-        }
-
-        .audio-note strong {
-            color: var(--navy);
-        }
-
-        .trades-strip {
-            background: var(--red);
-            padding: 14px 0;
-            overflow: hidden;
-        }
-
-        .trades-inner {
-            display: flex;
-            align-items: center;
-            white-space: nowrap;
-            animation: ticker 22s linear infinite;
-        }
-
-        @keyframes ticker {
-            0% {
-                transform: translateX(0)
-            }
-
-            100% {
-                transform: translateX(-50%)
-            }
-        }
-
-        .trade-item {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0 28px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 16px;
-            font-weight: 700;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: white;
-        }
-
-        .trade-item i {
-            font-size: 12px;
-            opacity: .7;
-        }
-
-        .section {
-            padding: 88px 0;
-        }
-
-        .section-light {
-            background: var(--light);
-        }
-
-        .section-navy {
-            background: var(--navy);
-        }
-
-        .section-head {
-            margin-bottom: 52px;
-        }
-
-        .section-head.center {
-            text-align: center;
-        }
-
-        .section-head h2 {
-            font-size: clamp(34px, 4vw, 52px);
-            margin-bottom: 16px;
-        }
-
-        .section-head p {
-            font-size: 17px;
-            color: var(--muted);
-            max-width: 580px;
-            font-weight: 300;
-            line-height: 1.7;
-        }
-
-        .section-head.center p {
-            margin: 0 auto;
-        }
-
-        .section-navy .section-head h2 {
-            color: var(--white);
-        }
-
-        .section-navy .section-head p {
-            color: rgba(255, 255, 255, .6);
-        }
-
-        .section-navy .eyebrow {
-            color: var(--gold);
-        }
-
-        .section-navy .eyebrow::before {
-            background: var(--gold);
-        }
-
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2px;
-            background: var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-        }
-
-        .step-card {
-            background: var(--white);
-            padding: 36px 32px;
-            position: relative;
-            transition: background .2s;
-        }
-
-        .step-card:hover {
-            background: #fafbfd;
-        }
-
-        .step-num {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 72px;
-            font-weight: 800;
-            line-height: 1;
-            color: var(--light);
-            margin-bottom: 16px;
-            letter-spacing: -2px;
-        }
-
-        .step-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 8px;
-            background: var(--navy);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 20px;
-            margin-bottom: 20px;
-        }
-
-        .step-card h4 {
-            font-size: 22px;
-            margin-bottom: 12px;
-            color: var(--navy);
-        }
-
-        .step-card p {
-            font-size: 15px;
-            color: var(--muted);
-            line-height: 1.65;
-        }
-
-        .step-accent {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 4px;
-            height: 100%;
-            background: var(--red);
-            opacity: 0;
-            transition: opacity .2s;
-        }
-
-        .step-card:hover .step-accent {
-            opacity: 1;
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2px;
-            background: var(--border);
-            border-radius: 10px;
-            overflow: hidden;
-            margin-bottom: 60px;
-        }
-
-        .stat-card {
-            background: var(--white);
-            padding: 40px 32px;
-            text-align: center;
-        }
-
-        .stat-icon {
-            width: 48px;
-            height: 48px;
-            background: #fff0ee;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--red);
-            font-size: 18px;
-            margin: 0 auto 18px;
-        }
-
-        .stat-num {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 80px;
-            font-weight: 800;
-            line-height: 1;
-            letter-spacing: -3px;
-            color: var(--navy);
-            margin-bottom: 12px;
-        }
-
-        .stat-num span {
-            color: var(--red);
-        }
-
-        .stat-card p {
-            font-size: 15px;
-            color: var(--muted);
-            max-width: 200px;
-            margin: 0 auto;
-            line-height: 1.5;
-        }
-
-        .why-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-
-        .why-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 30px;
-            display: flex;
-            gap: 20px;
-            transition: box-shadow .2s, border-color .2s;
-        }
-
-        .why-card:hover {
-            box-shadow: var(--shadow);
-            border-color: #b8c4d3;
-        }
-
-        .why-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 8px;
-            background: var(--navy);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            flex-shrink: 0;
-        }
-
-        .why-card h4 {
-            font-size: 20px;
-            color: var(--navy);
-            margin-bottom: 8px;
-        }
-
-        .why-card p {
-            font-size: 14px;
-            color: var(--muted);
-            line-height: 1.65;
-        }
-
-        .intake-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: center;
-        }
-
-        .intake-left h2 {
-            font-size: clamp(32px, 4vw, 50px);
-            margin-bottom: 18px;
-        }
-
-        .intake-left p {
-            font-size: 16px;
-            color: var(--muted);
-            line-height: 1.7;
-            margin-bottom: 28px;
-        }
-
-        .intake-badge {
-            background: var(--navy);
-            color: white;
-            border-radius: 8px;
-            padding: 20px 24px;
-            display: flex;
-            align-items: flex-start;
-            gap: 14px;
-        }
-
-        .intake-badge i {
-            font-size: 20px;
-            color: var(--gold);
-            margin-top: 2px;
-            flex-shrink: 0;
-        }
-
-        .intake-badge p {
-            font-size: 14px;
-            color: rgba(255, 255, 255, .78);
-            margin: 0;
-            line-height: 1.55;
-        }
-
-        .intake-badge strong {
-            color: white;
-            display: block;
-            margin-bottom: 4px;
-            font-size: 15px;
-        }
-
-        .intake-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .intake-item {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 16px 18px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
-            transition: border-color .2s, box-shadow .2s;
-        }
-
-        .intake-item:hover {
-            border-color: var(--navy);
-            box-shadow: 0 4px 12px rgba(13, 31, 53, .08);
-        }
-
-        .intake-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--red);
-            flex-shrink: 0;
-            margin-top: 5px;
-        }
-
-        .intake-item strong {
-            display: block;
-            font-size: 13px;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-weight: 700;
-            letter-spacing: .04em;
-            text-transform: uppercase;
-            color: var(--navy);
-            margin-bottom: 2px;
-        }
-
-        .intake-item span {
-            font-size: 12px;
-            color: var(--muted);
-            line-height: 1.4;
-        }
-
-        .apps-wrap {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;
-            margin-bottom: 52px;
-        }
-
-        .app-chip {
-            width: 120px;
-            height: 120px;
-            border-radius: 50%;
-            background: var(--white);
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 14px rgba(13, 31, 53, .07);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            transition: transform .2s, box-shadow .2s;
-        }
-
-        .app-chip:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 24px rgba(13, 31, 53, .12);
-        }
-
-        .app-chip img {
-            width: 70%;
-            height: 70%;
-            object-fit: contain;
-            border-radius: 0;
-        }
-
-        .app-chip.round-image img {
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-        }
-
-        .testi-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 24px;
-        }
-
-        .testi-card {
-            background: var(--white);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 28px;
-            transition: box-shadow .25s, border-color .25s;
-        }
-
-        .testi-card:hover {
-            box-shadow: var(--shadow);
-            border-color: #b8c4d3;
-        }
-
-        .testi-stars {
-            color: var(--gold);
-            font-size: 13px;
-            letter-spacing: 2px;
-            margin-bottom: 14px;
-        }
-
-        .testi-card p {
-            font-size: 15px;
-            color: var(--text);
-            line-height: 1.7;
-            font-style: italic;
-            margin-bottom: 20px;
-        }
-
-        .testi-person {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .testi-person img {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            object-fit: cover;
-        }
-
-        .testi-name {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 17px;
-            font-weight: 700;
-            color: var(--navy);
-        }
-
-        .testi-role {
-            font-size: 12px;
-            color: var(--muted);
-            margin-top: 1px;
-        }
-
-        .faq-list {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
-        .faq-item {
-            border-bottom: 1px solid var(--border);
-        }
-
-        .faq-q {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 22px 0;
-            cursor: pointer;
-            user-select: none;
-        }
-
-        .faq-q h5 {
-            font-size: 18px;
-            color: var(--navy);
-            letter-spacing: .01em;
-        }
-
-        .faq-toggle {
-            width: 30px;
-            height: 30px;
-            border-radius: 50%;
-            background: var(--light);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
-            color: var(--navy);
-            flex-shrink: 0;
-            font-family: 'Barlow Condensed', sans-serif;
-            font-weight: 800;
-            transition: background .2s, transform .3s;
-        }
-
-        .faq-item.open .faq-toggle {
-            background: var(--red);
-            color: white;
-            transform: rotate(45deg);
-        }
-
-        .faq-a {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height .35s ease;
-        }
-
-        .faq-item.open .faq-a {
-            max-height: 300px;
-        }
-
-        .faq-a p {
-            padding: 0 0 22px;
-            font-size: 15px;
-            color: var(--muted);
-            line-height: 1.7;
-        }
-
-        /* ===== Promo Video Showcase ===== */
-        .video-showcase {
-            background: var(--navy);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .video-showcase::before {
-            content: '';
-            position: absolute;
-            top: -18%;
-            left: 50%;
-            width: 960px;
-            height: 960px;
-            max-width: 130%;
-            transform: translateX(-50%);
-            background: radial-gradient(circle, rgba(240, 165, 0, .10), transparent 62%);
-            pointer-events: none;
-        }
-
-        .video-showcase .container {
-            position: relative;
-            z-index: 1;
-        }
-
-        .video-showcase .section-head h2 {
-            color: var(--white);
-        }
-
-        .video-showcase .section-head p {
-            color: rgba(255, 255, 255, .62);
-        }
-
-        .video-showcase .eyebrow {
-            color: var(--gold);
-        }
-
-        .video-showcase .eyebrow::before {
-            background: var(--gold);
-        }
-
-        .video-frame {
-            position: relative;
-            max-width: 940px;
-            margin: 0 auto;
-            border-radius: 16px;
-            overflow: hidden;
-            aspect-ratio: 16 / 9;
-            background: #000;
-            border: 1px solid rgba(255, 255, 255, .10);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, .5), 0 0 0 1px rgba(240, 165, 0, .12);
-        }
-
-        .video-frame video {
-            width: 100%;
-            height: 100%;
-            display: block;
-            object-fit: cover;
-        }
-
-        .video-overlay {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 18px;
-            border: 0;
-            padding: 0;
-            cursor: pointer;
-            background: linear-gradient(180deg, rgba(13, 31, 53, .22), rgba(13, 31, 53, .72));
-            transition: opacity .4s ease, visibility .4s ease;
-            z-index: 2;
-        }
-
-        .video-overlay.is-hidden {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        .video-play {
-            width: 84px;
-            height: 84px;
-            border-radius: 50%;
-            background: var(--red);
-            display: grid;
-            place-items: center;
-            color: #fff;
-            box-shadow: 0 12px 36px rgba(214, 45, 32, .5);
-            transition: transform .25s ease, background .25s ease;
-            position: relative;
-        }
-
-        .video-play::after {
-            content: '';
-            position: absolute;
-            inset: -10px;
-            border-radius: 50%;
-            border: 2px solid rgba(255, 255, 255, .35);
-            animation: vpulse 2.2s ease-out infinite;
-        }
-
-        @keyframes vpulse {
-            0% {
-                transform: scale(.9);
-                opacity: .8;
-            }
-
-            100% {
-                transform: scale(1.45);
-                opacity: 0;
-            }
-        }
-
-        .video-play [data-feather] {
-            width: 30px;
-            height: 30px;
-            margin-left: 4px;
-        }
-
-        .video-overlay:hover .video-play {
-            transform: scale(1.08);
-            background: var(--red2);
-        }
-
-        .video-overlay-label {
-            font-family: 'Barlow Condensed', sans-serif;
-            font-size: 18px;
-            font-weight: 700;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: #fff;
-        }
-
-        .video-badge {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(13, 31, 53, .7);
-            -webkit-backdrop-filter: blur(6px);
-            backdrop-filter: blur(6px);
-            border: 1px solid rgba(255, 255, 255, .15);
-            color: #fff;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: .08em;
-            font-family: 'Barlow Condensed', sans-serif;
-            text-transform: uppercase;
-            padding: 6px 12px;
-            border-radius: 30px;
-            z-index: 3;
-            transition: opacity .4s ease;
-        }
-
-        .video-badge.is-hidden {
-            opacity: 0;
-        }
-
-        .video-badge-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: var(--red);
-            animation: vdot 1.6s infinite;
-        }
-
-        @keyframes vdot {
-            0% {
-                box-shadow: 0 0 0 0 rgba(214, 45, 32, .6);
-            }
-
-            70% {
-                box-shadow: 0 0 0 7px rgba(214, 45, 32, 0);
-            }
-
-            100% {
-                box-shadow: 0 0 0 0 rgba(214, 45, 32, 0);
-            }
-        }
-
-        .video-cta {
-            margin-top: 38px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 24px;
-        }
-
-        .video-points {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 14px 30px;
-        }
-
-        .video-points span {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            color: rgba(255, 255, 255, .82);
-            font-size: 15px;
-            font-weight: 600;
-        }
-
-        .video-points [data-feather] {
-            color: var(--gold);
-            width: 18px;
-            height: 18px;
-        }
-
-        .dark-section {
-            background: var(--navy);
-            padding: 88px 0;
-        }
-
-        .dark-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
-            align-items: center;
-        }
-
-        .dark-grid h2 {
-            color: white;
-            font-size: clamp(34px, 4vw, 54px);
-            margin-bottom: 18px;
-        }
-
-        .dark-grid p {
-            color: rgba(255, 255, 255, .65);
-            font-size: 16px;
-            line-height: 1.7;
-            margin-bottom: 32px;
-        }
-
-        .dark-imgs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .dark-imgs img {
-            border-radius: 10px;
-            width: 100%;
-            height: 180px;
-            object-fit: cover;
-        }
-
-        .footer {
-            background: #08192b;
-            padding: 48px 0 32px;
-        }
-
-        .footer-inner {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 40px;
-            padding-bottom: 32px;
-            border-bottom: 1px solid rgba(255, 255, 255, .1);
-            margin-bottom: 24px;
-        }
-
-        .footer-logo {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            background: var(--white);
-            border-radius: 10px;
-            padding: 10px 14px;
-            margin-bottom: 12px;
-        }
-
-        .footer-logo img {
-            height: 48px;
-            opacity: .95;
-        }
-
-        .footer-brand p {
-            font-size: 13px;
-            color: rgba(255, 255, 255, .4);
-            line-height: 1.6;
-            max-width: 240px;
-        }
-
-        .footer-links {
-            display: flex;
-            gap: 32px;
-            flex-wrap: wrap;
-        }
-
-        .footer-links a {
-            font-size: 13px;
-            color: rgba(255, 255, 255, .45);
-            transition: color .2s;
-        }
-
-        .footer-links a:hover {
-            color: rgba(255, 255, 255, .8);
-        }
-
-        .footer-copy {
-            font-size: 12px;
-            color: rgba(255, 255, 255, .3);
-        }
-
-        .exit-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(8, 25, 43, .78);
-            backdrop-filter: blur(3px);
-            z-index: 9999;
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .exit-overlay.open {
-            display: flex;
-        }
-
-        .exit-popup {
-            background: white;
-            border-radius: 12px;
-            padding: 44px 40px;
-            max-width: 500px;
-            width: 100%;
-            position: relative;
-            box-shadow: 0 24px 80px rgba(0, 0, 0, .4);
-        }
-
-        .exit-close {
-            position: absolute;
-            top: 16px;
-            right: 16px;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background: var(--light);
-            border: none;
-            color: var(--navy);
-            font-size: 18px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .exit-popup h3 {
-            font-size: 34px;
-            color: var(--navy);
-            margin-bottom: 10px;
-        }
-
-        .exit-popup p {
-            font-size: 15px;
-            color: var(--muted);
-            line-height: 1.65;
-            margin-bottom: 24px;
-        }
-
-        .exit-dismiss {
-            background: none;
-            border: none;
-            color: var(--muted);
-            font-size: 13px;
-            cursor: pointer;
-            margin-top: 12px;
-            display: block;
-        }
-
-        .exit-dismiss:hover {
-            color: var(--navy);
-        }
-
-        .scroll-top {
-            position: fixed;
-            bottom: 24px;
-            right: 24px;
-            z-index: 400;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            background: var(--navy);
-            color: white;
-            border: none;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            opacity: 0;
-            transform: translateY(10px);
-            transition: opacity .3s, transform .3s;
-            box-shadow: var(--shadow);
-        }
-
-        .scroll-top.show {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        .whatsapp-float {
-            position: fixed;
-            right: 0;
-            bottom: 84px;
-            z-index: 400;
-            width: 116px;
-            height: 116px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform .2s ease;
-        }
-
-        .whatsapp-float:hover {
-            transform: translateY(-2px);
-        }
-
-        .whatsapp-float img {
-            width: 62px;
-            height: 62px;
-            object-fit: contain;
-        }
-
-        /* Feather icon sizing */
-        [data-feather],
-        .feather {
-            display: inline-block;
-            vertical-align: middle;
-        }
-
-        .step-icon [data-feather],
-        .step-icon .feather,
-        .why-icon [data-feather],
-        .why-icon .feather,
-        .stat-icon [data-feather],
-        .stat-icon .feather,
-        .intake-badge [data-feather],
-        .intake-badge .feather {
-            width: 22px;
-            height: 22px;
-            stroke-width: 2;
-        }
-
-        .play-btn [data-feather],
-        .play-btn .feather {
-            width: 16px;
-            height: 16px;
-            stroke-width: 2.5;
-        }
-
-        .scroll-top [data-feather],
-        .scroll-top .feather {
-            width: 16px;
-            height: 16px;
-            stroke-width: 2.5;
-        }
-
-        .header-phone [data-feather],
-        .header-phone .feather,
-        .header-phone-mobile [data-feather],
-        .header-phone-mobile .feather {
-            width: 16px;
-            height: 16px;
-            stroke: var(--red);
-            stroke-width: 2.5;
-        }
-
-        .btn [data-feather],
-        .btn .feather {
-            width: 17px;
-            height: 17px;
-            stroke-width: 2.5;
-        }
-
-        .hero-eyebrow [data-feather],
-        .hero-eyebrow .feather {
-            width: 14px;
-            height: 14px;
-            stroke: var(--gold);
-            stroke-width: 2.5;
-        }
-
-        .audio-note [data-feather],
-        .audio-note .feather {
-            width: 15px;
-            height: 15px;
-            stroke: var(--red);
-            stroke-width: 2.5;
-        }
-
-        .trade-item [data-feather],
-        .trade-item .feather {
-            width: 10px;
-            height: 10px;
-            stroke: rgba(255, 255, 255, .7);
-            fill: rgba(255, 255, 255, .5);
-            stroke-width: 2;
-        }
-
-        .intake-badge [data-feather],
-        .intake-badge .feather {
-            stroke: var(--gold);
-        }
-
-        .exit-close [data-feather],
-        .exit-close .feather {
-            width: 16px;
-            height: 16px;
-        }
-
-        @keyframes fadeUp {
-            from {
-                opacity: 0;
-                transform: translateY(24px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .anim {
-            animation: fadeUp .65s ease both;
-        }
-
-        .anim-d1 {
-            animation-delay: .1s;
-        }
-
-        .anim-d2 {
-            animation-delay: .2s;
-        }
-
-        .anim-d3 {
-            animation-delay: .3s;
-        }
-
-        .has-reveal .reveal {
-            opacity: 0;
-            transform: translateY(28px);
-            transition: opacity .7s ease, transform .7s ease;
-            transition-delay: var(--reveal-delay, 0ms);
-            will-change: opacity, transform;
-        }
-
-        .has-reveal .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            .anim,
-            .trades-inner,
-            .live-dot::before,
-            .wv.active {
-                animation: none;
-            }
-
-            .has-reveal .reveal {
-                opacity: 1;
-                transform: none;
-                transition: none;
-            }
-        }
-
-        @media(max-width:960px) {
-            .header-logo {
-                display: flex;
-                align-items: center;
-            }
-
-            .header-phone-mobile {
-                display: none;
-            }
-
-            .header-phone-desktop {
-                display: none;
-            }
-
-            .header-logo img {
-                height: 28px;
-            }
-
-            .hero-grid {
-                grid-template-columns: 1fr;
-                gap: 40px
-            }
-
-            .hero-card {
-                margin-bottom: 0
-            }
-
-            .steps-grid {
-                grid-template-columns: 1fr
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr
-            }
-
-            .why-grid {
-                grid-template-columns: 1fr
-            }
-
-            .intake-layout {
-                grid-template-columns: 1fr;
-                gap: 40px
-            }
-
-            .testi-grid {
-                grid-template-columns: 1fr
-            }
-
-            .dark-grid {
-                grid-template-columns: 1fr
-            }
-
-            .video-play {
-                width: 68px;
-                height: 68px;
-            }
-
-            .video-play [data-feather] {
-                width: 24px;
-                height: 24px;
-            }
-
-            .video-overlay-label {
-                font-size: 15px;
-            }
-
-            .footer-inner {
-                flex-direction: column
-            }
-        }
-
-        @media(max-width:600px) {
-            .section {
-                padding: 60px 0
-            }
-
-            .hero {
-                padding: 56px 0 0
-            }
-
-            .hero-btns {
-                flex-direction: column
-            }
-
-            .exit-popup {
-                padding: 36px 28px
-            }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Candibly | AI Receptionist for Home Service Teams</title>
+  <meta name="description" content="Candibly answers every inbound call 24/7, qualifies the lead and books the job — built for US home service businesses.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.candibly.online/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.candibly.online/">
+  <meta property="og:title" content="Candibly | AI Receptionist for Home Service Teams">
+  <meta property="og:description" content="Candibly answers every inbound call 24/7, qualifies the lead and books the job — built for US home service businesses.">
+  <meta property="og:image" content="https://www.candibly.online/images/full-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tailwind.css">
 </head>
-
 <body>
-
-    <button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i
-            data-feather="arrow-up" style="font-size:13px"></i></button>
-    <a class="whatsapp-float"
-        href="https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F"
-        target="_blank" rel="noopener" aria-label="Chat with Candibly on WhatsApp">
-        <img src="/images/whatsapp.png" alt="" aria-hidden="true" />
+  <a href="#main" class="skip-link">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+  <div class="wrap flex h-[72px] items-center justify-between gap-6">
+    <a href="/" aria-label="Candibly home" class="flex items-center gap-3 text-signal">
+      <svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
+      </g>
+    </svg>
+      <span class="font-display text-[22px] font-bold tracking-[-0.05em] text-ink">candibly</span>
     </a>
-
-    <div class="exit-overlay" id="exitOverlay">
-        <div class="exit-popup">
-            <button class="exit-close" onclick="closeExit()"><i data-feather="x"></i></button>
-            <div class="eyebrow" style="margin-bottom:16px">Before You Go</div>
-            <h3>Don't Lose Another Job to Voicemail</h3>
-            <p>See exactly how Candibly captures missed calls, qualifies leads, and books jobs for home service teams —
-                live demo, no pressure.</p>
-            <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn btn-red btn-lg"
-                style="width:100%;justify-content:center" onclick="closeExit()"><i data-feather="calendar"></i> Claim My
-                Free Demo</a>
-            <button class="exit-dismiss" onclick="closeExit()">No thanks, I don't mind missing calls.</button>
+    <nav class="hidden items-center gap-9 md:flex" aria-label="Main">
+        <a href="#main" class="label transition-colors text-signal">Home</a>
+        <a href="#industries" class="label transition-colors text-ink/55 hover:text-ink">Industries</a>
+        <a href="/blog.html" class="label transition-colors text-ink/55 hover:text-ink">Blog</a>
+        <a href="/security.html" class="label transition-colors text-ink/55 hover:text-ink">Security</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal hidden px-4 py-2.5 text-xs sm:inline-flex">Book a demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+      <details class="relative md:hidden">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-line" aria-label="Open menu">
+          <span class="space-y-1"><span class="block h-px w-5 bg-ink"></span><span class="block h-px w-5 bg-ink"></span><span class="block h-px w-5 bg-ink"></span></span>
+        </summary>
+        <div class="absolute right-0 top-12 w-56 border border-line bg-paper p-5 shadow-[0_18px_40px_-24px_rgba(17,24,32,.5)]">
+            <a href="#main" class="block border-b border-line py-3 font-display text-lg text-signal">Home</a>
+            <a href="#industries" class="block border-b border-line py-3 font-display text-lg text-ink">Industries</a>
+            <a href="/blog.html" class="block border-b border-line py-3 font-display text-lg text-ink">Blog</a>
+            <a href="/security.html" class="block border-b border-line py-3 font-display text-lg text-ink">Security</a>
+          <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal mt-5 w-full text-xs">Book a demo</a>
         </div>
+      </details>
     </div>
-
-    <div class="topbar">
-        <div class="container">
-            <p>📞 <strong>Missed calls = lost revenue.</strong> Candibly answers 24/7 so you never lose another job to
-                voicemail.</p>
+  </div>
+</header>
+  <main id="main">
+    <section class="grain relative overflow-hidden bg-ink text-white">
+      <div class="wrap grid items-center gap-16 py-20 lg:grid-cols-[1.05fr_.95fr] lg:py-28">
+        <div>
+          <p class="label mb-8 flex items-center gap-3 text-signal"><span class="h-px w-8 bg-signal"></span> Built for US home service teams</p>
+          <h1 class="font-display text-[clamp(3rem,7.6vw,6.1rem)] font-semibold leading-[0.93] tracking-[-0.055em] text-balance">
+            Your phone rings.<br>Nobody answers.<br><span class="text-signal">That's a job gone.</span>
+          </h1>
+          <p class="mt-8 max-w-xl text-lg leading-relaxed text-white/60">Candibly picks up every inbound call, finds out what the customer needs, and books the appointment before they dial the next contractor.</p>
+          <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal">Book a free demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+            <a href="#call" class="text-link text-white">Hear a real booking call <span aria-hidden="true">↓</span></a>
+          </div>
+          <p class="label mt-12 text-white/35">No contracts · No setup fees · Cancel anytime</p>
         </div>
+
+        <div id="call" class="relative scroll-mt-24">
+          <div class="absolute -inset-4 bg-signal/10 blur-3xl"></div>
+          <div class="relative border border-white/15 bg-[#19242f] p-6 sm:p-8">
+            <div class="flex items-center justify-between">
+              <span class="label text-signal">Real call · appointment booking</span>
+              <span class="label text-white/40">01:31</span>
+            </div>
+            <div class="mt-8 flex items-center gap-4 border-b border-white/10 pb-7">
+              <div class="grid size-12 place-items-center bg-signal/15 font-display text-lg font-semibold text-signal">C</div>
+              <div>
+                <p class="font-display text-lg font-semibold">Candibly AI Receptionist</p>
+                <p class="text-sm text-white/45">Answering, qualifying, booking</p>
+              </div>
+              <span class="ml-auto flex items-center gap-2 label text-white/45"><span class="size-1.5 rounded-full bg-signal"></span> Live</span>
+            </div>
+            <div class="flex h-14 items-center gap-[3px] overflow-hidden py-4" aria-hidden="true">
+          <span class="wv h-[14px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[26px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[18px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[38px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[22px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[44px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[16px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[32px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[48px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[28px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[20px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[36px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[18px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[30px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[24px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[42px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[20px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[14px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[34px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[26px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[46px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[30px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[16px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[24px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[40px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[22px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[12px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[28px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[36px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[18px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[44px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[26px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[14px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[32px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[20px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[38px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[24px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[16px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[30px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+          <span class="wv h-[22px] w-[3px] shrink-0 rounded-full bg-white/25 transition-colors duration-150"></span>
+            </div>
+            <div class="mt-4 flex items-center gap-4">
+              <button id="play" type="button" aria-label="Play the booking call recording" class="grid size-12 shrink-0 place-items-center rounded-full bg-signal text-white transition duration-200 hover:scale-105 active:scale-95"><svg viewBox="0 0 16 16" class="ml-0.5 size-4" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg></button>
+              <div class="flex-1">
+                <div class="h-px w-full bg-white/15"><div id="track-fill" class="h-px w-0 bg-signal transition-[width] duration-100"></div></div>
+                <div class="mt-3 flex justify-between label text-white/40"><span id="now">0:00</span><span id="dur">1:31</span></div>
+              </div>
+            </div>
+            <p class="mt-7 border-t border-white/10 pt-5 text-xs leading-relaxed text-white/40">Recorded call. Customer details removed.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-y border-line bg-mist">
+      <div class="wrap grid gap-px bg-line sm:grid-cols-3">
+        <div class="bg-paper px-6 py-11 sm:px-8">
+          <span class="label text-signal">01 / Nights</span>
+          <h2 class="mt-5 font-display text-2xl font-semibold tracking-[-0.03em]">The office is closed. The phone isn't.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink/55">Emergency calls don't wait for business hours.</p>
+        </div>
+        <div class="bg-paper px-6 py-11 sm:px-8">
+          <span class="label text-signal">02 / Peak hours</span>
+          <h2 class="mt-5 font-display text-2xl font-semibold tracking-[-0.03em]">Your crew is on a job. The line keeps ringing.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink/55">Candibly covers the gap without another hire.</p>
+        </div>
+        <div class="bg-paper px-6 py-11 sm:px-8">
+          <span class="label text-signal">03 / Voicemail</span>
+          <h2 class="mt-5 font-display text-2xl font-semibold tracking-[-0.03em]">A message is not a booked job.</h2>
+          <p class="mt-3 text-sm leading-relaxed text-ink/55">Callers usually hang up and dial someone else.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="wrap scroll-mt-24 py-24 lg:py-32">
+      <div class="grid gap-14 lg:grid-cols-[.75fr_1.25fr] lg:gap-24">
+        <div>
+          <p class="label text-signal">How it works</p>
+          <h2 class="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">From ring to booked job.</h2>
+          <p class="mt-6 max-w-sm leading-relaxed text-ink/55">One number. Three steps. Nothing for your team to operate.</p>
+        </div>
+        <ol class="border-t border-line">
+          <li class="grid gap-4 border-b border-line py-9 sm:grid-cols-[auto_1fr] sm:gap-10">
+            <span class="label pt-2 text-signal">01</span>
+            <div>
+              <h3 class="font-display text-2xl font-semibold tracking-[-0.03em]">Candibly answers</h3>
+              <p class="mt-3 max-w-xl leading-relaxed text-ink/55">Every inbound call, day and night, including weekends and holidays. No voicemail, no busy signal.</p>
+            </div>
+          </li>
+          <li class="grid gap-4 border-b border-line py-9 sm:grid-cols-[auto_1fr] sm:gap-10">
+            <span class="label pt-2 text-signal">02</span>
+            <div>
+              <h3 class="font-display text-2xl font-semibold tracking-[-0.03em]">It qualifies and schedules</h3>
+              <p class="mt-3 max-w-xl leading-relaxed text-ink/55">Name, address, job type, urgency and a preferred time — then the appointment goes straight onto your calendar.</p>
+            </div>
+          </li>
+          <li class="grid gap-4 border-b border-line py-9 sm:grid-cols-[auto_1fr] sm:gap-10">
+            <span class="label pt-2 text-signal">03</span>
+            <div>
+              <h3 class="font-display text-2xl font-semibold tracking-[-0.03em]">Your team gets the record</h3>
+              <p class="mt-3 max-w-xl leading-relaxed text-ink/55">An SMS with the details and a structured record synced to your CRM. Nothing to re-type.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="intake" class="grain relative scroll-mt-24 overflow-hidden bg-steel text-white">
+      <div class="wrap grid items-center gap-14 py-24 lg:grid-cols-2 lg:py-28">
+        <div>
+          <p class="label text-signal">Structured intake</p>
+          <h2 class="mt-6 font-display text-4xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-5xl">Every call, dispatch-ready.</h2>
+          <p class="mt-6 max-w-md leading-relaxed text-white/60">The same fields on every call, in the same order. Your team sees what they need before the job, not after a game of phone tag.</p>
+          <p class="label mt-10 text-white/35">Illustrative record · field names shown</p>
+        </div>
+        <div class="relative border border-white/15 bg-ink/60 p-6 sm:p-8">
+          <div class="flex items-center justify-between border-b border-white/10 pb-5">
+            <span class="label text-signal">Call record</span>
+            <span class="label text-white/40">19:42 · after hours</span>
+          </div>
+          <dl class="divide-y divide-white/10 font-mono text-sm">
+            <div class="grid grid-cols-[auto_1fr] gap-6 py-4"><dt class="text-white/35">Caller</dt><dd class="text-right text-white/80">— — —</dd></div>
+            <div class="grid grid-cols-[auto_1fr] gap-6 py-4"><dt class="text-white/35">Service address</dt><dd class="text-right text-white/80">— — —</dd></div>
+            <div class="grid grid-cols-[auto_1fr] gap-6 py-4"><dt class="text-white/35">Job type</dt><dd class="text-right text-white/80">— — —</dd></div>
+            <div class="grid grid-cols-[auto_1fr] gap-6 py-4"><dt class="text-white/35">Urgency</dt><dd class="text-right text-white/80">— — —</dd></div>
+            <div class="grid grid-cols-[auto_1fr] gap-6 py-4"><dt class="text-white/35">Preferred time</dt><dd class="text-right text-white/80">— — —</dd></div>
+            <div class="grid grid-cols-[auto_1fr] gap-6 py-4"><dt class="text-white/35">Consent</dt><dd class="text-right text-white/80">— — —</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap py-24 lg:py-28">
+      <div class="flex flex-wrap items-end justify-between gap-8">
+        <div>
+          <p class="label text-signal">Integrations</p>
+          <h2 class="mt-6 font-display text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">Works where your team already works.</h2>
+        </div>
+        <p class="max-w-sm text-sm leading-relaxed text-ink/55">Calendar, CRM and field-service tools. No new system to learn.</p>
+      </div>
+      <div class="mt-14 grid grid-cols-2 items-center gap-x-8 gap-y-10 border-y border-line py-12 sm:grid-cols-3 lg:grid-cols-6">
+        <img class="mx-auto h-9 w-auto grayscale transition duration-200 hover:grayscale-0" src="/static/images/apps/service-titan.png" alt="ServiceTitan" loading="lazy">
+        <img class="mx-auto h-9 w-auto grayscale transition duration-200 hover:grayscale-0" src="/static/images/apps/jobber.jpeg" alt="Jobber" loading="lazy">
+        <img class="mx-auto h-9 w-auto grayscale transition duration-200 hover:grayscale-0" src="/static/images/apps/hubspot.png" alt="HubSpot" loading="lazy">
+        <img class="mx-auto h-9 w-auto grayscale transition duration-200 hover:grayscale-0" src="/static/images/apps/whatsapp.png" alt="WhatsApp" loading="lazy">
+        <img class="mx-auto h-9 w-auto grayscale transition duration-200 hover:grayscale-0" src="/static/images/apps/6.png" alt="Salesforce" loading="lazy">
+        <img class="mx-auto h-9 w-auto grayscale transition duration-200 hover:grayscale-0" src="/static/images/apps/calendly.png" alt="Calendly" loading="lazy">
+      </div>
+    </section>
+
+    <section id="industries" class="border-t border-line bg-mist scroll-mt-24">
+      <div class="wrap py-24 lg:py-28">
+        <div class="flex flex-wrap items-end justify-between gap-8">
+          <div>
+            <p class="label text-signal">Industries</p>
+            <h2 class="mt-6 font-display text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">Built around your trade.</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-relaxed text-ink/55">Different calls, different urgency. Candibly is trained for the work you actually do.</p>
+        </div>
+        <div class="mt-14 grid gap-px bg-line sm:grid-cols-2 lg:grid-cols-3">
+          <a href="/industries/roofing.html" class="group bg-paper p-8 transition-colors duration-200 hover:bg-white">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold tracking-[-0.03em]">Roofing</h3>
+              <span class="text-signal transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/55">Leaks, storm damage, replacement estimates</p>
+          </a>
+          <a href="/industries/hvac.html" class="group bg-paper p-8 transition-colors duration-200 hover:bg-white">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold tracking-[-0.03em]">HVAC</h3>
+              <span class="text-signal transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/55">No-heat calls, service visits, maintenance</p>
+          </a>
+          <a href="/industries/plumbing.html" class="group bg-paper p-8 transition-colors duration-200 hover:bg-white">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold tracking-[-0.03em]">Plumbing</h3>
+              <span class="text-signal transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/55">Burst pipes, drains, water heaters</p>
+          </a>
+          <a href="/industries/electrical.html" class="group bg-paper p-8 transition-colors duration-200 hover:bg-white">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold tracking-[-0.03em]">Electrical</h3>
+              <span class="text-signal transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/55">Outages, panels, EV chargers</p>
+          </a>
+          <a href="/industries/landscaping.html" class="group bg-paper p-8 transition-colors duration-200 hover:bg-white">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold tracking-[-0.03em]">Landscaping</h3>
+              <span class="text-signal transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/55">Estimates, irrigation, seasonal work</p>
+          </a>
+          <a href="/industries/auto-detailing.html" class="group bg-paper p-8 transition-colors duration-200 hover:bg-white">
+            <div class="flex items-start justify-between gap-4">
+              <h3 class="font-display text-xl font-semibold tracking-[-0.03em]">Auto Detailing</h3>
+              <span class="text-signal transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </div>
+            <p class="mt-3 text-sm leading-relaxed text-ink/55">Bookings, quotes, reschedules</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap py-24 lg:py-28">
+      <div class="grid gap-12 lg:grid-cols-[.75fr_1.25fr] lg:gap-24">
+        <div>
+          <p class="label text-signal">Questions</p>
+          <h2 class="mt-6 font-display text-4xl font-semibold tracking-[-0.045em] sm:text-5xl">Before you hand over the phone.</h2>
+        </div>
+        <div class="border-t border-line">
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold tracking-[-0.02em] marker:hidden">
+              Do I need to change my phone number?
+              <span class="font-mono text-xl text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-2xl pb-6 leading-relaxed text-ink/55">No. Keep your number and forward the calls you miss — after hours, peak times, or overflow. Setup is usually done within 24–48 hours.</p>
+          </details>
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold tracking-[-0.02em] marker:hidden">
+              Will callers know it's an AI?
+              <span class="font-mono text-xl text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-2xl pb-6 leading-relaxed text-ink/55">It answers like a trained dispatcher: clear, polite, and brief. You can hear a real booking call above before deciding.</p>
+          </details>
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold tracking-[-0.02em] marker:hidden">
+              We already have a receptionist.
+              <span class="font-mono text-xl text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-2xl pb-6 leading-relaxed text-ink/55">Good. Candibly covers the calls she can't take — nights, weekends, and the busy stretch when everyone's on a job.</p>
+          </details>
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold tracking-[-0.02em] marker:hidden">
+              What about emergencies?
+              <span class="font-mono text-xl text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-2xl pb-6 leading-relaxed text-ink/55">You set the rules. Urgent calls can be routed to your on-call tech instead of being booked as a routine visit.</p>
+          </details>
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold tracking-[-0.02em] marker:hidden">
+              Does it work with our CRM?
+              <span class="font-mono text-xl text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-2xl pb-6 leading-relaxed text-ink/55">Candibly connects to common CRMs, calendars and field-service tools including ServiceTitan, Jobber, HubSpot and Salesforce.</p>
+          </details>
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 font-display text-lg font-semibold tracking-[-0.02em] marker:hidden">
+              Is there a contract?
+              <span class="font-mono text-xl text-signal transition-transform duration-200 group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="max-w-2xl pb-6 leading-relaxed text-ink/55">No. Month-to-month, no setup fee, cancel anytime.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="grain relative overflow-hidden bg-signal text-white">
+      <div class="wrap grid items-center gap-10 py-20 lg:grid-cols-[1.2fr_.8fr] lg:py-24">
+        <div>
+          <p class="label text-white/70">Next call</p>
+          <h2 class="mt-6 font-display text-4xl font-semibold tracking-[-0.05em] sm:text-6xl">Answer it before your competitor does.</h2>
+        </div>
+        <div class="flex flex-wrap gap-4 lg:justify-end">
+          <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="inline-flex items-center justify-center gap-2 bg-white px-6 py-4 text-sm font-semibold text-signal transition duration-200 hover:bg-paper active:translate-y-px">Book a free demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+          <a href="https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F" class="inline-flex items-center justify-center border border-white/60 px-6 py-4 text-sm font-semibold transition duration-200 hover:bg-white/10">WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+<footer class="bg-ink text-white">
+  <div class="wrap grid gap-14 py-16 md:grid-cols-[1.3fr_1fr] lg:py-20">
+    <div>
+      <a href="/" aria-label="Candibly home" class="inline-flex items-center gap-3 text-signal">
+        <svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
+      </g>
+    </svg>
+        <span class="font-display text-[22px] font-bold tracking-[-0.05em] text-white">candibly</span>
+      </a>
+      <p class="mt-6 max-w-sm text-white/55">An AI receptionist for US home service teams. Every call answered, qualified, and booked — nights and weekends included.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+        <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="text-link text-white">Book a demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+        <a href="https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F" class="text-link text-white">Message on WhatsApp <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+      </div>
     </div>
-
-    <header class="header">
-        <div class="container">
-            <div class="header-inner">
-                <div class="header-logo"><a href="/" aria-label="Candibly Home">
-                        <img src="/images/candibly-logo.svg" alt="Candibly Logo" style="height:44px" />
-                    </a>
-                    <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true"
-                        class="header-phone-mobile"><i data-feather="calendar"></i> Book a Free Demo</a>
-                </div>
-                <div class="header-cta-wrap">
-                    <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true"
-                        class="btn btn-red btn-sm">Book a Free Demo</a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <section class="hero">
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <div class="hero-eyebrow anim"><i data-feather="check-circle"></i> Built for US Home Service
-                        Businesses</div>
-                    <h1 class="anim anim-d1">Stop Losing Jobs<br>to <span>Missed Calls</span></h1>
-                    <p class="hero-sub anim anim-d2">Candibly answers every inbound call 24/7, qualifies the lead, and
-                        books the job — so your crew stays busy and your revenue doesn't walk out the door.</p>
-                    <div class="hero-btns anim anim-d3">
-                        <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn btn-white btn-lg"><i
-                                data-feather="calendar" style="color:var(--red)"></i> Book a Free Demo</a>
-                    </div>
-                    <div class="hero-trust anim anim-d3">
-                        <p><strong>No contracts.</strong> No setup fees. Cancel anytime.</p>
-                    </div>
-                </div>
-                <div class="anim anim-d2">
-                    <div class="hero-card">
-                        <div class="audio-head">
-                            <div class="audio-avatar"><img
-                                    src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?w=80&h=80&fit=crop&crop=face"
-                                    alt="AI Receptionist" style="width:100%;height:100%;object-fit:cover" /></div>
-                            <div>
-                                <div class="audio-name">Candibly AI Receptionist</div>
-                                <div class="audio-role">Appointment Booking Demo</div>
-                            </div>
-                            <div class="live-dot" style="margin-left:auto">Live</div>
-                        </div>
-                        <div class="waveform" id="waveform">
-                            <div class="wv" style="height:18px"></div>
-                            <div class="wv" style="height:28px"></div>
-                            <div class="wv" style="height:14px"></div>
-                            <div class="wv" style="height:36px"></div>
-                            <div class="wv" style="height:22px"></div>
-                            <div class="wv" style="height:40px"></div>
-                            <div class="wv" style="height:18px"></div>
-                            <div class="wv" style="height:32px"></div>
-                            <div class="wv" style="height:44px"></div>
-                            <div class="wv" style="height:28px"></div>
-                            <div class="wv" style="height:20px"></div>
-                            <div class="wv" style="height:36px"></div>
-                            <div class="wv" style="height:16px"></div>
-                            <div class="wv" style="height:30px"></div>
-                            <div class="wv" style="height:24px"></div>
-                            <div class="wv" style="height:38px"></div>
-                            <div class="wv" style="height:20px"></div>
-                            <div class="wv" style="height:14px"></div>
-                            <div class="wv" style="height:32px"></div>
-                            <div class="wv" style="height:26px"></div>
-                        </div>
-                        <div class="audio-controls">
-                            <button class="play-btn" id="playBtn"><i data-feather="play" id="playIcon"></i></button>
-                            <div class="track">
-                                <div class="track-bar" id="trackBar">
-                                    <div class="track-fill" id="trackFill"></div>
-                                </div>
-                                <div class="track-times"><span id="nowTime">0:00</span><span id="endTime">0:00</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="audio-note"><i data-feather="headphones"
-                                style="color:var(--red);margin-right:6px"></i><strong>Hear it yourself.</strong> Real
-                            booking call — handled start to finish by Candibly's AI.</div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <div class="trades-strip">
-        <div class="trades-inner">
-            <span class="trade-item"><i data-feather="star"></i>HVAC</span><span class="trade-item"><i
-                    data-feather="star"></i>Plumbing</span><span class="trade-item"><i
-                    data-feather="star"></i>Electrical</span><span class="trade-item"><i
-                    data-feather="star"></i>Roofing</span><span class="trade-item"><i data-feather="star"></i>Garage
-                Doors</span><span class="trade-item"><i data-feather="star"></i>Drain Cleaning</span><span
-                class="trade-item"><i data-feather="star"></i>Pest Control</span><span class="trade-item"><i
-                    data-feather="star"></i>Landscaping</span><span class="trade-item"><i
-                    data-feather="star"></i>Restoration</span><span class="trade-item"><i
-                    data-feather="star"></i>Cleaning</span>
-            <span class="trade-item"><i data-feather="star"></i>HVAC</span><span class="trade-item"><i
-                    data-feather="star"></i>Plumbing</span><span class="trade-item"><i
-                    data-feather="star"></i>Electrical</span><span class="trade-item"><i
-                    data-feather="star"></i>Roofing</span><span class="trade-item"><i data-feather="star"></i>Garage
-                Doors</span><span class="trade-item"><i data-feather="star"></i>Drain Cleaning</span><span
-                class="trade-item"><i data-feather="star"></i>Pest Control</span><span class="trade-item"><i
-                    data-feather="star"></i>Landscaping</span><span class="trade-item"><i
-                    data-feather="star"></i>Restoration</span><span class="trade-item"><i
-                    data-feather="star"></i>Cleaning</span>
-        </div>
+    <div class="grid grid-cols-2 gap-8">
+      <div>
+        <p class="label mb-5 text-signal">Product</p>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a class="transition-colors hover:text-white" href="/#how">How it works</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#call">Hear a real call</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#intake">Call intake</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#industries">Industries</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-5 text-signal">Company</p>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a class="transition-colors hover:text-white" href="/blog.html">Blog</a></li>
+          <li><a class="transition-colors hover:text-white" href="/security.html">Security</a></li>
+          <li><a class="transition-colors hover:text-white" href="/privacy.html">Privacy</a></li>
+          <li><a class="transition-colors hover:text-white" href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
     </div>
-
-    <section class="section video-showcase">
-        <div class="container">
-            <div class="section-head center">
-                <div class="eyebrow">See It In Action</div>
-                <h2>See How Candibly Turns Missed Calls Into Booked Jobs</h2>
-                <p>Watch our 30-second video to see exactly how Candibly answers, qualifies, and books the
-                    appointment — so you never lose another customer to a ringing phone.</p>
-            </div>
-            <div class="video-frame anim anim-d2">
-                <video id="promoVideo" playsinline preload="metadata">
-                    <source src="images/candibly-promo-video.mp4" type="video/mp4">
-                    Your browser does not support the video tag.
-                </video>
-                <span class="video-badge" id="videoBadge"><span class="video-badge-dot"></span> 30-Sec Overview</span>
-                <button class="video-overlay" id="videoOverlay" type="button" aria-label="Play the Candibly promo video">
-                    <span class="video-play"><i data-feather="play"></i></span>
-                    <span class="video-overlay-label">Watch the 30-sec video</span>
-                </button>
-            </div>
-            <div class="video-cta">
-                <div class="video-points">
-                    <span><i data-feather="check"></i> Answers 24/7</span>
-                    <span><i data-feather="check"></i> Qualifies every lead</span>
-                    <span><i data-feather="check"></i> Books the job automatically</span>
-                </div>
-                <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn btn-red btn-lg"><i
-                        data-feather="calendar"></i> Book a Free Demo</a>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-light">
-        <div class="container">
-            <div class="section-head center">
-                <div class="eyebrow">The Problem</div>
-                <h2>Every Missed Call is a Missed Job</h2>
-                <p>Home service owners lose thousands in revenue every month to unanswered phones. Candibly fixes that.
-                </p>
-            </div>
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-icon"><i data-feather="phone"></i></div>
-                    <p><strong>Every call, day and night.</strong> Nights, weekends and holidays are covered.</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><i data-feather="calendar"></i></div>
-                    <p><strong>Booked on the first call.</strong> Candibly qualifies the caller and confirms the appointment.</p>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-icon"><i data-feather="message-square"></i></div>
-                    <p><strong>Dispatch-ready details.</strong> Name, address, job type and urgency in one record.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="section-head">
-                <div class="eyebrow">How It Works</div>
-                <h2>From Ring to Booked Job in 3 Steps</h2>
-                <p>Candibly handles the entire call from first ring to confirmed appointment — with zero effort from
-                    your team.</p>
-            </div>
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-accent"></div>
-                    <div class="step-num">01</div>
-                    <div class="step-icon"><i data-feather="phone"></i></div>
-                    <h4>Candibly Answers Instantly</h4>
-                    <p>Every inbound call is picked up in under 2 rings, 24 hours a day — including nights, weekends,
-                        and holidays.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-accent"></div>
-                    <div class="step-num">02</div>
-                    <div class="step-icon" style="background:var(--red)"><i data-feather="clipboard"></i></div>
-                    <h4>Qualifies & Schedules the Job</h4>
-                    <p>Candibly collects caller name, address, job type, urgency, and preferred time — then books
-                        directly into your calendar.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-accent"></div>
-                    <div class="step-num">03</div>
-                    <div class="step-icon"><i data-feather="zap"></i></div>
-                    <h4>Dispatch-Ready Alert to Your Team</h4>
-                    <p>You get an instant SMS with every detail. Call records sync to your CRM automatically. No manual
-                        re-entry required.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-light">
-        <div class="container">
-            <div class="section-head">
-                <div class="eyebrow">Why Candibly</div>
-                <h2>A Front Office That Never Sleeps</h2>
-                <p>Built specifically for HVAC, plumbing, electrical, and other home service trades.</p>
-            </div>
-            <div class="why-grid">
-                <div class="why-card">
-                    <div class="why-icon"><i data-feather="phone"></i></div>
-                    <div>
-                        <h4>Recover Missed Revenue</h4>
-                        <p>Every unanswered call is a job you didn't book. Candibly ensures 100% call coverage so
-                            nothing slips through — even during peak hours or after hours.</p>
-                    </div>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon" style="background:var(--red)"><i data-feather="calendar"></i></div>
-                    <div>
-                        <h4>Lead-to-Booking Automation</h4>
-                        <p>No more playing phone tag. Candibly qualifies the lead, confirms availability, and books the
-                            appointment — all on the first call.</p>
-                    </div>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon"><i data-feather="headphones"></i></div>
-                    <div>
-                        <h4>Professional Customer Experience</h4>
-                        <p>Candibly sounds like a trained dispatcher — clear, polite, and on-brand. Your customers get a
-                            great first impression every single time.</p>
-                    </div>
-                </div>
-                <div class="why-card">
-                    <div class="why-icon" style="background:var(--red)"><i data-feather="shield"></i></div>
-                    <div>
-                        <h4>Operational Reliability</h4>
-                        <p>Standardized intake across every call and every location. Reduce bottlenecks and eliminate
-                            missed details with structured call records.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="intake-layout">
-                <div class="intake-left">
-                    <div class="eyebrow">Structured Intake</div>
-                    <h2>Every Call is Dispatch-Ready</h2>
-                    <p>Candibly captures exactly what your team needs to quote, dispatch, and close — structured the
-                        same way every time, with no manual re-entry required.</p>
-                    <div class="intake-badge"><i data-feather="check-circle"></i>
-                        <div><strong>Consistent intake on every single call.</strong>
-                            <p>One clean record per call — ready for dispatch, CRM, and follow-up the moment the call
-                                ends.</p>
-                        </div>
-                    </div>
-                </div>
-                <div class="intake-grid">
-                    <div class="intake-item">
-                        <div class="intake-dot"></div>
-                        <div><strong>Name</strong><span>Caller identity for the record</span></div>
-                    </div>
-                    <div class="intake-item">
-                        <div class="intake-dot"></div>
-                        <div><strong>Phone</strong><span>For confirmations & follow-ups</span></div>
-                    </div>
-                    <div class="intake-item">
-                        <div class="intake-dot"></div>
-                        <div><strong>Address</strong><span>Service location & access notes</span></div>
-                    </div>
-                    <div class="intake-item">
-                        <div class="intake-dot"></div>
-                        <div><strong>Job Type</strong><span>Service needed & issue summary</span></div>
-                    </div>
-                    <div class="intake-item">
-                        <div class="intake-dot"></div>
-                        <div><strong>Urgency</strong><span>Priority level for dispatch</span></div>
-                    </div>
-                    <div class="intake-item">
-                        <div class="intake-dot"></div>
-                        <div><strong>Preferred Time</strong><span>Best availability window</span></div>
-                    </div>
-                    <div class="intake-item">
-                        <div class="intake-dot"></div>
-                        <div><strong>Notes</strong><span>Special instructions & access</span></div>
-                    </div>
-                    <div class="intake-item">
-                        <div class="intake-dot"></div>
-                        <div><strong>Consent</strong><span>Captured per local regulations</span></div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="section section-light">
-        <div class="container">
-            <div class="section-head center">
-                <div class="eyebrow">Integrations</div>
-                <h2>Connects to Your Existing Stack</h2>
-                <p>Candibly plugs into your CRM, calendar, and field service tools. Fast setup. No technical experience
-                    needed.</p>
-            </div>
-            <div class="apps-wrap">
-                <div class="app-chip"><img src="/static/images/apps/service-titan.png" alt="ServiceTitan"
-                        loading="lazy" /></div>
-                <div class="app-chip round-image"><img src="/static/images/apps/jobber.jpeg" alt="Jobber"
-                        loading="lazy" /></div>
-                <div class="app-chip"><img src="/static/images/apps/hubspot.png" alt="HubSpot" loading="lazy" /></div>
-                <div class="app-chip round-image"><img src="/static/images/apps/whatsapp.png" alt="WhatsApp"
-                        loading="lazy" /></div>
-                <div class="app-chip"><img src="/static/images/apps/6.png" alt="Salesforce" loading="lazy" /></div>
-                <div class="app-chip round-image"><img src="/static/images/apps/calendly.png" alt="Calendly"
-                        loading="lazy" /></div>
-            </div>
-            <div style="text-align:center"><a href="https://cal.com/aivox-agency/15min?overlayCalendar=true"
-                    class="btn btn-outline-navy btn-lg">See All Integrations</a></div>
-        </div>
-    </section>
-
-    <section class="section">
-        <div class="container">
-            <div class="section-head center">
-                <div class="eyebrow">FAQ</div>
-                <h2>Common Questions</h2>
-            </div>
-            <div class="faq-list">
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <div class="faq-q">
-                        <h5>What is Candibly and how does it work?</h5>
-                        <div class="faq-toggle">+</div>
-                    </div>
-                    <div class="faq-a">
-                        <p>Candibly is an AI receptionist built for US home service businesses. It answers inbound
-                            calls, captures customer details, qualifies service needs, and books appointments directly
-                            into your workflow — 24/7 with no human required.</p>
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <div class="faq-q">
-                        <h5>Do I need any technical experience to get started?</h5>
-                        <div class="faq-toggle">+</div>
-                    </div>
-                    <div class="faq-a">
-                        <p>None whatsoever. We handle all setup, phone routing, and integrations. You provide your
-                            business info and we get the AI answering calls — usually within 24–48 hours.</p>
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <div class="faq-q">
-                        <h5>What types of calls can Candibly handle?</h5>
-                        <div class="faq-toggle">+</div>
-                    </div>
-                    <div class="faq-a">
-                        <p>New estimates, emergency requests, appointment scheduling, rescheduling, call routing, and
-                            message capture — for HVAC, plumbing, electrical, garage door, and any other home service
-                            trade.</p>
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <div class="faq-q">
-                        <h5>Does Candibly offer a free trial?</h5>
-                        <div class="faq-toggle">+</div>
-                    </div>
-                    <div class="faq-a">
-                        <p>We don't offer a free trial, but we do offer a free demo so you can hear real call flows and
-                            see exactly how Candibly fits your workflow before committing.</p>
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <div class="faq-q">
-                        <h5>Which business systems does Candibly integrate with?</h5>
-                        <div class="faq-toggle">+</div>
-                    </div>
-                    <div class="faq-a">
-                        <p>CRMs like Salesforce, HubSpot, and Pipedrive. Calendars like Google Calendar, Outlook, and
-                            Calendly. Field service tools like ServiceTitan and Jobber. Communication tools like Slack
-                            and Teams.</p>
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <div class="faq-q">
-                        <h5>What happens when I go over my included minutes?</h5>
-                        <div class="faq-toggle">+</div>
-                    </div>
-                    <div class="faq-a">
-                        <p>Overage minutes are billed at $0.35/min. We notify you before you hit your limit so there are
-                            no surprises, and you can upgrade your plan anytime.</p>
-                    </div>
-                </div>
-                <div class="faq-item" onclick="toggleFaq(this)">
-                    <div class="faq-q">
-                        <h5>Is there a setup fee or long-term contract?</h5>
-                        <div class="faq-toggle">+</div>
-                    </div>
-                    <div class="faq-a">
-                        <p>No setup fee on Silver. No contracts on any plan — everything is month-to-month. Cancel
-                            anytime and your service stays active through the end of the billing period.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="dark-section">
-        <div class="container">
-            <div class="dark-grid">
-                <div>
-                    <div class="eyebrow" style="color:var(--gold)"><span
-                            style="background:var(--gold);width:28px;height:3px;display:inline-block;border-radius:2px;vertical-align:middle;margin-right:8px"></span>Built
-                        for the Trades</div>
-                    <h2>Revenue-Ready Call Handling for Every Shift</h2>
-                    <p>Candibly gives owners and dispatch teams reliable call coverage, clean intake records, and faster
-                        response times — from first ring to booked job.</p>
-                    <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn btn-red btn-lg"><i
-                            data-feather="calendar"></i> Book Your Free Demo</a>
-                    <p style="font-size:13px;color:rgba(255,255,255,.35);margin-top:16px">Built for HVAC, plumbing,
-                        electrical, and restoration teams across the US.</p>
-                </div>
-                <div class="dark-imgs">
-                    <img src="https://images.unsplash.com/photo-1542013936693-884638332954?w=400&h=260&fit=crop&crop=center"
-                        alt="Plumbing team" loading="lazy" />
-                    <img src="https://images.unsplash.com/photo-1555963966-b7ae5404b6ed?w=400&h=260&fit=crop&crop=center"
-                        alt="Electrician" loading="lazy" />
-                    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=260&fit=crop&crop=center"
-                        alt="Plumber" loading="lazy" />
-                    <img src="https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?w=400&h=260&fit=crop&crop=center"
-                        alt="HVAC tech" loading="lazy" />
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-inner">
-                <div class="footer-brand">
-                    <a href="/" class="footer-logo" aria-label="Candibly Home">
-                        <img src="/images/candibly-logo.svg" alt="Candibly Logo" />
-                    </a>
-                    <p>AI receptionist for US home service businesses. 24/7 call answering, lead qualification, and job
-                        booking.</p>
-                    </div>
-                <nav class="footer-links">
-                    <a href="/industries/roofing.html">Roofing</a>
-                    <a href="/industries/hvac.html">HVAC</a>
-                    <a href="/industries/plumbing.html">Plumbing</a>
-                    <a href="/industries/electrical.html">Electrical</a>
-                    <a href="/industries/landscaping.html">Landscaping</a>
-            <a href="/industries/auto-detailing.html">Auto Detailing</a>
-                    <a href="/privacy.html">Privacy Policy</a>
-                    <a href="/terms.html">Terms of Service</a>
-                    <a href="/security.html">Security</a>
-                    <a href="/blog.html">Blog</a>
-                </nav>
-            </div>
-            <div class="footer-copy">© 2026 Candibly. All Rights Reserved.</div>
-        </div>
-    </footer>
-
-    <script src="https://unpkg.com/feather-icons"></script>
-    <script>
-        function toggleFaq(el) { const open = el.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!open) el.classList.add('open'); }
-        let exitSeen = sessionStorage.getItem('c_exit');
-        function closeExit() { document.getElementById('exitOverlay').classList.remove('open'); }
-        if (!exitSeen && !window.matchMedia('(pointer:coarse)').matches) { document.addEventListener('mouseout', function (e) { if (!exitSeen && e.clientY <= 15 && !e.relatedTarget) { document.getElementById('exitOverlay').classList.add('open'); sessionStorage.setItem('c_exit', '1'); exitSeen = true; } }); }
-        document.getElementById('exitOverlay').addEventListener('click', function (e) { if (e.target === this) closeExit(); });
-        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeExit(); });
-        const st = document.getElementById('scrollTop');
-        window.addEventListener('scroll', () => st.classList.toggle('show', scrollY > 400));
-
-        const allowReveal = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (allowReveal && 'IntersectionObserver' in window) {
-            document.documentElement.classList.add('has-reveal');
-            const revealItems = document.querySelectorAll([
-                '.section-head',
-                '.stat-card',
-                '.step-card',
-                '.why-card',
-                '.intake-left',
-                '.intake-item',
-                '.app-chip',
-                '.apps-wrap + div',
-                '.testi-card',
-                '.faq-item',
-                '.dark-grid > *',
-                '.dark-imgs img',
-                '.footer-brand',
-                '.footer-links'
-            ].join(','));
-
-            revealItems.forEach((item) => item.classList.add('reveal'));
-
-            document.querySelectorAll([
-                '.stats-grid',
-                '.steps-grid',
-                '.why-grid',
-                '.intake-grid',
-                '.apps-wrap',
-                '.testi-grid',
-                '.faq-list',
-                '.dark-imgs'
-            ].join(',')).forEach((group) => {
-                Array.from(group.children).forEach((child, index) => {
-                    child.style.setProperty('--reveal-delay', Math.min(index * 70, 420) + 'ms');
-                });
-            });
-
-            const revealObserver = new IntersectionObserver((entries, observer) => {
-                entries.forEach((entry) => {
-                    if (!entry.isIntersecting) return;
-                    entry.target.classList.add('is-visible');
-                    observer.unobserve(entry.target);
-                });
-            }, { threshold: 0.16, rootMargin: '0px 0px -8% 0px' });
-
-            revealItems.forEach((item) => revealObserver.observe(item));
-        }
-
-        // ===== Promo video showcase =====
-        const promoVideo = document.getElementById('promoVideo');
-        const videoOverlay = document.getElementById('videoOverlay');
-        const videoBadge = document.getElementById('videoBadge');
-        if (promoVideo && videoOverlay) {
-            videoOverlay.addEventListener('click', () => {
-                promoVideo.controls = true;
-                const playPromise = promoVideo.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(() => { promoVideo.muted = true; promoVideo.play(); });
-                }
-            });
-            promoVideo.addEventListener('play', () => {
-                videoOverlay.classList.add('is-hidden');
-                if (videoBadge) videoBadge.classList.add('is-hidden');
-            });
-            promoVideo.addEventListener('pause', () => {
-                if (promoVideo.currentTime && !promoVideo.ended) return;
-                videoOverlay.classList.remove('is-hidden');
-            });
-            promoVideo.addEventListener('ended', () => {
-                promoVideo.controls = false;
-                promoVideo.currentTime = 0;
-                videoOverlay.classList.remove('is-hidden');
-                if (videoBadge) videoBadge.classList.remove('is-hidden');
-            });
-        }
-
-        const playBtn = document.getElementById('playBtn');
-        const playIcon = document.getElementById('playIcon');
-        const trackBar = document.getElementById('trackBar');
-        const trackFill = document.getElementById('trackFill');
-        const nowTime = document.getElementById('nowTime');
-        const endTime = document.getElementById('endTime');
-        const bars = document.querySelectorAll('.wv');
-        const activeIdxs = [3, 4, 5, 6, 7, 8, 9, 10, 11];
-        const demoAudio = new Audio('/static/appointment-booking-recording.mp3');
-        demoAudio.preload = 'metadata';
-
-        function fmt(seconds) {
-            if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
-            const s = Math.floor(seconds);
-            return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
-        }
-
-        function setIcon(isPlaying) {
-            playIcon.setAttribute('data-feather', isPlaying ? 'pause' : 'play');
-            feather.replace({ width: 16, height: 16, 'stroke-width': 2.5 });
-        }
-
-        function setWaveform(isPlaying) {
-            bars.forEach((b, i) => b.classList.toggle('active', isPlaying && activeIdxs.includes(i)));
-        }
-
-        playBtn.addEventListener('click', async () => {
-            if (demoAudio.paused) {
-                try {
-                    await demoAudio.play();
-                } catch (_) {
-                    setIcon(false);
-                    setWaveform(false);
-                }
-            } else {
-                demoAudio.pause();
-            }
-        });
-
-        demoAudio.addEventListener('loadedmetadata', () => {
-            endTime.textContent = fmt(demoAudio.duration);
-        });
-
-        demoAudio.addEventListener('timeupdate', () => {
-            const progress = demoAudio.duration ? (demoAudio.currentTime / demoAudio.duration) * 100 : 0;
-            trackFill.style.width = progress + '%';
-            nowTime.textContent = fmt(demoAudio.currentTime);
-        });
-
-        demoAudio.addEventListener('play', () => {
-            setIcon(true);
-            setWaveform(true);
-        });
-
-        demoAudio.addEventListener('pause', () => {
-            setIcon(false);
-            setWaveform(false);
-        });
-
-        demoAudio.addEventListener('ended', () => {
-            trackFill.style.width = '0%';
-            nowTime.textContent = '0:00';
-            setIcon(false);
-            setWaveform(false);
-        });
-
-        trackBar.addEventListener('click', (e) => {
-            if (!demoAudio.duration) return;
-            const rect = trackBar.getBoundingClientRect();
-            const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-            demoAudio.currentTime = ratio * demoAudio.duration;
-        });
-    </script>
-    <script>!function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js'); fbq('init', '875817028827473'); fbq('track', 'PageView');</script>
-    <noscript><img height="1" width="1" style="display:none"
-            src="https://www.facebook.com/tr?id=875817028827473&ev=PageView&noscript=1" /></noscript>
-    <script>feather.replace({ "stroke-width": 2, "width": 16, "height": 16 });</script>
+  </div>
+  <div class="wrap flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6">
+    <p class="label text-white/35">© 2026 Candibly. Built for the trades.</p>
+    <a href="#main" class="label text-white/35 transition-colors hover:text-white">Back to top ↑</a>
+  </div>
+</footer>
+  <script>
+    (function () {
+      const audio = new Audio('/static/appointment-booking-recording.mp3');
+      audio.preload = 'metadata';
+      const button = document.getElementById('play');
+      const fill = document.getElementById('track-fill');
+      const now = document.getElementById('now');
+      const duration = document.getElementById('dur');
+      const bars = [...document.querySelectorAll('.wv')];
+      const playIcon = '<svg viewBox="0 0 16 16" class="ml-0.5 size-4" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>';
+      const pauseIcon = '<svg viewBox="0 0 16 16" class="size-4" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>';
+      const fmt = (s) => {
+        if (!Number.isFinite(s) || s < 0) return '0:00';
+        const n = Math.floor(s);
+        return Math.floor(n / 60) + ':' + String(n % 60).padStart(2, '0');
+      };
+      audio.addEventListener('loadedmetadata', () => { duration.textContent = fmt(audio.duration); });
+      audio.addEventListener('timeupdate', () => {
+        fill.style.width = (audio.duration ? (audio.currentTime / audio.duration) * 100 : 0) + '%';
+        now.textContent = fmt(audio.currentTime);
+      });
+      audio.addEventListener('play', () => {
+        button.innerHTML = pauseIcon;
+        bars.forEach((b, i) => { if (i % 3 === 0) b.classList.add('bg-signal'); });
+      });
+      audio.addEventListener('pause', () => {
+        button.innerHTML = playIcon;
+        bars.forEach((b) => b.classList.remove('bg-signal'));
+      });
+      audio.addEventListener('ended', () => {
+        fill.style.width = '0%';
+        now.textContent = '0:00';
+        button.innerHTML = playIcon;
+        bars.forEach((b) => b.classList.remove('bg-signal'));
+      });
+      button.addEventListener('click', () => {
+        if (audio.paused) { audio.play().catch(() => {}); } else { audio.pause(); }
+      });
+    })();
+  </script>
 </body>
-
 </html>

@@ -1,152 +1,142 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Security | Candibly</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Security practices for Candibly, the AI receptionist platform for US home service businesses."
-    />
-    <link rel="canonical" href="https://www.candibly.online/security.html" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icon.png" />
-    <link rel="stylesheet" href="static/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="static/css/main.css" />
-    <style>
-      :root {
-        --candibly-primary: #0D3B66;
-        --candibly-cta: #28A745;
-        --candibly-bg: #F8F9FA;
-        --candibly-text: #333333;
-      }
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Security | Candibly</title>
+  <meta name="description" content="How Candibly handles call data and customer information.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.candibly.online/security.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.candibly.online/security.html">
+  <meta property="og:title" content="Security | Candibly">
+  <meta property="og:description" content="How Candibly handles call data and customer information.">
+  <meta property="og:image" content="https://www.candibly.online/images/full-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tailwind.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+  <div class="wrap flex h-[72px] items-center justify-between gap-6">
+    <a href="/" aria-label="Candibly home" class="flex items-center gap-3 text-signal">
+      <svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
+      </g>
+    </svg>
+      <span class="font-display text-[22px] font-bold tracking-[-0.05em] text-ink">candibly</span>
+    </a>
+    <nav class="hidden items-center gap-9 md:flex" aria-label="Main">
+        <a href="/" class="label transition-colors text-ink/55 hover:text-ink">Home</a>
+        <a href="/#industries" class="label transition-colors text-ink/55 hover:text-ink">Industries</a>
+        <a href="/blog.html" class="label transition-colors text-ink/55 hover:text-ink">Blog</a>
+        <a href="/security.html" class="label transition-colors text-ink/55 hover:text-ink">Security</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal hidden px-4 py-2.5 text-xs sm:inline-flex">Book a demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+      <details class="relative md:hidden">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-line" aria-label="Open menu">
+          <span class="space-y-1"><span class="block h-px w-5 bg-ink"></span><span class="block h-px w-5 bg-ink"></span><span class="block h-px w-5 bg-ink"></span></span>
+        </summary>
+        <div class="absolute right-0 top-12 w-56 border border-line bg-paper p-5 shadow-[0_18px_40px_-24px_rgba(17,24,32,.5)]">
+            <a href="/" class="block border-b border-line py-3 font-display text-lg text-ink">Home</a>
+            <a href="/#industries" class="block border-b border-line py-3 font-display text-lg text-ink">Industries</a>
+            <a href="/blog.html" class="block border-b border-line py-3 font-display text-lg text-ink">Blog</a>
+            <a href="/security.html" class="block border-b border-line py-3 font-display text-lg text-ink">Security</a>
+          <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal mt-5 w-full text-xs">Book a demo</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+  <main id="main">
+    <section class="border-b border-line bg-mist">
+      <div class="wrap py-14 lg:py-20">
+        <p class="label text-signal">Legal</p>
 
-      body {
-        background: var(--candibly-bg);
-        color: var(--candibly-text);
-      }
-
-      header {
-        background: var(--candibly-primary) !important;
-        border-bottom: 0 !important;
-      }
-
-      header a,
-      header p {
-        color: #ffffff !important;
-      }
-
-      .header-action-btn {
-        background: var(--candibly-cta) !important;
-        border-color: var(--candibly-cta) !important;
-        color: #ffffff !important;
-      }
-
-      .footer-area,
-      .footer-area p,
-      .footer-area a,
-      .footer-area li {
-        color: #eaf2ff !important;
-      }
-    </style>
-  </head>
-  <body>
-    <header style="background: #ffffff; border-bottom: 1px solid #eee;">
-      <div class="container py-4 d-flex align-items-center justify-content-between">
-        <a href="/" class="d-inline-flex align-items-center">
-          <img
-            src="/images/candibly-logo.png"
-            alt="Candibly Logo"
-            height="48"
-          />
-        </a>
-        <a
-          href="https://cal.com/aivox-agency/15min?overlayCalendar=true"
-          class="header-action-btn"
-        >
-          Schedule a Demo
-        </a>
       </div>
-    </header>
-
-    <main class="pt-80 pb-80">
-      <div class="container">
-        <h1 class="mb-4">Security</h1>
-        <p class="text-muted">Last updated: February 21, 2026</p>
-        <p>
+    </section>
+    <article class="wrap doc py-16 lg:py-24">
+      <h1>Security</h1>
+      <p class="muted">Last updated: February 21, 2026</p>
+      <p>
           We take security seriously and design Candibly to protect customer
           data, call records, and scheduling information.
         </p>
-
-        <h3 class="mt-5">Security practices</h3>
-        <ul>
-          <li>Encrypted data in transit using TLS.</li>
-          <li>Role-based access controls for internal systems.</li>
-          <li>Logging and monitoring to detect suspicious activity.</li>
-          <li>Regular dependency updates and vulnerability reviews.</li>
-        </ul>
-
-        <h3 class="mt-5">Data handling</h3>
-        <p>
+      <h3>Security practices</h3>
+      <ul><li>Encrypted data in transit using TLS.</li><li>Role-based access controls for internal systems.</li><li>Logging and monitoring to detect suspicious activity.</li><li>Regular dependency updates and vulnerability reviews.</li></ul>
+      <h3>Data handling</h3>
+      <p>
           We process call metadata and transcripts to deliver the service. Data
           is retained only as long as needed to support your account and
           reporting requirements.
         </p>
-
-        <h3 class="mt-5">Report a security concern</h3>
-        <p>
+      <h3>Report a security concern</h3>
+      <p>
           If you believe you have found a security issue, please contact us via
           the demo link and we will respond promptly.
         </p>
+      <div class="mt-16 flex flex-wrap gap-6 border-t border-line pt-10">
+        <a href="/" class="text-link">Back to home</a>
+        <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="text-link">Book a demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
       </div>
-    </main>
-
-    <footer class="footer-area" style="background-color: #0D3B66;">
-      <div class="container">
-        <div class="footer-bottom tp_fade_bottom_footer">
-          <div class="row align-items-center">
-            <div class="col-md-6">
-              <div
-                class="footer-bottom-copyright d-flex justify-content-center justify-content-md-start"
-              >
-                <p>&copy; 2026 Candibly All Rights Reserved.</p>
-              </div>
-            </div>
-            <div class="col-md-6">
-              <div
-                class="footer-bottom-menu d-flex justify-content-center justify-content-md-end"
-              >
-                <ul>
-                  <li><a href="/industries/roofing.html">Roofing</a></li>
-                  <li><a href="/industries/hvac.html">HVAC</a></li>
-                  <li><a href="/industries/plumbing.html">Plumbing</a></li>
-                  <li><a href="/industries/electrical.html">Electrical</a></li>
-                  <li><a href="/industries/landscaping.html">Landscaping</a></li>
-                  <li><a href="/industries/auto-detailing.html">Auto Detailing</a></li>
-                  <li><a href="/privacy.html">Privacy Policy</a></li>
-                  <li><a href="/terms.html">Terms of Service</a></li>
-                  <li><a href="/security.html">Security</a></li>
-                  <li><a href="/blog.html">Blog</a></li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+    </article>
+  </main>
+<footer class="bg-ink text-white">
+  <div class="wrap grid gap-14 py-16 md:grid-cols-[1.3fr_1fr] lg:py-20">
+    <div>
+      <a href="/" aria-label="Candibly home" class="inline-flex items-center gap-3 text-signal">
+        <svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
+      </g>
+    </svg>
+        <span class="font-display text-[22px] font-bold tracking-[-0.05em] text-white">candibly</span>
+      </a>
+      <p class="mt-6 max-w-sm text-white/55">An AI receptionist for US home service teams. Every call answered, qualified, and booked — nights and weekends included.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+        <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="text-link text-white">Book a demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+        <a href="https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F" class="text-link text-white">Message on WhatsApp <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
       </div>
-    </footer>
-  <!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/5fbcd7a7a1d54c18d8ecc976/1jjf5uc9k';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
+    </div>
+    <div class="grid grid-cols-2 gap-8">
+      <div>
+        <p class="label mb-5 text-signal">Product</p>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a class="transition-colors hover:text-white" href="/#how">How it works</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#call">Hear a real call</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#intake">Call intake</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#industries">Industries</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-5 text-signal">Company</p>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a class="transition-colors hover:text-white" href="/blog.html">Blog</a></li>
+          <li><a class="transition-colors hover:text-white" href="/security.html">Security</a></li>
+          <li><a class="transition-colors hover:text-white" href="/privacy.html">Privacy</a></li>
+          <li><a class="transition-colors hover:text-white" href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6">
+    <p class="label text-white/35">© 2026 Candibly. Built for the trades.</p>
+    <a href="#main" class="label text-white/35 transition-colors hover:text-white">Back to top ↑</a>
+  </div>
+</footer>
 
 </body>
 </html>

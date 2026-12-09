@@ -1,391 +1,136 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <meta charset="utf-8" />
-    <title>Blog | Candibly</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Read the Candibly blog for insights on AI receptionists, call answering technology, and small business trends."
-    />
-    <link rel="canonical" href="https://www.candibly.online/blog.html" />
-    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lato:wght@300;400;700&display=swap"
-      as="style"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Lato:wght@300;400;700&display=swap"
-        rel="stylesheet"
-      />
-    </noscript>
-    <link rel="stylesheet" href="static/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="static/css/main.css" />
-    <style>
-      :root {
-        --navy: #0d1f35;
-        --red: #d62d20;
-        --red2: #b52318;
-        --light: #f5f7fa;
-        --white: #ffffff;
-        --text: #2d3748;
-        --muted: #64748b;
-        --border: #dde3ec;
-        --radius: 6px;
-        --shadow: 0 4px 24px rgba(13, 31, 53, 0.1);
-        --shadow-lg: 0 12px 48px rgba(13, 31, 53, 0.16);
-      }
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blog | Candibly</title>
+  <meta name="description" content="Insights on AI receptionists, call conversion and home service operations.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://www.candibly.online/blog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.candibly.online/blog.html">
+  <meta property="og:title" content="Blog | Candibly">
+  <meta property="og:description" content="Insights on AI receptionists, call conversion and home service operations.">
+  <meta property="og:image" content="https://www.candibly.online/images/full-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tailwind.css">
+</head>
+<body>
+  <a href="#main" class="skip-link">Skip to content</a>
+<header class="sticky top-0 z-40 border-b border-line bg-paper/95 backdrop-blur">
+  <div class="wrap flex h-[72px] items-center justify-between gap-6">
+    <a href="/" aria-label="Candibly home" class="flex items-center gap-3 text-signal">
+      <svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
+      </g>
+    </svg>
+      <span class="font-display text-[22px] font-bold tracking-[-0.05em] text-ink">candibly</span>
+    </a>
+    <nav class="hidden items-center gap-9 md:flex" aria-label="Main">
+        <a href="/" class="label transition-colors text-ink/55 hover:text-ink">Home</a>
+        <a href="/#industries" class="label transition-colors text-ink/55 hover:text-ink">Industries</a>
+        <a href="/blog.html" class="label transition-colors text-signal">Blog</a>
+        <a href="/security.html" class="label transition-colors text-ink/55 hover:text-ink">Security</a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal hidden px-4 py-2.5 text-xs sm:inline-flex">Book a demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+      <details class="relative md:hidden">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-line" aria-label="Open menu">
+          <span class="space-y-1"><span class="block h-px w-5 bg-ink"></span><span class="block h-px w-5 bg-ink"></span><span class="block h-px w-5 bg-ink"></span></span>
+        </summary>
+        <div class="absolute right-0 top-12 w-56 border border-line bg-paper p-5 shadow-[0_18px_40px_-24px_rgba(17,24,32,.5)]">
+            <a href="/" class="block border-b border-line py-3 font-display text-lg text-ink">Home</a>
+            <a href="/#industries" class="block border-b border-line py-3 font-display text-lg text-ink">Industries</a>
+            <a href="/blog.html" class="block border-b border-line py-3 font-display text-lg text-signal">Blog</a>
+            <a href="/security.html" class="block border-b border-line py-3 font-display text-lg text-ink">Security</a>
+          <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal mt-5 w-full text-xs">Book a demo</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+  <main id="main">
+    <section class="wrap py-20 lg:py-28">
+      <p class="label text-signal">Candibly insights</p>
+      <h1 class="mt-6 max-w-3xl font-display text-5xl font-semibold leading-[1.02] tracking-[-0.05em] sm:text-6xl">Notes on calls, lead conversion and the trades.</h1>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink/55">Practical reading for HVAC, plumbing, electrical and other home service teams trying to stop losing work to voicemail.</p>
 
-      body {
-        font-family: "Lato", sans-serif;
-        background: var(--white);
-        color: var(--text);
-        line-height: 1.65;
-      }
-
-      h1,
-      h2,
-      h3,
-      h4,
-      h5 {
-        font-family: "Barlow Condensed", sans-serif;
-        text-transform: uppercase;
-        letter-spacing: 0.01em;
-        line-height: 1.05;
-        color: var(--navy);
-      }
-
-      a {
-        color: inherit;
-      }
-
-      .container {
-        max-width: 1180px;
-      }
-
-      .btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        font-family: "Barlow Condensed", sans-serif;
-        font-size: 17px;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 14px 32px;
-        border-radius: var(--radius);
-        cursor: pointer;
-        transition: all 0.2s ease;
-        border: 2px solid transparent;
-        text-decoration: none;
-      }
-
-      .btn-sm {
-        padding: 10px 22px;
-        font-size: 14px;
-      }
-
-      .btn-red {
-        background: var(--red);
-        color: var(--white);
-        border-color: var(--red);
-        box-shadow: 0 6px 20px rgba(214, 45, 32, 0.3);
-      }
-
-      .btn-red:hover {
-        color: var(--white);
-        background: var(--red2);
-        border-color: var(--red2);
-        transform: translateY(-2px);
-      }
-
-      .btn-outline-navy {
-        background: transparent;
-        color: var(--navy);
-        border-color: var(--navy);
-      }
-
-      .btn-outline-navy:hover {
-        background: var(--navy);
-        color: var(--white);
-      }
-
-      .header {
-        background: var(--white);
-        border-bottom: 1px solid var(--border);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        box-shadow: 0 2px 12px rgba(13, 31, 53, 0.07);
-      }
-
-      .header-inner {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 16px 0;
-      }
-
-      .header-logo img {
-        height: 60px;
-        width: auto;
-      }
-
-      .header-cta-wrap {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-      }
-
-      .footer {
-        background: #08192b;
-        padding: 48px 0 32px;
-      }
-
-      .footer-inner {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 40px;
-        padding-bottom: 32px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-        margin-bottom: 24px;
-      }
-
-      .footer-brand img {
-        height: 60px;
-        margin-bottom: 14px;
-      }
-
-      .footer-brand p {
-        font-size: 13px;
-        color: rgba(255, 255, 255, 0.4);
-        line-height: 1.6;
-        max-width: 260px;
-      }
-
-      .footer-links {
-        display: flex;
-        gap: 32px;
-        flex-wrap: wrap;
-      }
-
-      .footer-links a {
-        font-size: 13px;
-        color: rgba(255, 255, 255, 0.45);
-      }
-
-      .footer-copy {
-        font-size: 12px;
-        color: rgba(255, 255, 255, 0.3);
-      }
-
-      .blog-hero {
-        background:
-          radial-gradient(circle at 12% 20%, rgba(240, 165, 0, 0.1), transparent 50%),
-          radial-gradient(circle at 85% 18%, rgba(214, 45, 32, 0.18), transparent 40%),
-          linear-gradient(140deg, #0d1f35, #162d4a);
-        color: rgba(255, 255, 255, 0.9);
-        border-radius: 24px;
-        padding: 3rem 2rem;
-        box-shadow: 0 22px 60px rgba(13, 31, 53, 0.24);
-      }
-
-      .blog-hero p {
-        color: rgba(255, 255, 255, 0.72);
-        margin-bottom: 0;
-      }
-
-      .blog-hero h1 {
-        color: #fff;
-      }
-
-      .blog-pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.45rem;
-        background: rgba(255, 255, 255, 0.16);
-        color: #fff;
-        border: 1px solid rgba(255, 255, 255, 0.26);
-        border-radius: 999px;
-        padding: 0.35rem 0.8rem;
-        font-size: 0.8rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      .post-card {
-        margin-top: 2rem;
-        background: var(--white);
-        border-radius: 20px;
-        box-shadow: var(--shadow);
-        border: 1px solid var(--border);
-        overflow: hidden;
-      }
-
-      .post-card-body {
-        padding: 2rem;
-      }
-
-      .post-card h2 {
-        font-size: clamp(1.35rem, 2.2vw, 2rem);
-        line-height: 1.3;
-        margin-bottom: 0.75rem;
-      }
-
-      .post-meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.75rem;
-        margin-bottom: 1rem;
-      }
-
-      .post-meta span {
-        background: #eef2f8;
-        color: var(--navy);
-        border-radius: 999px;
-        padding: 0.3rem 0.8rem;
-        font-size: 0.84rem;
-        font-weight: 500;
-      }
-
-      .post-link {
-        color: var(--red);
-        font-weight: 700;
-        text-decoration: none;
-      }
-
-      .post-link:hover {
-        color: var(--red2);
-      }
-
-      .section-wrap {
-        padding-top: 4.5rem;
-        padding-bottom: 4.5rem;
-      }
-
-      @media (max-width: 767px) {
-        .header-inner {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-
-        .blog-hero {
-          padding: 2.25rem 1.25rem;
-          border-radius: 18px;
-        }
-
-        .post-card-body {
-          padding: 1.25rem;
-        }
-      }
-    </style>
-  </head>
-  <body>
-    <header class="header">
-      <div class="container">
-        <div class="header-inner">
-          <a href="/" class="header-logo d-inline-flex align-items-center">
-            <img src="/images/candibly-logo.svg" alt="Candibly Logo" />
-          </a>
-          <div class="header-cta-wrap">
-            <a href="/" class="btn btn-outline-navy btn-sm">Home</a>
-            <a
-              href="https://cal.com/aivox-agency/15min?overlayCalendar=true"
-              class="btn btn-red btn-sm"
-            >
-              Schedule a Demo
-            </a>
+      <article class="group mt-16 grid gap-8 border-t border-line pt-10 lg:grid-cols-[1fr_.7fr] lg:gap-16">
+        <div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 label text-ink/40">
+            <span class="text-signal">Featured</span><span>March 2026</span><span>8 min read</span>
+          </div>
+          <h2 class="mt-6 font-display text-3xl font-semibold leading-tight tracking-[-0.04em] transition-colors group-hover:text-signal sm:text-4xl">
+            <a href="/blog-silent-revolution.html">The silent revolution: AI receptionists for small service businesses</a>
+          </h2>
+          <p class="mt-5 max-w-xl leading-relaxed text-ink/55">Why always-on call answering is moving from a luxury to a basic expectation — and what it changes for a small crew that can't miss a job.</p>
+          <a href="/blog-silent-revolution.html" class="text-link mt-8">Read article <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+        </div>
+        <div class="aspect-[4/3] overflow-hidden bg-steel p-8 text-white">
+          <p class="label text-signal">From the article</p>
+          <p class="mt-8 font-display text-2xl font-semibold leading-snug tracking-[-0.03em]">"For a small business, a missed call is a missed invoice."</p>
+          <div class="mt-10 flex items-end gap-1" aria-hidden="true">
+            <span class="h-4 w-2 bg-white/25"></span><span class="h-9 w-2 bg-white/25"></span><span class="h-6 w-2 bg-white/25"></span><span class="h-14 w-2 bg-signal"></span><span class="h-8 w-2 bg-white/25"></span><span class="h-12 w-2 bg-white/25"></span><span class="h-5 w-2 bg-white/25"></span><span class="h-10 w-2 bg-white/25"></span>
           </div>
         </div>
+      </article>
+    </section>
+  </main>
+<footer class="bg-ink text-white">
+  <div class="wrap grid gap-14 py-16 md:grid-cols-[1.3fr_1fr] lg:py-20">
+    <div>
+      <a href="/" aria-label="Candibly home" class="inline-flex items-center gap-3 text-signal">
+        <svg viewBox="0 0 32 32" class="size-8 shrink-0" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
+      </g>
+    </svg>
+        <span class="font-display text-[22px] font-bold tracking-[-0.05em] text-white">candibly</span>
+      </a>
+      <p class="mt-6 max-w-sm text-white/55">An AI receptionist for US home service teams. Every call answered, qualified, and booked — nights and weekends included.</p>
+      <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-3">
+        <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="text-link text-white">Book a demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+        <a href="https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F" class="text-link text-white">Message on WhatsApp <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
       </div>
-    </header>
-
-    <main class="section-wrap">
-      <div class="container">
-        <section class="blog-hero">
-          <span class="blog-pill">Candibly Insights</span>
-          <h1 class="mt-3 mb-3">Blog for Home Service Growth Team</h1>
-          <p>
-            Practical insights on AI receptionists, call conversion, and service-business operations.
-            Built for HVAC, plumbing, electrical, and local trade companies.
-          </p>
-        </section>
-
-        <article class="post-card" aria-label="Featured blog post">
-          <div class="post-card-body">
-            <div class="post-meta">
-              <span>Featured</span>
-              <span>March 2026</span>
-              <span>8 min read</span>
-            </div>
-            <h2>
-              The Silent Revolution: Why AI Receptionists Are the New Norm for Small Businesses in 2026
-            </h2>
-            <p class="mb-4">
-              Missed calls are missed revenue. This deep dive explains why modern SMBs are replacing voicemail
-              and overflow answering services with always-on AI voice agents that qualify leads, book jobs,
-              and sync directly with CRMs.
-            </p>
-            <a class="post-link" href="/blog-silent-revolution.html">
-              Read article
-            </a>
-          </div>
-        </article>
-        <div class="text-center mt-5">
-          <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn btn-red">
-            Talk to Candibly
-          </a>
-        </div>
+    </div>
+    <div class="grid grid-cols-2 gap-8">
+      <div>
+        <p class="label mb-5 text-signal">Product</p>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a class="transition-colors hover:text-white" href="/#how">How it works</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#call">Hear a real call</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#intake">Call intake</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#industries">Industries</a></li>
+        </ul>
       </div>
-    </main>
-
-    <footer class="footer">
-      <div class="container">
-        <div class="footer-inner">
-          <div class="footer-brand">
-            <a href="/" aria-label="Candibly Home">
-              <img src="/images/candibly-logo.svg" alt="Candibly Logo" />
-            </a>
-            <p>
-              AI receptionist for US home service businesses. 24/7 call
-              answering, lead qualification, and job booking.
-            </p>
-            <a href="/industries/hvac.html">HVAC</a>
-            <a href="/industries/plumbing.html">Plumbing</a>
-            <a href="/industries/electrical.html">Electrical</a>
-            <a href="/industries/landscaping.html">Landscaping</a>
-            <a href="/industries/auto-detailing.html">Auto Detailing</a>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms of Service</a>
-            <a href="/security.html">Security</a>
-            <a href="/blog.html">Blog</a>
-          </nav>
-        </div>
-        <div class="footer-copy">&copy; 2026 Candibly All Rights Reserved.</div>
+      <div>
+        <p class="label mb-5 text-signal">Company</p>
+        <ul class="space-y-3 text-sm text-white/55">
+          <li><a class="transition-colors hover:text-white" href="/blog.html">Blog</a></li>
+          <li><a class="transition-colors hover:text-white" href="/security.html">Security</a></li>
+          <li><a class="transition-colors hover:text-white" href="/privacy.html">Privacy</a></li>
+          <li><a class="transition-colors hover:text-white" href="/terms.html">Terms</a></li>
+        </ul>
       </div>
-    </footer>
-  <!--Start of Tawk.to Script-->
-<script type="text/javascript">
-var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
-(function(){
-var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
-s1.async=true;
-s1.src='https://embed.tawk.to/5fbcd7a7a1d54c18d8ecc976/1jjf5uc9k';
-s1.charset='UTF-8';
-s1.setAttribute('crossorigin','*');
-s0.parentNode.insertBefore(s1,s0);
-})();
-</script>
-<!--End of Tawk.to Script-->
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-6">
+    <p class="label text-white/35">© 2026 Candibly. Built for the trades.</p>
+    <a href="#main" class="label text-white/35 transition-colors hover:text-white">Back to top ↑</a>
+  </div>
+</footer>
 
 </body>
 </html>

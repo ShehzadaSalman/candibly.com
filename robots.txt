@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://candibly.com/sitemap.xml
+Sitemap: https://www.candibly.online/sitemap.xml

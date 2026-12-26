@@ -157,7 +157,7 @@ PROBLEMS_HTML = "\n".join(
 STEPS = [
     ("01", "Candibly answers", "Every inbound call, day and night, including weekends and holidays. No voicemail, no busy signal."),
     ("02", "It qualifies and schedules", "Name, address, job type, urgency and a preferred time, then the appointment goes straight onto your calendar."),
-    ("03", "Your team gets the record", "An SMS with the details and a structured record synced to your CRM. Nothing to re-type at the shop."),
+    ("03", "Your team gets the details", "When the call ends, your dispatcher gets a text with the caller's name, address, job and preferred time."),
 ]
 STEPS_HTML = "\n".join(
     f'''          <li class="group grid gap-2 border-b border-line py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
@@ -196,7 +196,7 @@ FAQS = [
     ("What happens with emergency calls?", "You set the rules. Urgent calls can be routed to your on-call tech instead of being booked as a routine visit."),
     ("What happens when the AI can't help?", "You choose the handoff rules during setup, including who gets urgent calls. For the rest, your dispatcher gets a text with the caller's details when the call ends, so a person can call back."),
     ("Are calls recorded, and do callers have to agree?", f'Candibly keeps call records and transcripts to run the service. The rules on recording depend on where you and the caller are. <a {LINK} href="https://www.law.cornell.edu/uscode/text/18/2511">Federal law</a> generally allows it when one person on the call agrees. Some states go further: <a {LINK} href="https://codes.findlaw.com/ca/penal-code/pen-sect-632/">California</a> requires everyone on a confidential call to agree. Check the rules for your state before you go live, and ask us how consent is handled on your line.'),
-    ("Which tools does Candibly work with?", "ServiceTitan, Jobber, HubSpot, Salesforce, Calendly and WhatsApp. Tell us what you run and we'll confirm what gets saved where before you start."),
+    ("Does Candibly connect to my CRM?", "Not yet. After each call, your team gets a text with the caller's details. If you need them in your CRM or field-service tool, tell us which one you use when you book a demo."),
     ("What about spam calls?", f'Forwarding your number does not filter spam, so some will come through. Your phone company may offer call blocking or labeling that works before a call is forwarded. The <a {LINK} href="https://consumer.ftc.gov/articles/how-block-unwanted-calls-0">FTC explains the options</a>. Ask us on the demo how spam calls count toward your bill.'),
     ("We already have a receptionist. Do we need this?", "It can work alongside them. Candibly covers the calls they can't take: nights, weekends, and the busy stretch when everyone's on a job."),
     ("Can I cancel?", "Yes, at any time. Candibly is month to month, with no contract."),
@@ -305,7 +305,7 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
     <section id="what" class="scroll-mt-24 border-b border-line">
       <div class="wrap grid gap-6 py-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-16">
         <h2 class="display text-[clamp(2rem,3.1vw,2.8rem)]">What is Candibly?</h2>
-        <p class="max-w-2xl text-lg leading-[1.65] text-ink-soft">Candibly is an AI receptionist for US home service businesses: roofing, HVAC, plumbing, electrical and landscaping companies, plus auto detailers. It answers your phone 24/7, asks callers what they need, books the visit on your calendar, texts your dispatcher a summary, and saves the details to your CRM.</p>
+        <p class="max-w-2xl text-lg leading-[1.65] text-ink-soft">Candibly is an AI receptionist for US home service businesses: roofing, HVAC, plumbing, electrical and landscaping companies, plus auto detailers. It answers your phone 24/7, asks callers what they need, books the visit on your calendar, and texts your dispatcher a summary.</p>
       </div>
     </section>
 
@@ -342,8 +342,7 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
           <p class="mt-5 max-w-md leading-relaxed text-white/75">The same fields on every call, in the same order. Your team reads the sheet before the van pulls out, not after a game of phone tag.</p>
           <ul class="mt-7 space-y-3 text-sm text-white/75">
             <li class="flex items-start gap-3">{CHECK}<span>SMS to your dispatcher the moment the call ends.</span></li>
-            <li class="flex items-start gap-3">{CHECK}<span>Synced to the CRM or field-service tool you already run.</span></li>
-            <li class="flex items-start gap-3">{CHECK}<span>Consent captured before anything is written back.</span></li>
+            <li class="flex items-start gap-3">{CHECK}<span>Name, address, job and preferred time, all in one message.</span></li>
           </ul>
         </div>
 
@@ -356,7 +355,7 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
 {RECORD_HTML}
           </dl>
           <div class="flex items-center justify-between border-t border-white/10 px-5 py-3">
-            <span class="label text-white/60">Synced · Jobber</span>
+            <span class="label text-white/60">Texted to dispatcher</span>
             <span class="label tnum text-white/60">19:44</span>
           </div>
           <figcaption class="border-t border-white/10 px-5 py-3 text-[11px] leading-relaxed text-white/55">Illustrative record. Customer details anonymised.</figcaption>
@@ -418,24 +417,6 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
 
           <a href="{CAL}" class="btn-signal mt-7 w-full sm:w-auto">See it answer these {ARROW}</a>
         </div>
-      </div>
-    </section>
-
-    <section class="wrap py-14 lg:py-16">
-      <div class="flex flex-col gap-7 border-y border-line py-9 sm:flex-row sm:items-center sm:justify-between">
-        <div class="max-w-xs">
-          <p class="label text-signal-deep">Integrations</p>
-          <h2 class="mt-3 font-display text-xl font-semibold leading-[1.15] tracking-[-0.025em]">Works with your CRM, calendar and field-service tools</h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-soft">Your calendar, CRM and field-service stack. No new system to learn.</p>
-        </div>
-        <ul class="grid grid-cols-3 items-center gap-x-8 gap-y-6 sm:flex sm:flex-wrap sm:justify-end sm:gap-x-10">
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/service-titan.png" alt="ServiceTitan logo" width="149" height="125" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/jobber.jpeg" alt="Jobber logo" width="148" height="148" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/hubspot.png" alt="HubSpot logo" width="225" height="225" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/whatsapp.png" alt="WhatsApp logo" width="225" height="225" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/6.png" alt="Salesforce logo" width="120" height="120" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/calendly.png" alt="Calendly logo" width="225" height="225" loading="lazy"></li>
-        </ul>
       </div>
     </section>
 
@@ -683,7 +664,7 @@ ARTICLE = '''<p>For small business owners the question used to be whether to use
         <li><strong>Book the appointment:</strong> put the visit on your calendar while the caller is still on the line.</li>
         <li><strong>Answer common questions:</strong> cover things like your service area and hours without pulling anyone off a job.</li>
       </ul>
-      <h2>3. Call details that reach your other tools</h2>
+      <h2>3. Call details that reach your team</h2>
       <p>Answering is half the job. The other half is getting the details to the people who do the work. Features vary by product, so ask which of these you will get.</p>
       <table>
         <thead><tr><th>Feature</th><th>What it does for a small team</th></tr></thead>
@@ -693,6 +674,7 @@ ARTICLE = '''<p>For small business owners the question used to be whether to use
           <tr><td>CRM sync</td><td>The caller's details land in the system you already use, with no retyping.</td></tr>
         </tbody>
       </table>
+      <p>Candibly texts your dispatcher after each call. It does not sync to a CRM yet.</p>
       <h2>4. Fewer interruptions on the job</h2>
       <p>Small business owners wear a lot of hats. Every time the phone rings while you are on a ladder or with a customer, the work stops.</p>
       <p>An AI receptionist takes the routine calls and passes on the urgent ones. You decide what counts as urgent.</p>
@@ -809,7 +791,7 @@ NOT_FOUND = f'''    <section class="wrap py-24 text-center sm:py-32">
 HOME_SCHEMA = [
     {"@type": "SoftwareApplication", "name": "Candibly", "url": BASE + "/",
      "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
-     "description": "AI receptionist that answers inbound calls for US home service businesses, qualifies the caller, books the appointment and sends the details to the dispatcher and CRM.",
+     "description": "AI receptionist that answers inbound calls for US home service businesses, qualifies the caller, books the appointment and texts the details to the dispatcher.",
      "publisher": {"@id": ORG_ID}},
     faq_schema(FAQS),
 ]

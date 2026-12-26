@@ -6,8 +6,8 @@ Key facts:
 
 - Answers inbound calls day and night, including weekends and holidays. No voicemail, no busy signal.
 - Collects the same intake fields on every call: name, callback number, address, job type, urgency, access notes and preferred time window.
-- Books the appointment, sends the dispatcher an SMS when the call ends, and syncs a structured record to the business's CRM or field-service tool. Consent is captured before anything is written back.
-- Connects to common CRMs, calendars and field-service tools, including ServiceTitan, Jobber, HubSpot and Salesforce.
+- Books the appointment, and sends the dispatcher an SMS with the caller's details when the call ends.
+- Does not connect to CRMs or field-service tools yet.
 - Businesses keep their existing phone number and forward the calls they miss (after hours, peak times or overflow). Setup usually takes 24–48 hours.
 - Urgent calls can be routed to an on-call technician instead of being booked as a routine visit.
 - Month-to-month pricing with no contract and no setup fee. Cancel anytime.
@@ -15,7 +15,7 @@ Key facts:
 
 ## Main pages
 
-- [Home](https://www.candibly.online/): How Candibly works, a recorded booking call, a missed-call cost calculator, integrations and FAQ
+- [Home](https://www.candibly.online/): How Candibly works, a recorded booking call, a missed-call cost calculator and FAQ
 - [Security](https://www.candibly.online/security.html): How Candibly handles call data and customer information
 
 ## Industries

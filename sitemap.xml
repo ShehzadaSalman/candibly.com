@@ -2,62 +2,50 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.candibly.online/</loc>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://www.candibly.online/blog-silent-revolution.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://www.candibly.online/blog.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/industries/roofing.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/industries/hvac.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/industries/plumbing.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/industries/electrical.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/industries/landscaping.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/industries/auto-detailing.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.candibly.online/blog.html</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://www.candibly.online/blog-silent-revolution.html</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/privacy.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-02-21</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/terms.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-02-21</lastmod>
   </url>
   <url>
     <loc>https://www.candibly.online/security.html</loc>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <lastmod>2026-02-21</lastmod>
   </url>
 </urlset>

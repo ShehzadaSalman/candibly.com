@@ -20,7 +20,8 @@ def main():
     stamped = f"/assets/tailwind.css?v={version}"
     changed = 0
 
-    for page in sorted(ROOT.glob("*.html")) + sorted(ROOT.glob("industries/*.html")):
+    folders = ("", "industries/", "guides/", "compare/", "integrations/", "calls/", "drafts/**/")
+    for page in sorted(p for folder in folders for p in ROOT.glob(folder + "*.html")):
         text = page.read_text()
         updated = PATTERN.sub(stamped, text)
         if updated != text:

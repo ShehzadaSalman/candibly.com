@@ -1,0 +1,7 @@
+# Build inputs, unfinished pages and old template files. None of these are
+# part of the site, and all of them would be crawlable if deployed.
+/tools
+/src
+/seo
+/drafts
+/assets/images/work

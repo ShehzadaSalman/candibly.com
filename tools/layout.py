@@ -7,7 +7,7 @@ import re
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://www.candibly.online"
-CAL = "https://cal.com/aivox-agency/15min?overlayCalendar=true"
+CAL = "https://cal.com/candibly/15min"
 WA = "https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F"
 
 # ---------------------------------------------------------- owner switches

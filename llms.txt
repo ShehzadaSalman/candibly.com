@@ -1,0 +1,38 @@
+# Candibly
+
+> Candibly is an AI receptionist for US home service businesses. It answers every inbound call 24/7, qualifies the caller, and books the appointment onto the business's calendar, so jobs aren't lost to voicemail or missed calls.
+
+Key facts:
+
+- Answers inbound calls day and night, including weekends and holidays. No voicemail, no busy signal.
+- Collects the same intake fields on every call: name, callback number, address, job type, urgency, access notes and preferred time window.
+- Books the appointment, sends the dispatcher an SMS when the call ends, and syncs a structured record to the business's CRM or field-service tool. Consent is captured before anything is written back.
+- Connects to common CRMs, calendars and field-service tools, including ServiceTitan, Jobber, HubSpot and Salesforce.
+- Businesses keep their existing phone number and forward the calls they miss (after hours, peak times or overflow). Setup usually takes 24–48 hours.
+- Urgent calls can be routed to an on-call technician instead of being booked as a routine visit.
+- Month-to-month pricing with no contract and no setup fee. Cancel anytime.
+- Book a demo: https://cal.com/aivox-agency/15min
+
+## Main pages
+
+- [Home](https://www.candibly.online/): How Candibly works, a recorded booking call, a missed-call cost calculator, integrations and FAQ
+- [Security](https://www.candibly.online/security.html): How Candibly handles call data and customer information
+
+## Industries
+
+- [Roofing](https://www.candibly.online/industries/roofing.html): Leak calls, storm damage, roof replacement inquiries and estimate bookings
+- [HVAC](https://www.candibly.online/industries/hvac.html): No-heat and AC repair calls, furnace repair, maintenance and replacement
+- [Plumbing](https://www.candibly.online/industries/plumbing.html): Urgent leaks, drain backups, water heaters and burst pipes
+- [Electrical](https://www.candibly.online/industries/electrical.html): Safety-sensitive requests, outages, panels, lighting and EV charger installs
+- [Landscaping](https://www.candibly.online/industries/landscaping.html): New project estimates, recurring maintenance, irrigation and seasonal work
+- [Auto Detailing](https://www.candibly.online/industries/auto-detailing.html): Mobile detailing, ceramic coating, paint correction bookings, quotes and reschedules
+
+## Blog
+
+- [Blog index](https://www.candibly.online/blog.html): Articles on AI receptionists, call conversion and home service operations
+- [The Silent Revolution: Why AI Receptionists are the New Norm for Small Businesses in 2026](https://www.candibly.online/blog-silent-revolution.html): Why AI receptionists are becoming standard for small home service businesses
+
+## Optional
+
+- [Privacy Policy](https://www.candibly.online/privacy.html)
+- [Terms of Service](https://www.candibly.online/terms.html)

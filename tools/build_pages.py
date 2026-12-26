@@ -4,7 +4,10 @@
 import html
 import re
 
-from layout import ARROW, BASE, CAL, CHECK, FOOTER_LINE, PAUSE, PLAY, ROOT, WA, shell, write, write_sitemap
+from layout import (
+    ARROW, BASE, CAL, CHECK, FOOTER_LINE, OG_IMAGE, ORG_ID, PAUSE, PLAY,
+    ROOT, UPDATED, WA, faq_list, faq_schema, shell, write, write_sitemap,
+)
 
 SOURCE = ROOT / "tools" / "source"
 
@@ -191,20 +194,6 @@ FAQS = [
     ("Does it work with our CRM?", "Candibly connects to common CRMs, calendars and field-service tools including ServiceTitan, Jobber, HubSpot and Salesforce."),
     ("Is there a contract?", "No. Month-to-month, no setup fee, cancel anytime."),
 ]
-FAQS_HTML = "\n".join(
-    f'''          <details class="group border-b border-line">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-semibold tracking-[-0.015em] transition-colors hover:text-signal-deep marker:hidden">
-              {q}
-              <span class="relative grid size-6 shrink-0 place-items-center" aria-hidden="true">
-                <span class="absolute h-px w-3.5 bg-current"></span>
-                <span class="absolute h-3.5 w-px bg-current transition-transform duration-300 group-open:rotate-90 group-open:opacity-0"></span>
-              </span>
-            </summary>
-            <p class="max-w-2xl pb-5 pr-10 leading-relaxed text-ink-soft">{a}</p>
-          </details>'''
-    for q, a in FAQS
-)
-
 CALC_SCRIPT = '''  <script>
     (function () {
       var calls = document.getElementById('calls');
@@ -450,7 +439,7 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
           <a href="{WA}" class="link-quiet mt-3 py-2 text-signal-deep">Ask on WhatsApp {ARROW}</a>
         </div>
         <div class="reveal border-t border-line">
-{FAQS_HTML}
+{faq_list(FAQS)}
         </div>
       </div>
     </section>
@@ -590,26 +579,33 @@ def industry_page(d, slug):
     </section>'''
     meta = INDUSTRIES[slug]
     return shell(body, meta["title"], meta["desc"], f"/industries/{slug}", "industries",
+                 crumbs=[(meta["name"], f"/industries/{slug}")],
                  footer_line=meta.get("footer", FOOTER_LINE))
 
 
 INDUSTRIES = {
     "roofing.html": dict(
+        name="Roofing",
         title="AI Receptionist for Roofing Contractors | Candibly",
         desc="Candibly answers roofing calls day and night, asks about the leak or storm damage, and books the estimate while your crew is still up on the roof."),
     "hvac.html": dict(
+        name="HVAC",
         title="AI Receptionist for HVAC Companies, 24/7 | Candibly",
         desc="Candibly answers HVAC calls 24/7, takes down the system, the problem and the urgency, and books the repair or tune-up straight onto your calendar."),
     "plumbing.html": dict(
+        name="Plumbing",
         title="AI Receptionist for Plumbing Contractors | Candibly",
         desc="Candibly answers plumbing calls day and night, sorts a burst pipe from a slow drain, and books the visit or alerts your on-call plumber by the rules."),
     "electrical.html": dict(
+        name="Electrical",
         title="AI Receptionist for Electrical Contractors | Candibly",
         desc="Candibly answers calls for electricians 24/7, flags the ones that sound unsafe, and books panel, lighting and EV charger work onto your calendar."),
     "landscaping.html": dict(
+        name="Landscaping",
         title="AI Receptionist for Landscaping Companies | Candibly",
         desc="Candibly answers landscaping and lawn care calls while your crews are outside, takes the property details, and books estimates on your calendar."),
     "auto-detailing.html": dict(
+        name="Auto detailing",
         title="AI Receptionist for Auto Detailing Shops | Candibly",
         desc="Candibly answers detailing calls while your hands are on a car, asks about the vehicle and the package, and books the job in the shop or on the road.",
         footer="An AI receptionist for US auto detailers. Shop and mobile bookings answered, qualified and scheduled, evenings and weekends included."),
@@ -705,7 +701,14 @@ def blog_article():
     </article>'''
     return shell(body, "Why Small Businesses Use AI Receptionists | Candibly",
                  "Why more small service businesses are letting an AI receptionist answer the phone, what it does well, and what to check before you choose one for yours.",
-                 "/blog-silent-revolution.html", "blog", og_type="article")
+                 "/blog-silent-revolution.html", "blog", og_type="article",
+                 crumbs=[("Blog", "/blog.html"), (ARTICLE_TITLE, "/blog-silent-revolution.html")],
+                 schema=[{"@type": "BlogPosting", "headline": ARTICLE_TITLE,
+                          "url": BASE + "/blog-silent-revolution.html",
+                          "mainEntityOfPage": BASE + "/blog-silent-revolution.html",
+                          "image": BASE + OG_IMAGE["path"], "inLanguage": "en-US",
+                          "datePublished": "2026-03-02", "dateModified": UPDATED,
+                          "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}}])
 
 
 # ---------------------------------------------------------------- legal pages
@@ -760,7 +763,8 @@ def legal_page(path, title, desc):
         <a href="{CAL}" class="link">Book a demo {ARROW}</a>
       </div>
     </article>'''
-    return shell(body, title, desc, f"/{path}", "security" if path == "security.html" else "")
+    return shell(body, title, desc, f"/{path}", "security" if path == "security.html" else "",
+                 crumbs=[(title.split(":")[0].split(" for ")[0], f"/{path}")])
 
 
 NOT_FOUND = f'''    <section class="wrap py-24 text-center sm:py-32">
@@ -776,43 +780,24 @@ NOT_FOUND = f'''    <section class="wrap py-24 text-center sm:py-32">
     </section>'''
 
 
-def home_jsonld():
-    import json as _json
-    org = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Candibly",
-        "url": BASE,
-        "logo": BASE + "/icon.png",
-        "description": "AI receptionist for US home service teams. Answers every inbound call, qualifies the lead and books the job.",
-        "areaServed": "US",
-        "sameAs": [WA.split("?")[0]],
-    }
-    faq = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": q,
-             "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in FAQS
-        ],
-    }
-    blocks = [org, faq]
-    return "\n  ".join(
-        '<script type="application/ld+json">' + _json.dumps(b, separators=(",", ":")) + "</script>"
-        for b in blocks
-    )
+HOME_SCHEMA = [
+    {"@type": "SoftwareApplication", "name": "Candibly", "url": BASE + "/",
+     "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+     "description": "AI receptionist that answers inbound calls for US home service businesses, qualifies the caller, books the appointment and sends the details to the dispatcher and CRM.",
+     "publisher": {"@id": ORG_ID}},
+    faq_schema(FAQS),
+]
 
 
 def main():
     write("index.html", shell(HOME, "AI Receptionist for Home Service Businesses | Candibly",
                               "Candibly is an AI receptionist for US home service businesses. It answers calls 24/7, takes the job details, books the visit and texts your dispatcher.",
                               "/", "home", PLAYER_SCRIPT + "\n" + CALC_SCRIPT,
-                              extra_head=home_jsonld()))
+                              schema=HOME_SCHEMA))
     for slug in INDUSTRIES:
         write("industries/" + slug, industry_page(industry_data("industries/" + slug), slug))
     write("blog.html", shell(BLOG_INDEX, "AI Receptionist Blog for Home Service Teams | Candibly",
-                             "Plain-English articles for contractors on AI receptionists, missed calls and booking more jobs, written for HVAC, plumbing, electrical and other trades.", "/blog.html", "blog"))
+                             "Plain-English articles for contractors on AI receptionists, missed calls and booking more jobs, written for HVAC, plumbing, electrical and other trades.", "/blog.html", "blog", crumbs=[("Blog", "/blog.html")]))
     write("blog-silent-revolution.html", blog_article())
     for path, (title, desc) in LEGAL.items():
         write(path, legal_page(path, title, desc), LEGAL_UPDATED)

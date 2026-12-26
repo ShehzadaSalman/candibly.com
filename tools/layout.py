@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import html
+import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +73,45 @@ def plain(markup):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", markup))).strip()
 
 
-def head(title, desc, path, robots, og_type, extra_head):
+ORG_ID, SITE_ID = BASE + "/#organization", BASE + "/#website"
+
+
+def site_schema():
+    contact = [{"@type": "ContactPoint", "contactType": "sales", "url": CAL.split("?")[0], "areaServed": "US"},
+               {"@type": "ContactPoint", "contactType": "customer support", "url": WA.split("?")[0], "areaServed": "US"}]
+    if PHONE:
+        contact[0]["telephone"] = PHONE
+    return [
+        {"@type": "Organization", "@id": ORG_ID, "name": "Candibly", "url": BASE + "/",
+         "logo": BASE + "/icon.png",
+         "description": "AI receptionist for US home service businesses. Answers inbound calls, qualifies the caller and books the job.",
+         "areaServed": "US", "sameAs": [WA.split("?")[0]], "contactPoint": contact},
+        {"@type": "WebSite", "@id": SITE_ID, "name": "Candibly", "url": BASE + "/",
+         "inLanguage": "en-US", "publisher": {"@id": ORG_ID}},
+    ]
+
+
+def faq_schema(faqs):
+    """FAQPage built from the same markup the reader sees."""
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}}
+        for q, a in faqs]}
+
+
+def breadcrumb_schema(crumbs):
+    trail = [("Home", "/")] + list(crumbs)
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": name, "item": BASE + path}
+        for i, (name, path) in enumerate(trail, 1)]}
+
+
+def schema_tag(nodes):
+    data = json.dumps({"@context": "https://schema.org", "@graph": nodes},
+                      separators=(",", ":"), ensure_ascii=False).replace("</", "<\\/")
+    return f'  <script type="application/ld+json">{data}</script>'
+
+
+def head(title, desc, path, robots, og_type, nodes):
     canonical = BASE + path
     t, d = html.escape(title), html.escape(desc)
     image = BASE + OG_IMAGE["path"]
@@ -104,7 +143,7 @@ def head(title, desc, path, robots, og_type, extra_head):
   {FONTS}
   <link rel="stylesheet" href="/assets/tailwind.css">
   {ANALYTICS}
-{extra_head}'''
+{schema_tag(nodes)}'''
 
 
 # ------------------------------------------------------- header and footer
@@ -296,14 +335,31 @@ SHARED_JS = '''  <script>
   </script>'''
 
 
-def shell(body, title, desc, path, active="", scripts="", extra_head="",
+def faq_list(faqs):
+    return "\n".join(
+        f'''          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-semibold tracking-[-0.015em] transition-colors hover:text-signal-deep marker:hidden">
+              {q}
+              <span class="relative grid size-6 shrink-0 place-items-center" aria-hidden="true">
+                <span class="absolute h-px w-3.5 bg-current"></span>
+                <span class="absolute h-3.5 w-px bg-current transition-transform duration-300 group-open:rotate-90 group-open:opacity-0"></span>
+              </span>
+            </summary>
+            <div data-answer class="max-w-2xl pb-5 pr-10 leading-relaxed text-ink-soft">{a}</div>
+          </details>'''
+        for q, a in faqs
+    )
+
+
+def shell(body, title, desc, path, active="", scripts="", schema=(), crumbs=(),
           robots="index,follow", og_type="website", footer_line=FOOTER_LINE):
     if path.startswith("/drafts/"):
         robots = "noindex"
+    nodes = site_schema() + ([breadcrumb_schema(crumbs)] if crumbs else []) + list(schema)
     return f'''<!DOCTYPE html>
 <html lang="en">
 <head>
-{head(title, desc, path, robots, og_type, extra_head)}
+{head(title, desc, path, robots, og_type, nodes)}
 </head>
 <body class="min-h-screen">
   <a href="#main" class="skip-link">Skip to content</a>

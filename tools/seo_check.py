@@ -247,7 +247,7 @@ def check(pages):
     trades = [p for p in live if p.rel.startswith("industries/") and p.rel != "industries/index.html"]
     for p in trades:
         main = p.path.read_text().split("<main", 1)[1].split("</main>", 1)[0]
-        main = re.sub(r"</(p|li|td|th|h\d|div|summary)>|<br>", ". ", main)
+        main = re.sub(r"</(p|li|td|th|dt|dd|h\d|div|summary|a|span)>|<br>", ". ", main)
         plain = squash(re.sub(r"<[^>]+>", "", main))
         for sentence in re.split(r"(?<=[.?!])\s+", plain):
             if len(sentence.split()) >= 8:

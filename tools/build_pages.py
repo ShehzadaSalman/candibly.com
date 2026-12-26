@@ -979,7 +979,7 @@ def home_jsonld():
         "logo": BASE + "/icon.png",
         "description": "AI receptionist for US home service teams. Answers every inbound call, qualifies the lead and books the job.",
         "areaServed": "US",
-        "sameAs": [WA.split("?")[0].replace("wa.me/", "https://wa.me/")],
+        "sameAs": [WA.split("?")[0]],
     }
     faq = {
         "@context": "https://schema.org",

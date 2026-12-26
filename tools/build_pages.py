@@ -1,250 +1,15 @@
 #!/usr/bin/env python3
 """Generate the Candibly static pages from one shared Tailwind design system."""
 
-from pathlib import Path
 import html
 import re
 
-ROOT = Path(__file__).resolve().parents[1]
+from layout import (
+    ARROW, BASE, CAL, CHECK, FOOTER_LINE, OG_IMAGE, ORG_ID, PAUSE, PHONE, PLAY,
+    ROOT, UPDATED, WA, faq_list, faq_schema, phone_label, shell, write, write_sitemap,
+)
+
 SOURCE = ROOT / "tools" / "source"
-BASE = "https://www.candibly.online"
-GA_ID = "G-N5CXY9WGXW"
-ANALYTICS = (
-    f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
-    "  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } "
-    f"gtag('js', new Date()); gtag('config', '{GA_ID}');</script>"
-)
-CAL = "https://cal.com/aivox-agency/15min?overlayCalendar=true"
-WA = "https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F"
-
-FONTS = (
-    '<link rel="preconnect" href="https://fonts.googleapis.com">'
-    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-    '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700'
-    '&family=DM+Sans:wght@400;500;600;700'
-    '&family=IBM+Plex+Mono:wght@400;500'
-    '&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">'
-)
-
-MARK = '''<svg viewBox="0 0 32 32" class="size-8 shrink-0 transition-transform duration-500 group-hover:scale-105" aria-hidden="true">
-      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
-        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
-      </g>
-    </svg>'''
-
-ARROW = '''<svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-        <path d="M2 8h11M9 4l4 4-4 4"/>
-      </svg>'''
-
-CHECK = '''<svg viewBox="0 0 16 16" class="mt-0.5 size-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 8.5l3.5 3.5 7.5-8"/></svg>'''
-
-PLAY = '''<svg viewBox="0 0 16 16" class="ml-0.5 size-4" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>'''
-PAUSE = '''<svg viewBox="0 0 16 16" class="size-4" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg>'''
-
-NAV_ITEMS = [
-    ("Home", "/", "home"),
-    ("Industries", "/#industries", "industries"),
-    ("Missed-call cost", "/#cost", "cost"),
-    ("Blog", "/blog.html", "blog"),
-    ("Security", "/security.html", "security"),
-]
-
-
-def head(title, desc, path, og_desc=None, extra_head=""):
-    canonical = BASE + path
-    return f'''  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(title)}</title>
-  <meta name="description" content="{html.escape(desc)}">
-  <meta name="robots" content="index,follow">
-  <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f4f2ed">
-  <link rel="canonical" href="{canonical}">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="{canonical}">
-  <meta property="og:title" content="{html.escape(title)}">
-  <meta property="og:description" content="{html.escape(og_desc or desc)}">
-  <meta property="og:image" content="{BASE}/images/full-image.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/icon.png">
-  {FONTS}
-  <link rel="stylesheet" href="/assets/tailwind.css">
-  {ANALYTICS}
-{extra_head}'''
-
-
-def nav(active=""):
-    def href(key, href_value):
-        if key == "home":
-            return "#main" if active == "home" else "/"
-        return href_value
-
-    links = "\n".join(
-        f'''        <a href="{href(key, href_value)}"{" aria-current=\"page\"" if key == active else ""} class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors {"text-signal-deep" if key == active else "text-ink-soft hover:text-ink"}">
-          {name}
-          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 {"scale-x-100" if key == active else "scale-x-0 group-hover:scale-x-100"}"></span>
-        </a>'''
-        for name, href_value, key in NAV_ITEMS
-    )
-    mobile = "\n".join(
-        f'''            <a href="{href(key, href_value)}" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg {"text-signal-deep" if key == active else "text-ink"}">
-              {name}<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
-            </a>'''
-        for name, href_value, key in NAV_ITEMS
-    )
-    return f'''<header class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-xl">
-  <div class="wrap flex h-[68px] items-center justify-between gap-6">
-    <a href="/" aria-label="Candibly home" class="group flex items-center gap-2.5 text-signal-deep">
-      {MARK}
-      <span class="font-display text-[21px] font-bold tracking-[-0.05em] text-ink">candibly</span>
-    </a>
-    <nav class="hidden items-center gap-7 md:flex" aria-label="Main">
-{links}
-    </nav>
-    <div class="flex items-center gap-2">
-      <a href="{CAL}" class="btn-signal hidden min-h-0 px-4 py-2.5 text-xs sm:inline-flex">Book a demo {ARROW}</a>
-      <details class="relative md:hidden">
-        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-line text-ink transition-colors hover:border-ink/40" aria-label="Open menu">
-          <span class="space-y-[5px]"><span class="block h-px w-5 bg-current"></span><span class="block h-px w-5 bg-current"></span><span class="block h-px w-5 bg-current"></span></span>
-        </summary>
-        <div class="absolute right-0 top-[52px] w-[min(20rem,calc(100vw-2rem))] border border-line bg-paper p-4 shadow-[0_24px_60px_-32px_rgba(16,23,32,.55)]">
-{mobile}
-          <a href="{CAL}" class="btn-signal mt-4 w-full text-xs">Book a demo</a>
-          <a href="{WA}" class="link-quiet mt-4 w-full justify-center py-2 text-xs">Message on WhatsApp</a>
-        </div>
-      </details>
-    </div>
-  </div>
-</header>'''
-
-
-FOOTER = f'''<footer class="relative overflow-hidden bg-ink text-white">
-  <div class="wrap grid gap-12 py-14 md:grid-cols-[1.5fr_1fr] lg:py-16">
-    <div>
-      <a href="/" aria-label="Candibly home" class="group inline-flex items-center gap-2.5 text-signal-lift">
-        {MARK}
-        <span class="font-display text-[21px] font-bold tracking-[-0.05em] text-white">candibly</span>
-      </a>
-      <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/70">An AI receptionist for US home service teams. Every call answered, qualified, and booked, nights and weekends included.</p>
-      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <a href="{CAL}" class="btn-signal min-h-0 px-4 py-2.5 text-xs">Book a free demo {ARROW}</a>
-        <a href="{WA}" class="link-dark">Message on WhatsApp {ARROW}</a>
-      </div>
-    </div>
-    <div class="grid grid-cols-2 gap-8">
-      <div>
-        <p class="label mb-4 text-signal-lift">Product</p>
-        <ul class="space-y-3 text-sm text-white/70">
-          <li><a class="transition-colors hover:text-white" href="/#how">How it works</a></li>
-          <li><a class="transition-colors hover:text-white" href="/#call">Hear a real call</a></li>
-          <li><a class="transition-colors hover:text-white" href="/#intake">Call intake</a></li>
-          <li><a class="transition-colors hover:text-white" href="/#cost">Missed-call cost</a></li>
-          <li><a class="transition-colors hover:text-white" href="/#industries">Industries</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="label mb-4 text-signal-lift">Company</p>
-        <ul class="space-y-3 text-sm text-white/70">
-          <li><a class="transition-colors hover:text-white" href="/blog.html">Blog</a></li>
-          <li><a class="transition-colors hover:text-white" href="/security.html">Security</a></li>
-          <li><a class="transition-colors hover:text-white" href="/privacy.html">Privacy</a></li>
-          <li><a class="transition-colors hover:text-white" href="/terms.html">Terms</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="wrap flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-5">
-    <p class="label text-white/55">© 2026 Candibly. Built for the trades.</p>
-    <a href="#main" class="label text-white/55 transition-colors hover:text-white">Back to top ↑</a>
-  </div>
-  <div class="pointer-events-none select-none overflow-hidden" aria-hidden="true">
-    <p class="wrap translate-y-[22%] font-display text-[clamp(4rem,16vw,13rem)] font-bold leading-[0.72] tracking-[-0.06em] text-white/[0.055]">candibly</p>
-  </div>
-</footer>'''
-
-
-SHARED_JS = '''  <script>
-    (function () {
-      var root = document.documentElement;
-      root.classList.add('js');
-
-      /* scroll progress + header state */
-      var bar = document.getElementById('scrollbar');
-      var header = document.querySelector('header');
-      function onScroll() {
-        var max = root.scrollHeight - root.clientHeight;
-        var p = max > 0 ? root.scrollTop / max : 0;
-        if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
-        if (header) header.classList.toggle('is-scrolled', root.scrollTop > 8);
-      }
-      addEventListener('scroll', onScroll, { passive: true });
-      addEventListener('resize', onScroll);
-      onScroll();
-
-      /* staggered reveals */
-      var items = [].slice.call(document.querySelectorAll('.reveal'));
-      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if ('IntersectionObserver' in window && !still) {
-        var io = new IntersectionObserver(function (entries) {
-          entries.forEach(function (e) {
-            if (!e.isIntersecting) return;
-            e.target.classList.add('is-in');
-            io.unobserve(e.target);
-          });
-        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-        items.forEach(function (el, i) {
-          if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (i % 3) * 80 + 'ms');
-          io.observe(el);
-        });
-      } else {
-        items.forEach(function (el) { el.classList.add('is-in'); });
-      }
-
-      /* mobile menu: close on link, Escape, outside click */
-      var menu = document.querySelector('header details');
-      if (menu) {
-        menu.addEventListener('click', function (e) {
-          if (e.target.closest('a')) menu.removeAttribute('open');
-        });
-        document.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') menu.removeAttribute('open');
-        });
-        document.addEventListener('click', function (e) {
-          if (menu.open && !menu.contains(e.target)) menu.removeAttribute('open');
-        });
-      }
-    })();
-  </script>'''
-
-
-def shell(body, title, desc, path, active="", scripts="", extra_head=""):
-    return f'''<!DOCTYPE html>
-<html lang="en">
-<head>
-{head(title, desc, path, extra_head=extra_head)}
-</head>
-<body class="min-h-screen">
-  <a href="#main" class="skip-link">Skip to content</a>
-  <div id="scrollbar" class="fixed inset-x-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-signal" aria-hidden="true"></div>
-{nav(active)}
-  <main id="main">
-{body}
-  </main>
-{FOOTER}
-{SHARED_JS}
-{scripts}
-</body>
-</html>
-'''
-
-
-def write(path, content):
-    target = ROOT / path
-    target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(content)
-    print(f"wrote {path}")
-
 
 # ---------------------------------------------------------------- homepage
 
@@ -377,13 +142,13 @@ INDUSTRY_HOME = "\n".join(
 PROBLEMS = [
     ("01 / Nights", "The office is closed. The phone isn't.", "Emergency calls don't wait for business hours."),
     ("02 / Peak hours", "Your crew is on a job. The line keeps ringing.", "Candibly covers the gap without another hire."),
-    ("03 / Voicemail", "A message is not a booked job.", "Callers usually hang up and dial someone else."),
+    ("03 / Voicemail", "A message is not a booked job.", "Voicemail can't ask what broke, check the calendar or set a time."),
 ]
 PROBLEMS_HTML = "\n".join(
     f'''        <article class="reveal group relative bg-paper px-6 py-8 transition-colors duration-300 hover:bg-paper-2 sm:px-7">
           <span class="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
           <p class="label text-signal-deep">{tag}</p>
-          <h2 class="mt-3.5 max-w-[16ch] font-display text-xl font-semibold leading-[1.15] tracking-[-0.025em]">{title}</h2>
+          <h3 class="mt-3.5 max-w-[16ch] font-display text-xl font-semibold leading-[1.15] tracking-[-0.025em]">{title}</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-ink-mute">{body}</p>
         </article>'''
     for tag, title, body in PROBLEMS
@@ -421,28 +186,21 @@ RECORD_HTML = "\n".join(
     for k, v in RECORD_ROWS
 )
 
+LINK = 'class="font-medium text-signal-deep underline decoration-signal/40 underline-offset-4 hover:decoration-signal"'
 FAQS = [
-    ("Do I need to change my phone number?", "No. Keep your number and forward the calls you miss: after hours, peak times, or overflow. Setup is usually done within 24–48 hours."),
-    ("Will callers know it's an AI?", "It answers like a trained dispatcher. Clear, polite and brief. You can hear a real booking call above before deciding."),
-    ("We already have a receptionist.", "Good. Candibly covers the calls she can't take: nights, weekends, and the busy stretch when everyone's on a job."),
-    ("What about emergencies?", "You set the rules. Urgent calls can be routed to your on-call tech instead of being booked as a routine visit."),
-    ("Does it work with our CRM?", "Candibly connects to common CRMs, calendars and field-service tools including ServiceTitan, Jobber, HubSpot and Salesforce."),
-    ("Is there a contract?", "No. Month-to-month, no setup fee, cancel anytime."),
+    ("How much does Candibly cost?", "You pay month to month. There is no setup fee and no contract. We don't list prices on this page yet, so book a demo or message us on WhatsApp and we'll give you a price for your call volume."),
+    ("How long does setup take?", "Usually 24 to 48 hours. You tell us your services, service area, hours, emergency policy and handoff rules, and Candibly follows them on every call."),
+    ("Do I need to change my phone number?", "No. You keep your number and forward calls to Candibly. Most shops start with the calls they miss: after hours, at peak times, or when the line is busy."),
+    ("Will callers know it's an AI?", "Some will, some won't. Play the recorded call on this page and judge how it sounds. If you want callers told at the start that they're speaking with an AI, ask us about the greeting on the demo."),
+    ("Can it handle accents and noisy lines?", "Wind, road noise and a weak signal make any call harder, for a person or an AI. No system catches every word. Before you decide, listen to the recorded call on this page, and ask us on the demo to try the kind of calls you get."),
+    ("What happens with emergency calls?", "You set the rules. Urgent calls can be routed to your on-call tech instead of being booked as a routine visit."),
+    ("What happens when the AI can't help?", "You choose the handoff rules during setup, including who gets urgent calls. For the rest, your dispatcher gets a text with the caller's details when the call ends, so a person can call back."),
+    ("Are calls recorded, and do callers have to agree?", f'Candibly keeps call records and transcripts to run the service. The rules on recording depend on where you and the caller are. <a {LINK} href="https://www.law.cornell.edu/uscode/text/18/2511">Federal law</a> generally allows it when one person on the call agrees. Some states go further: <a {LINK} href="https://codes.findlaw.com/ca/penal-code/pen-sect-632/">California</a> requires everyone on a confidential call to agree. Check the rules for your state before you go live, and ask us how consent is handled on your line.'),
+    ("Which tools does Candibly work with?", "ServiceTitan, Jobber, HubSpot, Salesforce, Calendly and WhatsApp. Tell us what you run and we'll confirm what gets saved where before you start."),
+    ("What about spam calls?", f'Forwarding your number does not filter spam, so some will come through. Your phone company may offer call blocking or labeling that works before a call is forwarded. The <a {LINK} href="https://consumer.ftc.gov/articles/how-block-unwanted-calls-0">FTC explains the options</a>. Ask us on the demo how spam calls count toward your bill.'),
+    ("We already have a receptionist. Do we need this?", "It can work alongside them. Candibly covers the calls they can't take: nights, weekends, and the busy stretch when everyone's on a job."),
+    ("Can I cancel?", "Yes, at any time. Candibly is month to month, with no contract."),
 ]
-FAQS_HTML = "\n".join(
-    f'''          <details class="group border-b border-line">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-semibold tracking-[-0.015em] transition-colors hover:text-signal-deep marker:hidden">
-              {q}
-              <span class="relative grid size-6 shrink-0 place-items-center" aria-hidden="true">
-                <span class="absolute h-px w-3.5 bg-current"></span>
-                <span class="absolute h-3.5 w-px bg-current transition-transform duration-300 group-open:rotate-90 group-open:opacity-0"></span>
-              </span>
-            </summary>
-            <p class="max-w-2xl pb-5 pr-10 leading-relaxed text-ink-soft">{a}</p>
-          </details>'''
-    for q, a in FAQS
-)
-
 CALC_SCRIPT = '''  <script>
     (function () {
       var calls = document.getElementById('calls');
@@ -477,18 +235,21 @@ CALC_SCRIPT = '''  <script>
     })();
   </script>'''
 
+HERO_PHONE = f'<a href="tel:{PHONE}" class="btn-ghost">Call the demo line {phone_label()}</a>\n            ' if PHONE else ""
+
 HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white">
       <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(115%_85%_at_12%_-10%,rgba(196,67,42,.18),transparent_58%)]" aria-hidden="true"></div>
       <div class="wrap relative grid items-start gap-12 py-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:py-20">
         <div class="enter">
           <p class="eyebrow-dark"><span class="eyebrow-rule"></span>Built for US home service teams</p>
-          <h1 class="display mt-6 text-[clamp(2.5rem,5.2vw,4.5rem)]">
+          <h1 class="mt-6 font-display text-[clamp(1.35rem,2vw,1.75rem)] font-semibold leading-tight tracking-[-0.025em] text-white/90">AI receptionist for home service businesses</h1>
+          <p class="display mt-4 text-[clamp(2.5rem,5.2vw,4.5rem)]">
             Your phone rings.<br>Nobody answers.<br><span class="accent text-signal-lift">That's a job gone.</span>
-          </h1>
+          </p>
           <p class="mt-6 max-w-lg text-[17px] leading-[1.65] text-white/75">Candibly picks up every inbound call, finds out what the customer needs, and books the appointment before they dial the next contractor.</p>
           <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href="{CAL}" class="btn-signal">Book a free demo {ARROW}</a>
-            <a href="#call" class="link-dark py-2">Hear a real booking call <span aria-hidden="true">↓</span></a>
+            {HERO_PHONE}<a href="#call" class="link-dark py-2">Hear a real booking call <span aria-hidden="true">↓</span></a>
           </div>
           <ul class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">
             <li>No contracts</li>
@@ -541,7 +302,17 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       </div>
     </section>
 
-    <section class="border-y border-line bg-mist" aria-label="The problem">
+    <section id="what" class="scroll-mt-24 border-b border-line">
+      <div class="wrap grid gap-6 py-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-16">
+        <h2 class="display text-[clamp(2rem,3.1vw,2.8rem)]">What is Candibly?</h2>
+        <p class="max-w-2xl text-lg leading-[1.65] text-ink-soft">Candibly is an AI receptionist for US home service businesses: roofing, HVAC, plumbing, electrical and landscaping companies, plus auto detailers. It answers your phone 24/7, asks callers what they need, books the visit on your calendar, texts your dispatcher a summary, and saves the details to your CRM.</p>
+      </div>
+    </section>
+
+    <section class="border-b border-line bg-mist">
+      <div class="wrap pb-8 pt-14 lg:pt-16">
+        <h2 class="display text-[clamp(2rem,3.1vw,2.8rem)]">Why home service calls get missed</h2>
+      </div>
       <div class="wrap grid gap-px bg-line sm:grid-cols-3">
 {PROBLEMS_HTML}
       </div>
@@ -551,7 +322,8 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-20">
         <div class="reveal lg:sticky lg:top-24 lg:self-start">
           <p class="eyebrow"><span class="eyebrow-rule"></span>How it works</p>
-          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">From ring to<br>booked job.</h2>
+          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">How Candibly answers and books a call</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-ink-soft">From ring to booked job.</p>
           <p class="mt-5 max-w-sm leading-relaxed text-ink-soft">One number. Three steps. Nothing for your team to operate.</p>
           <a href="#call" class="link mt-6 py-2 text-ink">Listen to one {ARROW}</a>
         </div>
@@ -565,7 +337,8 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
         <div class="reveal">
           <p class="eyebrow-dark"><span class="eyebrow-rule"></span>Structured intake</p>
-          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">Every call,<br>dispatch-ready.</h2>
+          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">What the AI receptionist writes down</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-white/90">Every call, dispatch-ready.</p>
           <p class="mt-5 max-w-md leading-relaxed text-white/75">The same fields on every call, in the same order. Your team reads the sheet before the van pulls out, not after a game of phone tag.</p>
           <ul class="mt-7 space-y-3 text-sm text-white/75">
             <li class="flex items-start gap-3">{CHECK}<span>SMS to your dispatcher the moment the call ends.</span></li>
@@ -595,8 +368,9 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[.85fr_1.15fr] lg:gap-20 lg:py-20">
         <div class="reveal">
           <p class="eyebrow"><span class="eyebrow-rule"></span>What it costs you</p>
-          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">The calls you<br>never hear about.</h2>
-          <p class="mt-5 max-w-md leading-relaxed text-ink-soft">Most missed calls never leave a message, so the loss never shows up anywhere. Move the numbers to match your shop and see what a week of lost calls looks like.</p>
+          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">What a missed call costs a home service business</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-ink-soft">The calls you never hear about.</p>
+          <p class="mt-5 max-w-md leading-relaxed text-ink-soft">A caller who hangs up without a message leaves nothing to follow up. Move the numbers to match your shop and see what a month of missed calls could add up to.</p>
           <p class="mt-7 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-mute">Illustrative model · not a quote</p>
         </div>
 
@@ -639,7 +413,7 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
             <div class="mt-5 flex h-1.5 w-full overflow-hidden bg-line" aria-hidden="true">
               <div id="res-bar" class="h-full bg-signal transition-[width] duration-300"></div>
             </div>
-            <p class="mt-3 text-xs leading-relaxed text-ink-mute">Every missed call counted at your average ticket. Change one number above and the point still stands.</p>
+            <p class="mt-3 text-xs leading-relaxed text-ink-mute">This counts every missed call as one job at your average value, so treat it as a ceiling. Some callers would not have booked, and some call back.</p>
           </div>
 
           <a href="{CAL}" class="btn-signal mt-7 w-full sm:w-auto">See it answer these {ARROW}</a>
@@ -647,19 +421,20 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       </div>
     </section>
 
-    <section class="wrap py-14 lg:py-16" aria-label="Integrations">
+    <section class="wrap py-14 lg:py-16">
       <div class="flex flex-col gap-7 border-y border-line py-9 sm:flex-row sm:items-center sm:justify-between">
         <div class="max-w-xs">
           <p class="label text-signal-deep">Integrations</p>
+          <h2 class="mt-3 font-display text-xl font-semibold leading-[1.15] tracking-[-0.025em]">Works with your CRM, calendar and field-service tools</h2>
           <p class="mt-2 text-sm leading-relaxed text-ink-soft">Your calendar, CRM and field-service stack. No new system to learn.</p>
         </div>
         <ul class="grid grid-cols-3 items-center gap-x-8 gap-y-6 sm:flex sm:flex-wrap sm:justify-end sm:gap-x-10">
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/service-titan.png" alt="ServiceTitan" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/jobber.jpeg" alt="Jobber" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/hubspot.png" alt="HubSpot" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/whatsapp.png" alt="WhatsApp" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/6.png" alt="Salesforce" loading="lazy"></li>
-          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/calendly.png" alt="Calendly" loading="lazy"></li>
+          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/service-titan.png" alt="ServiceTitan logo" width="149" height="125" loading="lazy"></li>
+          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/jobber.jpeg" alt="Jobber logo" width="148" height="148" loading="lazy"></li>
+          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/hubspot.png" alt="HubSpot logo" width="225" height="225" loading="lazy"></li>
+          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/whatsapp.png" alt="WhatsApp logo" width="225" height="225" loading="lazy"></li>
+          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/6.png" alt="Salesforce logo" width="120" height="120" loading="lazy"></li>
+          <li><img class="h-8 w-auto opacity-45 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0" src="/static/images/apps/calendly.png" alt="Calendly logo" width="225" height="225" loading="lazy"></li>
         </ul>
       </div>
     </section>
@@ -667,9 +442,10 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
     <section id="industries" class="scroll-mt-24 border-y border-line bg-mist">
       <div class="wrap py-16 lg:py-20">
         <div class="flex flex-wrap items-end justify-between gap-8">
-          <div>
+          <div class="max-w-3xl">
             <p class="eyebrow"><span class="eyebrow-rule"></span>Industries</p>
-            <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">Built around your trade.</h2>
+            <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">AI receptionist for roofing, HVAC, plumbing, electrical, landscaping and detailing</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-ink-soft">Built around your trade.</p>
           </div>
           <p class="max-w-sm text-sm leading-relaxed text-ink-soft">Different calls, different urgency. Candibly is trained for the work you actually do.</p>
         </div>
@@ -679,16 +455,17 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       </div>
     </section>
 
-    <section class="wrap py-16 lg:py-20">
+    <section id="faq" class="wrap scroll-mt-24 py-16 lg:py-20">
       <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
         <div class="reveal lg:sticky lg:top-24 lg:self-start">
           <p class="eyebrow"><span class="eyebrow-rule"></span>Questions</p>
-          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">Before you hand<br>over the phone.</h2>
+          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">AI receptionist FAQ</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-ink-soft">Before you hand over the phone.</p>
           <p class="mt-5 max-w-xs text-sm leading-relaxed text-ink-soft">Still deciding? Send the question on WhatsApp and get a straight answer.</p>
           <a href="{WA}" class="link-quiet mt-3 py-2 text-signal-deep">Ask on WhatsApp {ARROW}</a>
         </div>
         <div class="reveal border-t border-line">
-{FAQS_HTML}
+{faq_list(FAQS)}
         </div>
       </div>
     </section>
@@ -696,8 +473,8 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
     <section class="grain relative overflow-hidden bg-signal text-white">
       <div class="wrap relative grid items-end gap-8 py-14 lg:grid-cols-[1.15fr_.85fr] lg:py-16">
         <div>
-          <p class="label text-white/80">Next call</p>
-          <h2 class="display mt-4 text-[clamp(2rem,3.9vw,3.4rem)]">Answer it before your competitor <span class="accent">does.</span></h2>
+          <h2 class="label text-white/90">See the AI receptionist answer your next call</h2>
+          <p class="display mt-4 text-[clamp(2rem,3.9vw,3.4rem)]">Answer it before your competitor <span class="accent">does.</span></p>
         </div>
         <div class="flex flex-wrap gap-3 lg:justify-end">
           <a href="{CAL}" class="btn-light">Book a free demo {ARROW}</a>
@@ -754,7 +531,7 @@ def industry_data(path):
                 cards=cards, checks=checks, cta_h2=cta_h2, cta_p=cta_p)
 
 
-def industry_page(d, slug, active_home=False):
+def industry_page(d, slug):
     calls = "\n".join(
         f'            <li class="flex items-start gap-3 border-b border-white/10 py-3 last:border-0"><span class="mt-2 size-1 shrink-0 bg-signal-lift" aria-hidden="true"></span><span>{html.escape(c)}</span></li>'
         for c in d["calls"]
@@ -826,22 +603,38 @@ def industry_page(d, slug, active_home=False):
         <a href="{CAL}" class="btn-light">Schedule a demo {ARROW}</a>
       </div>
     </section>'''
-    return shell(
-        body,
-        f'AI Receptionist for {d["eyebrow"]} | Candibly',
-        d["intro"][:155],
-        f'/industries/{slug}',
-        "industries" if not active_home else "home",
-    )
+    meta = INDUSTRIES[slug]
+    return shell(body, meta["title"], meta["desc"], f"/industries/{slug}", "industries",
+                 crumbs=[(meta["name"], f"/industries/{slug}")],
+                 footer_line=meta.get("footer", FOOTER_LINE))
 
 
 INDUSTRIES = {
-    "roofing.html": "Roofing Companies",
-    "hvac.html": "HVAC Companies",
-    "plumbing.html": "Plumbing Companies",
-    "electrical.html": "Electrical Contractors",
-    "landscaping.html": "Landscaping Companies",
-    "auto-detailing.html": "Auto Detailing Shops",
+    "roofing.html": dict(
+        name="Roofing",
+        title="AI Receptionist for Roofing Contractors | Candibly",
+        desc="Candibly answers roofing calls day and night, asks about the leak or storm damage, and books the estimate while your crew is still up on the roof."),
+    "hvac.html": dict(
+        name="HVAC",
+        title="AI Receptionist for HVAC Companies, 24/7 | Candibly",
+        desc="Candibly answers HVAC calls 24/7, takes down the system, the problem and the urgency, and books the repair or tune-up straight onto your calendar."),
+    "plumbing.html": dict(
+        name="Plumbing",
+        title="AI Receptionist for Plumbing Contractors | Candibly",
+        desc="Candibly answers plumbing calls day and night, sorts a burst pipe from a slow drain, and books the visit or alerts your on-call plumber by the rules."),
+    "electrical.html": dict(
+        name="Electrical",
+        title="AI Receptionist for Electrical Contractors | Candibly",
+        desc="Candibly answers calls for electricians 24/7, flags the ones that sound unsafe, and books panel, lighting and EV charger work onto your calendar."),
+    "landscaping.html": dict(
+        name="Landscaping",
+        title="AI Receptionist for Landscaping Companies | Candibly",
+        desc="Candibly answers landscaping and lawn care calls while your crews are outside, takes the property details, and books estimates on your calendar."),
+    "auto-detailing.html": dict(
+        name="Auto detailing",
+        title="AI Receptionist for Auto Detailing Shops | Candibly",
+        desc="Candibly answers detailing calls while your hands are on a car, asks about the vehicle and the package, and books the job in the shop or on the road.",
+        footer="An AI receptionist for US auto detailers. Shop and mobile bookings answered, qualified and scheduled, evenings and weekends included."),
 }
 
 # ---------------------------------------------------------------- blog pages
@@ -854,7 +647,7 @@ BLOG_INDEX = f'''    <section class="wrap py-14 lg:py-18">
       <article class="group mt-12 grid gap-8 border-t border-line pt-9 lg:grid-cols-[1fr_.7fr] lg:gap-16">
         <div>
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">
-            <span class="text-signal-deep">Featured</span><span>March 2026</span><span>8 min read</span>
+            <span class="text-signal-deep">Featured</span><span>March 2026</span><span>3 min read</span>
           </div>
           <h2 class="mt-5 font-display text-2xl font-semibold leading-tight tracking-[-0.03em] transition-colors group-hover:text-signal-deep sm:text-3xl">
             <a href="/blog-silent-revolution.html">The silent revolution: AI receptionists for small service businesses</a>
@@ -873,47 +666,87 @@ BLOG_INDEX = f'''    <section class="wrap py-14 lg:py-18">
     </section>'''
 
 
+ARTICLE_TITLE = "The Silent Revolution: Why AI Receptionists are the New Norm for Small Businesses in 2026"
+ARTICLE = '''<p>For small business owners the question used to be whether to use AI at all. In 2026 it is more often where to start, and the phone is a common answer. That is the job of an <strong>AI receptionist</strong>.</p>
+      <p>An AI receptionist is software that answers your business line, talks with the caller, and takes the next step for you. Here is why more small teams are using one, and what to check before you do.</p>
+      <hr>
+      <h2>1. Cover at night without a night shift</h2>
+      <p>For a small business, a missed call is a missed invoice. A caller who reaches voicemail still has a problem to fix, and the next contractor is one tap away.</p>
+      <ul>
+        <li><strong>A person:</strong> a full-time receptionist comes with salary, benefits and training costs, and still goes home at the end of the day.</li>
+        <li><strong>An AI receptionist:</strong> it covers nights, weekends and holidays, and can take more than one call at a time, so callers are not left with a busy signal.</li>
+      </ul>
+      <h2>2. A faster answer for the caller</h2>
+      <p>People with a leak or a dead furnace want to know that someone has the job. A good AI receptionist does more than take a message. It can:</p>
+      <ul>
+        <li><strong>Qualify the lead:</strong> ask the questions you set, so you know if the caller is a fit.</li>
+        <li><strong>Book the appointment:</strong> put the visit on your calendar while the caller is still on the line.</li>
+        <li><strong>Answer common questions:</strong> cover things like your service area and hours without pulling anyone off a job.</li>
+      </ul>
+      <h2>3. Call details that reach your other tools</h2>
+      <p>Answering is half the job. The other half is getting the details to the people who do the work. Features vary by product, so ask which of these you will get.</p>
+      <table>
+        <thead><tr><th>Feature</th><th>What it does for a small team</th></tr></thead>
+        <tbody>
+          <tr><td>Call transcripts</td><td>Read what the customer said without playing back the audio.</td></tr>
+          <tr><td>Text alerts</td><td>Your dispatcher sees the job as soon as the call ends.</td></tr>
+          <tr><td>CRM sync</td><td>The caller's details land in the system you already use, with no retyping.</td></tr>
+        </tbody>
+      </table>
+      <h2>4. Fewer interruptions on the job</h2>
+      <p>Small business owners wear a lot of hats. Every time the phone rings while you are on a ladder or with a customer, the work stops.</p>
+      <p>An AI receptionist takes the routine calls and passes on the urgent ones. You decide what counts as urgent.</p>
+      <h2>5. Room for the busy season</h2>
+      <p>Call volume moves with the weather and the time of year. One person at a desk can only take one call at a time, so callers wait on hold when it gets busy. An AI receptionist can take calls side by side, without a seasonal hire.</p>
+      <h2>What to check before you choose one</h2>
+      <p>AI is not right for every call. Some callers want a person, and some problems need judgment. Before you sign up with anyone, including us:</p>
+      <ul>
+        <li>Listen to a real call, not a scripted demo. <a href="/#call">Ours is on the homepage</a>.</li>
+        <li>Ask what happens when the AI cannot help.</li>
+        <li>Ask how urgent calls reach the person on call.</li>
+        <li>Ask how you are billed, and whether there is a contract or a setup fee.</li>
+        <li>Ask how call recordings are handled.</li>
+      </ul>'''
+
+
 def blog_article():
-    s = source_text("blog-silent-revolution.html")
-    raw = between(s, '<article class="article-content">', "</article>")
-    raw = re.sub(r'<p class="text-muted mb-4">.*?</p>', "", raw, flags=re.S)
-    raw = raw.replace(
-        "Statistics show that nearly <strong>80% of callers</strong> who reach a voicemail will not call back, often turning to a competitor instead.",
-        "Callers who reach a voicemail usually hang up and dial the next contractor instead.",
-    )
-    raw = raw.replace(
-        "Hiring a full-time receptionist in 2026 can cost between <strong>$35,000 and $45,000</strong> annually, plus benefits and training.",
-        "A full-time receptionist carries salary, benefits and training costs.",
-    )
-    raw = raw.replace("starting as low as <strong>$25 to $200 per month</strong>", "for a fraction of that cost")
-    raw = raw.replace(' class="btn btn-red btn-sm"', "")
-    raw = raw.replace(' class="table table-bordered mt-3"', "")
-    raw = raw.replace(' class="mt-5"', "")
-    title = clean(between(s, '<h1 class="article-title">', "</h1>"))
     body = f'''    <section class="grain relative overflow-hidden bg-ink text-white">
       <div class="wrap relative py-14 lg:py-18">
         <p class="eyebrow-dark"><span class="eyebrow-rule"></span>Featured article</p>
-        <h1 class="display mt-6 max-w-4xl text-[clamp(2rem,4vw,3.4rem)]">{html.escape(title)}</h1>
-        <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">March 2026 · 8 min read</p>
+        <h1 class="display mt-6 max-w-4xl text-[clamp(2rem,4vw,3.4rem)]">{ARTICLE_TITLE}</h1>
+        <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">By Candibly · March 2026 · Updated December 2026</p>
       </div>
     </section>
     <article class="wrap doc py-14 lg:py-18">
       <p class="muted"><a href="/blog.html">← Back to all articles</a></p>
-      {raw}
+      {ARTICLE}
       <div class="mt-14 flex flex-wrap items-center gap-6 border-t border-line pt-9">
         <a href="{CAL}" class="btn-signal">Book a free demo {ARROW}</a>
         <a href="/blog.html" class="link-quiet">All articles</a>
       </div>
     </article>'''
-    return shell(body, f"{title} | Candibly", "Why AI receptionists are becoming standard for small home service businesses.", "/blog-silent-revolution.html", "blog")
+    return shell(body, "Why Small Businesses Use AI Receptionists | Candibly",
+                 "Why more small service businesses are letting an AI receptionist answer the phone, what it does well, and what to check before you choose one for yours.",
+                 "/blog-silent-revolution.html", "blog", og_type="article",
+                 crumbs=[("Blog", "/blog.html"), (ARTICLE_TITLE, "/blog-silent-revolution.html")],
+                 schema=[{"@type": "BlogPosting", "headline": ARTICLE_TITLE,
+                          "url": BASE + "/blog-silent-revolution.html",
+                          "mainEntityOfPage": BASE + "/blog-silent-revolution.html",
+                          "image": BASE + OG_IMAGE["path"], "inLanguage": "en-US",
+                          "datePublished": "2026-03-02", "dateModified": UPDATED,
+                          "author": {"@id": ORG_ID}, "publisher": {"@id": ORG_ID}}])
 
 
 # ---------------------------------------------------------------- legal pages
 
+LEGAL_UPDATED = "2026-02-21"
 LEGAL = {
-    "privacy.html": ("Privacy Policy", "Privacy Policy for Candibly, the AI receptionist for US home service businesses."),
-    "terms.html": ("Terms of Service", "Terms of service for the Candibly AI receptionist platform."),
-    "security.html": ("Security", "How Candibly handles call data and customer information."),
+    "privacy.html": ("Privacy Policy: How We Handle Your Data | Candibly",
+                     "Read what information Candibly collects from website visitors, customers and callers, how it is used, who it is shared with and how to have it deleted."),
+    "terms.html": ("Terms of Service for the AI Receptionist | Candibly",
+                   "The terms that apply when you use Candibly, covering the AI receptionist service, your account, acceptable use, billing, cancellation and liability."),
+    "security.html": ("Security: How We Protect Customer Call Data | Candibly",
+                      "See how Candibly protects call records and customer details: encryption in transit, limited staff access, activity logging and regular security updates."),
 }
 
 
@@ -929,6 +762,8 @@ def doc_from_fragment(fragment):
             out.append(f'<p class="muted">{inner}</p>')
         elif tag == "p" and not clean(inner):
             continue
+        elif tag == "h3":
+            out.append(f"<h2>{inner}</h2>")
         else:
             out.append(f"<{tag}>{inner}</{tag}>")
     return "\n      ".join(out)
@@ -954,7 +789,8 @@ def legal_page(path, title, desc):
         <a href="{CAL}" class="link">Book a demo {ARROW}</a>
       </div>
     </article>'''
-    return shell(body, f"{title} | Candibly", desc, f"/{path}")
+    return shell(body, title, desc, f"/{path}", "security" if path == "security.html" else "",
+                 crumbs=[(title.split(":")[0].split(" for ")[0], f"/{path}")])
 
 
 NOT_FOUND = f'''    <section class="wrap py-24 text-center sm:py-32">
@@ -963,56 +799,37 @@ NOT_FOUND = f'''    <section class="wrap py-24 text-center sm:py-32">
       <p class="mx-auto mt-5 max-w-md leading-relaxed text-ink-soft">The link may be old, or the page may have moved. The front desk is still open.</p>
       <div class="mt-9 flex flex-wrap justify-center gap-3">
         <a href="/" class="btn-signal">Go home {ARROW}</a>
+        <a href="/#industries" class="btn-outline">Find your trade</a>
         <a href="/blog.html" class="btn-outline">Read the blog</a>
       </div>
       <p class="mt-10 font-mono text-[11px] uppercase tracking-[0.14em] text-ink-mute">Or message us on <a href="{WA}" class="underline underline-offset-4 hover:text-ink">WhatsApp</a></p>
     </section>'''
 
 
-def home_jsonld():
-    import json as _json
-    org = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Candibly",
-        "url": BASE,
-        "logo": BASE + "/icon.png",
-        "description": "AI receptionist for US home service teams. Answers every inbound call, qualifies the lead and books the job.",
-        "areaServed": "US",
-        "sameAs": [WA.split("?")[0]],
-    }
-    faq = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {"@type": "Question", "name": q,
-             "acceptedAnswer": {"@type": "Answer", "text": a}}
-            for q, a in FAQS
-        ],
-    }
-    blocks = [org, faq]
-    return "\n  ".join(
-        '<script type="application/ld+json">' + _json.dumps(b, separators=(",", ":")) + "</script>"
-        for b in blocks
-    )
+HOME_SCHEMA = [
+    {"@type": "SoftwareApplication", "name": "Candibly", "url": BASE + "/",
+     "applicationCategory": "BusinessApplication", "operatingSystem": "Web",
+     "description": "AI receptionist that answers inbound calls for US home service businesses, qualifies the caller, books the appointment and sends the details to the dispatcher and CRM.",
+     "publisher": {"@id": ORG_ID}},
+    faq_schema(FAQS),
+]
 
 
 def main():
-    write("index.html", shell(HOME, "Candibly | AI Receptionist for Home Service Teams",
-                              "Candibly answers every inbound call 24/7, qualifies the lead and books the job. Built for US home service businesses.",
+    write("index.html", shell(HOME, "AI Receptionist for Home Service Businesses | Candibly",
+                              "Candibly is an AI receptionist for US home service businesses. It answers calls 24/7, takes the job details, books the visit and texts your dispatcher.",
                               "/", "home", PLAYER_SCRIPT + "\n" + CALC_SCRIPT,
-                              extra_head=home_jsonld()))
-    for slug, eyebrow in INDUSTRIES.items():
-        d = industry_data("industries/" + slug)
-        if not d["eyebrow"]:
-            d["eyebrow"] = eyebrow
-        write("industries/" + slug, industry_page(d, slug))
-    write("blog.html", shell(BLOG_INDEX, "Blog | Candibly",
-                             "Insights on AI receptionists, call conversion and home service operations.", "/blog.html", "blog"))
+                              schema=HOME_SCHEMA))
+    for slug in INDUSTRIES:
+        write("industries/" + slug, industry_page(industry_data("industries/" + slug), slug))
+    write("blog.html", shell(BLOG_INDEX, "AI Receptionist Blog for Home Service Teams | Candibly",
+                             "Plain-English articles for contractors on AI receptionists, missed calls and booking more jobs, written for HVAC, plumbing, electrical and other trades.", "/blog.html", "blog", crumbs=[("Blog", "/blog.html")]))
     write("blog-silent-revolution.html", blog_article())
     for path, (title, desc) in LEGAL.items():
-        write(path, legal_page(path, title, desc))
-    write("404.html", shell(NOT_FOUND, "Page not found | Candibly", "That page isn't available.", "/404.html"))
+        write(path, legal_page(path, title, desc), LEGAL_UPDATED)
+    write("404.html", shell(NOT_FOUND, "Page not found | Candibly", "That page isn't available.", "/404.html",
+                            robots="noindex,follow"))
+    write_sitemap()
 
 
 if __name__ == "__main__":

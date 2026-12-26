@@ -151,6 +151,7 @@ def head(title, desc, path, robots, og_type, nodes):
 NAV_ITEMS = [
     ("Home", "/", "home"),
     ("Industries", "/#industries", "industries"),
+    ("Compare", "/compare/", "compare"),
     ("Missed-call cost", "/#cost", "cost"),
     ("Blog", "/blog.html", "blog"),
     ("Security", "/security.html", "security"),
@@ -227,6 +228,12 @@ for section, link in (("pricing", ("Pricing", "/pricing.html")),
                       ("calls", ("Call library", "/calls/"))):
     if LIVE[section]:
         PRODUCT_LINKS.append(link)
+GUIDE_LINKS = [
+    ("What is an AI receptionist?", "/guides/what-is-an-ai-receptionist.html"),
+    ("How to forward calls", "/guides/how-to-forward-calls-to-an-ai-receptionist.html"),
+    ("Missed-call cost maths", "/guides/missed-call-cost.html"),
+    ("Compare options", "/compare/"),
+]
 COMPANY_LINKS = [
     ("Blog", "/blog.html"),
     ("Security", "/security.html"),
@@ -265,9 +272,10 @@ def footer(line):
         <a href="{WA}" class="link-dark">Message on WhatsApp {ARROW}</a>
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
 {footer_column("Product", PRODUCT_LINKS)}
 {footer_column("Trades", TRADE_LINKS)}
+{footer_column("Guides", GUIDE_LINKS)}
 {footer_column("Company", COMPANY_LINKS)}
     </div>
   </div>

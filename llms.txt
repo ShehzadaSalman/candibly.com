@@ -27,6 +27,19 @@ Key facts:
 - [Landscaping](https://www.candibly.online/industries/landscaping.html): New project estimates, recurring maintenance, irrigation and seasonal work
 - [Auto Detailing](https://www.candibly.online/industries/auto-detailing.html): Mobile detailing, ceramic coating, paint correction bookings, quotes and reschedules
 
+## Compare
+
+- [Compare options](https://www.candibly.online/compare/): Side-by-side comparisons of Candibly against voicemail, live answering services, and hiring a receptionist
+- [Candibly vs voicemail](https://www.candibly.online/compare/candibly-vs-voicemail.html): Where voicemail is enough and where an AI receptionist books more urgent jobs
+- [Candibly vs a live answering service](https://www.candibly.online/compare/candibly-vs-answering-service.html): Human judgment and published per-call pricing compared with 24/7 AI intake
+- [Candibly vs hiring a receptionist](https://www.candibly.online/compare/candibly-vs-receptionist.html): Full-time office work versus after-hours and overflow phone coverage
+
+## Guides
+
+- [What is an AI receptionist?](https://www.candibly.online/guides/what-is-an-ai-receptionist.html): Plain-English overview of how AI receptionists work and what to check before buying
+- [How to forward calls to an AI receptionist](https://www.candibly.online/guides/how-to-forward-calls-to-an-ai-receptionist.html): Conditional vs unconditional forwarding, verified Verizon and Google Voice steps, and a test checklist
+- [How the missed-call cost calculator works](https://www.candibly.online/guides/missed-call-cost.html): Exact maths and assumptions behind the homepage calculator, and why the result is a ceiling
+
 ## Blog
 
 - [Blog index](https://www.candibly.online/blog.html): Articles on AI receptionists, call conversion and home service operations

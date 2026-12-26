@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/tailwind.css?v=24f9b56b33">
+  <link rel="stylesheet" href="/assets/tailwind.css?v=aa20d5e3d8">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5CXY9WGXW"></script>
   <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-N5CXY9WGXW');</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.candibly.online/#organization","name":"Candibly","url":"https://www.candibly.online/","logo":"https://www.candibly.online/icon.png","description":"AI receptionist for US home service businesses. Answers inbound calls, qualifies the caller and books the job.","areaServed":"US","sameAs":["https://wa.me/923218835830"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","url":"https://cal.com/aivox-agency/15min","areaServed":"US"},{"@type":"ContactPoint","contactType":"customer support","url":"https://wa.me/923218835830","areaServed":"US"}]},{"@type":"WebSite","@id":"https://www.candibly.online/#website","name":"Candibly","url":"https://www.candibly.online/","inLanguage":"en-US","publisher":{"@id":"https://www.candibly.online/#organization"}},{"@type":"SoftwareApplication","name":"Candibly","url":"https://www.candibly.online/","applicationCategory":"BusinessApplication","operatingSystem":"Web","description":"AI receptionist that answers inbound calls for US home service businesses, qualifies the caller, books the appointment and texts the details to the dispatcher.","publisher":{"@id":"https://www.candibly.online/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much does Candibly cost?","acceptedAnswer":{"@type":"Answer","text":"You pay month to month. There is no setup fee and no contract. We don't list prices on this page yet, so book a demo or message us on WhatsApp and we'll give you a price for your call volume."}},{"@type":"Question","name":"How long does setup take?","acceptedAnswer":{"@type":"Answer","text":"Usually 24 to 48 hours. You tell us your services, service area, hours, emergency policy and handoff rules, and Candibly follows them on every call."}},{"@type":"Question","name":"Do I need to change my phone number?","acceptedAnswer":{"@type":"Answer","text":"No. You keep your number and forward calls to Candibly. Most shops start with the calls they miss: after hours, at peak times, or when the line is busy."}},{"@type":"Question","name":"Will callers know it's an AI?","acceptedAnswer":{"@type":"Answer","text":"Some will, some won't. Play the recorded call on this page and judge how it sounds. If you want callers told at the start that they're speaking with an AI, ask us about the greeting on the demo."}},{"@type":"Question","name":"Can it handle accents and noisy lines?","acceptedAnswer":{"@type":"Answer","text":"Wind, road noise and a weak signal make any call harder, for a person or an AI. No system catches every word. Before you decide, listen to the recorded call on this page, and ask us on the demo to try the kind of calls you get."}},{"@type":"Question","name":"What happens with emergency calls?","acceptedAnswer":{"@type":"Answer","text":"You set the rules. Urgent calls can be routed to your on-call tech instead of being booked as a routine visit."}},{"@type":"Question","name":"What happens when the AI can't help?","acceptedAnswer":{"@type":"Answer","text":"You choose the handoff rules during setup, including who gets urgent calls. For the rest, your dispatcher gets a text with the caller's details when the call ends, so a person can call back."}},{"@type":"Question","name":"Are calls recorded, and do callers have to agree?","acceptedAnswer":{"@type":"Answer","text":"Candibly keeps call records and transcripts to run the service. The rules on recording depend on where you and the caller are. Federal law generally allows it when one person on the call agrees. Some states go further: California requires everyone on a confidential call to agree. Check the rules for your state before you go live, and ask us how consent is handled on your line."}},{"@type":"Question","name":"Does Candibly connect to my CRM?","acceptedAnswer":{"@type":"Answer","text":"Not yet. After each call, your team gets a text with the caller's details. If you need them in your CRM or field-service tool, tell us which one you use when you book a demo."}},{"@type":"Question","name":"What about spam calls?","acceptedAnswer":{"@type":"Answer","text":"Forwarding your number does not filter spam, so some will come through. Your phone company may offer call blocking or labeling that works before a call is forwarded. The FTC explains the options. Ask us on the demo how spam calls count toward your bill."}},{"@type":"Question","name":"We already have a receptionist. Do we need this?","acceptedAnswer":{"@type":"Answer","text":"It can work alongside them. Candibly covers the calls they can't take: nights, weekends, and the busy stretch when everyone's on a job."}},{"@type":"Question","name":"Can I cancel?","acceptedAnswer":{"@type":"Answer","text":"Yes, at any time. Candibly is month to month, with no contract."}}]}]}</script>
@@ -52,6 +52,10 @@
         </a>
         <a href="/#industries" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
           Industries
+          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
+        </a>
+        <a href="/compare/" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
+          Compare
           <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
         </a>
         <a href="/#cost" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
@@ -81,6 +85,9 @@
             </a>
             <a href="/#industries" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
               Industries<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
+            </a>
+            <a href="/compare/" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
+              Compare<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
             </a>
             <a href="/#cost" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
               Missed-call cost<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
@@ -616,7 +623,7 @@
       </svg></a>
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
       <div>
         <p class="label mb-4 text-signal-lift">Product</p>
         <ul class="space-y-3 text-sm text-white/70">
@@ -635,6 +642,15 @@
           <li><a class="transition-colors hover:text-white" href="/industries/electrical.html">Electrical</a></li>
           <li><a class="transition-colors hover:text-white" href="/industries/landscaping.html">Landscaping</a></li>
           <li><a class="transition-colors hover:text-white" href="/industries/auto-detailing.html">Auto detailing</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-signal-lift">Guides</p>
+        <ul class="space-y-3 text-sm text-white/70">
+          <li><a class="transition-colors hover:text-white" href="/guides/what-is-an-ai-receptionist.html">What is an AI receptionist?</a></li>
+          <li><a class="transition-colors hover:text-white" href="/guides/how-to-forward-calls-to-an-ai-receptionist.html">How to forward calls</a></li>
+          <li><a class="transition-colors hover:text-white" href="/guides/missed-call-cost.html">Missed-call cost maths</a></li>
+          <li><a class="transition-colors hover:text-white" href="/compare/">Compare options</a></li>
         </ul>
       </div>
       <div>

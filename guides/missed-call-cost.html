@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Missed-Call Cost Calculator Maths Explained | Candibly</title>
+  <meta name="description" content="See the exact formula and assumptions behind our missed-call cost calculator, a worked example, and why the result is a ceiling, not a forecast.">
+  <meta name="robots" content="index,follow">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f4f2ed">
+  <link rel="canonical" href="https://www.candibly.online/guides/missed-call-cost.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Candibly">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.candibly.online/guides/missed-call-cost.html">
+  <meta property="og:title" content="Missed-Call Cost Calculator Maths Explained | Candibly">
+  <meta property="og:description" content="See the exact formula and assumptions behind our missed-call cost calculator, a worked example, and why the result is a ceiling, not a forecast.">
+  <meta property="og:image" content="https://www.candibly.online/images/og-candibly.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Candibly, the AI receptionist for US home service businesses">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Missed-Call Cost Calculator Maths Explained | Candibly">
+  <meta name="twitter:description" content="See the exact formula and assumptions behind our missed-call cost calculator, a worked example, and why the result is a ceiling, not a forecast.">
+  <meta name="twitter:image" content="https://www.candibly.online/images/og-candibly.jpg">
+  <meta name="twitter:image:alt" content="Candibly, the AI receptionist for US home service businesses">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/tailwind.css?v=aa20d5e3d8">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5CXY9WGXW"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-N5CXY9WGXW');</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.candibly.online/#organization","name":"Candibly","url":"https://www.candibly.online/","logo":"https://www.candibly.online/icon.png","description":"AI receptionist for US home service businesses. Answers inbound calls, qualifies the caller and books the job.","areaServed":"US","sameAs":["https://wa.me/923218835830"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","url":"https://cal.com/aivox-agency/15min","areaServed":"US"},{"@type":"ContactPoint","contactType":"customer support","url":"https://wa.me/923218835830","areaServed":"US"}]},{"@type":"WebSite","@id":"https://www.candibly.online/#website","name":"Candibly","url":"https://www.candibly.online/","inLanguage":"en-US","publisher":{"@id":"https://www.candibly.online/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.candibly.online/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://www.candibly.online/guides/what-is-an-ai-receptionist.html"},{"@type":"ListItem","position":3,"name":"Missed-call cost maths","item":"https://www.candibly.online/guides/missed-call-cost.html"}]},{"@type":"BlogPosting","headline":"How the missed-call cost calculator works","url":"https://www.candibly.online/guides/missed-call-cost.html","mainEntityOfPage":"https://www.candibly.online/guides/missed-call-cost.html","image":"https://www.candibly.online/images/og-candibly.jpg","inLanguage":"en-US","datePublished":"2026-12-27","dateModified":"2026-12-27","author":{"@id":"https://www.candibly.online/#organization"},"publisher":{"@id":"https://www.candibly.online/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does the calculator multiply weekly calls by 4.33?","acceptedAnswer":{"@type":"Answer","text":"A calendar year has 52 weeks across 12 months, and 52 ÷ 12 equals 4.333... So multiplying weekly calls by 4.33 converts a typical week into an average month."}},{"@type":"Question","name":"Does Candibly guarantee I will recover the dollar amount shown?","acceptedAnswer":{"@type":"Answer","text":"No. The calculator is an illustrative ceiling that counts every missed call as one lost job at your average value. Real-world recovered revenue is lower because of spam, non-lead calls, callbacks, and close rates."}},{"@type":"Question","name":"Should I put my full average ticket or my repair ticket into the calculator?","acceptedAnswer":{"@type":"Answer","text":"Use the average value of the type of job you actually miss calls for. If you miss mostly small repairs or tune-ups, use that number rather than a full system replacement."}}]}]}</script>
+</head>
+<body class="min-h-screen">
+  <a href="#main" class="skip-link">Skip to content</a>
+  <div id="scrollbar" class="fixed inset-x-0 top-0 z-50 h-[2px] origin-left scale-x-0 bg-signal" aria-hidden="true"></div>
+<header class="sticky top-0 z-40 border-b border-line bg-paper/85 backdrop-blur-xl">
+  <div class="wrap flex h-[68px] items-center justify-between gap-6">
+    <a href="/" aria-label="Candibly home" class="group flex items-center gap-2.5 text-signal-deep">
+      <svg viewBox="0 0 32 32" class="size-8 shrink-0 transition-transform duration-500 group-hover:scale-105" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
+      </g>
+    </svg>
+      <span class="font-display text-[21px] font-bold tracking-[-0.05em] text-ink">candibly</span>
+    </a>
+    <nav class="hidden items-center gap-7 md:flex" aria-label="Main">
+        <a href="/" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
+          Home
+          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
+        </a>
+        <a href="/#industries" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
+          Industries
+          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
+        </a>
+        <a href="/compare/" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
+          Compare
+          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
+        </a>
+        <a href="/#cost" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
+          Missed-call cost
+          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
+        </a>
+        <a href="/blog.html" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
+          Blog
+          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
+        </a>
+        <a href="/security.html" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
+          Security
+          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
+        </a>
+    </nav>
+    <div class="flex items-center gap-2">
+      <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal hidden min-h-0 px-4 py-2.5 text-xs sm:inline-flex">Book a demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+      <details class="relative md:hidden">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center border border-line text-ink transition-colors hover:border-ink/40" aria-label="Open menu">
+          <span class="space-y-[5px]"><span class="block h-px w-5 bg-current"></span><span class="block h-px w-5 bg-current"></span><span class="block h-px w-5 bg-current"></span></span>
+        </summary>
+        <div class="absolute right-0 top-[52px] w-[min(20rem,calc(100vw-2rem))] border border-line bg-paper p-4 shadow-[0_24px_60px_-32px_rgba(16,23,32,.55)]">
+            <a href="/" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
+              Home<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
+            </a>
+            <a href="/#industries" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
+              Industries<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
+            </a>
+            <a href="/compare/" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
+              Compare<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
+            </a>
+            <a href="/#cost" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
+              Missed-call cost<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
+            </a>
+            <a href="/blog.html" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
+              Blog<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
+            </a>
+            <a href="/security.html" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
+              Security<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
+            </a>
+          <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal mt-4 w-full text-xs">Book a demo</a>
+          <a href="https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F" class="link-quiet mt-4 w-full justify-center py-2 text-xs">Message on WhatsApp</a>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+  <main id="main">
+    <section class="grain relative overflow-hidden bg-ink text-white">
+      <div class="wrap relative py-14 lg:py-18">
+        <p class="eyebrow-dark"><span class="eyebrow-rule"></span>Guide</p>
+        <h1 class="display mt-6 max-w-4xl text-[clamp(2rem,4vw,3.4rem)]">How the missed-call cost calculator works</h1>
+        <p class="mt-5 max-w-2xl text-[17px] leading-[1.65] text-white/75">Plain-English maths behind the slider tool on our homepage—and why the big number is a ceiling, not a promise.</p>
+        <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">By Candibly · December 2026 · 4 min read</p>
+      </div>
+    </section>
+    <article class="wrap doc py-14 lg:py-18">
+      <p class="muted"><a href="/compare/">← Compare options</a></p>
+      <p>The <a href="/#cost">missed-call cost calculator on our homepage</a> gives you a quick, back-of-the-napkin estimate using three numbers you choose: inbound calls per week, the share you miss, and your average job value.</p>
+      <p>It is meant to help you size the problem, not to promise how much revenue an AI receptionist will recover. Below is the exact formula it runs.</p>
+      <h2>The exact formula</h2>
+      <p>The calculator takes three slider inputs—<code>calls</code> (weekly inbound calls), <code>miss</code> (percentage missed), and <code>ticket</code> (average job value in dollars)—and runs three lines of arithmetic:</p>
+      <table>
+        <thead>
+          <tr><th>Step</th><th>Formula</th><th>What it represents</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1. Monthly calls</td><td><code>calls × 4.33</code></td><td>Converts weekly calls to an average month (52 weeks ÷ 12 months ≈ 4.33).</td></tr>
+          <tr><td>2. Missed calls / month</td><td><code>monthly calls × (miss ÷ 100)</code></td><td>Estimated inbound calls that go unanswered each month.</td></tr>
+          <tr><td>3. Ceiling revenue at risk</td><td><code>missed calls × ticket</code></td><td>Value if every single missed call had become one average-value job.</td></tr>
+        </tbody>
+      </table>
+      <h2>A worked example (default homepage sliders)</h2>
+      <p>When you first load the homepage calculator, the sliders start at <strong>85 calls a week</strong>, <strong>20% missed</strong>, and a <strong>$550 average job value</strong>:</p>
+      <ul>
+        <li><strong>Monthly calls:</strong> 85 × 4.33 = 368.05 calls/month</li>
+        <li><strong>Missed calls:</strong> 368.05 × 0.20 = 73.61 → displayed as <strong>74 calls/month</strong></li>
+        <li><strong>Ceiling value:</strong> 73.61 × $550 = $40,485.50 → displayed as <strong>$40,486/month</strong></li>
+      </ul>
+      <p>Notice the calculator uses the unrounded <code>73.61</code> value before multiplying by <code>$550</code>, then rounds the final dollar amount to the nearest whole dollar.</p>
+      <h2>Why the result is a ceiling, not a forecast</h2>
+      <p>That <strong>$40,486</strong> figure assumes <em>every</em> missed call was a real new customer who would have booked immediately at your full average ticket. In real life, that does not happen. Four things pull the true number down:</p>
+      <ol>
+        <li><strong>Not every call is a new job:</strong> Spam calls, vendors, billing questions, repeat status checks, and out-of-area inquiries are all part of your inbound call total.</li>
+        <li><strong>Some callers call back:</strong> Existing customers or referrals often try again later or leave a voicemail you successfully return.</li>
+        <li><strong>Not every lead books:</strong> Even when you answer live, some callers are only price-shopping or choose another bid.</li>
+        <li><strong>Job sizes vary:</strong> If most missed calls are quick service visits rather than full replacements, using your shop's overall average ticket overstates the loss.</li>
+      </ol>
+      <h2>How to build a more realistic estimate</h2>
+      <p>If you want a grounded range for your own shop, start with the missed-call count from step 2 and multiply it by three honest guesses of your own:</p>
+      <ul>
+        <li><strong>Share of missed calls that are real new leads</strong> (strip out spam, vendors, and status checks).</li>
+        <li><strong>Share of those callers who do not call back</strong> (the ones who move on right away).</li>
+        <li><strong>Your usual booking rate</strong> on live inbound calls.</li>
+      </ul>
+      <p>Using your own numbers keeps the decision honest. Even if only a fraction of your missed calls turn into lost jobs, comparing that smaller number against the cost of covering your phone tells you quickly whether an AI receptionist, a live answering service, or voicemail makes the most sense.</p>
+      <p>Ready to plug in your own numbers? <a href="/#cost">Open the missed-call cost calculator on the homepage</a>.</p>
+      <div class="mt-14 flex flex-wrap items-center gap-6 border-t border-line pt-9">
+        <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal">Book a free demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+        <a href="/#call" class="link-quiet">Hear a real booking call</a>
+      </div>
+    </article>
+    <section class="border-t border-line bg-mist">
+      <div class="wrap grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-20">
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Questions</p>
+          <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">Quick answers</h2>
+        </div>
+        <div class="border-t border-line">
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-semibold tracking-[-0.015em] transition-colors hover:text-signal-deep marker:hidden">
+              Why does the calculator multiply weekly calls by 4.33?
+              <span class="relative grid size-6 shrink-0 place-items-center" aria-hidden="true">
+                <span class="absolute h-px w-3.5 bg-current"></span>
+                <span class="absolute h-3.5 w-px bg-current transition-transform duration-300 group-open:rotate-90 group-open:opacity-0"></span>
+              </span>
+            </summary>
+            <div data-answer class="max-w-2xl pb-5 pr-10 leading-relaxed text-ink-soft">A calendar year has 52 weeks across 12 months, and 52 ÷ 12 equals 4.333... So multiplying weekly calls by 4.33 converts a typical week into an average month.</div>
+          </details>
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-semibold tracking-[-0.015em] transition-colors hover:text-signal-deep marker:hidden">
+              Does Candibly guarantee I will recover the dollar amount shown?
+              <span class="relative grid size-6 shrink-0 place-items-center" aria-hidden="true">
+                <span class="absolute h-px w-3.5 bg-current"></span>
+                <span class="absolute h-3.5 w-px bg-current transition-transform duration-300 group-open:rotate-90 group-open:opacity-0"></span>
+              </span>
+            </summary>
+            <div data-answer class="max-w-2xl pb-5 pr-10 leading-relaxed text-ink-soft">No. The calculator is an illustrative ceiling that counts every missed call as one lost job at your average value. Real-world recovered revenue is lower because of spam, non-lead calls, callbacks, and close rates.</div>
+          </details>
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-5 font-display text-lg font-semibold tracking-[-0.015em] transition-colors hover:text-signal-deep marker:hidden">
+              Should I put my full average ticket or my repair ticket into the calculator?
+              <span class="relative grid size-6 shrink-0 place-items-center" aria-hidden="true">
+                <span class="absolute h-px w-3.5 bg-current"></span>
+                <span class="absolute h-3.5 w-px bg-current transition-transform duration-300 group-open:rotate-90 group-open:opacity-0"></span>
+              </span>
+            </summary>
+            <div data-answer class="max-w-2xl pb-5 pr-10 leading-relaxed text-ink-soft">Use the average value of the type of job you actually miss calls for. If you miss mostly small repairs or tune-ups, use that number rather than a full system replacement.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="border-t border-line">
+      <div class="wrap py-14 lg:py-16">
+        <h2 class="label text-signal-deep">More guides</h2>
+        <ul class="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
+          <li class="bg-paper"><a href="/guides/what-is-an-ai-receptionist.html" class="group flex h-full flex-col gap-2 p-6 transition-colors duration-300 hover:bg-ink">
+            <span class="label text-ink-mute transition-colors group-hover:text-signal-lift">4 min read</span>
+            <span class="font-display text-lg font-semibold tracking-[-0.02em] transition-colors group-hover:text-white">What is an AI receptionist?</span>
+            <span class="text-sm text-ink-mute transition-colors group-hover:text-white/70">How an AI receptionist answers calls, books jobs, and texts your team—plus what it does not handle well yet.</span>
+          </a></li>
+          <li class="bg-paper"><a href="/guides/how-to-forward-calls-to-an-ai-receptionist.html" class="group flex h-full flex-col gap-2 p-6 transition-colors duration-300 hover:bg-ink">
+            <span class="label text-ink-mute transition-colors group-hover:text-signal-lift">5 min read</span>
+            <span class="font-display text-lg font-semibold tracking-[-0.02em] transition-colors group-hover:text-white">How to forward calls to an AI receptionist</span>
+            <span class="text-sm text-ink-mute transition-colors group-hover:text-white/70">Unconditional vs conditional forwarding, verified Verizon and Google Voice instructions, and how to test your setup.</span>
+          </a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+<footer class="relative overflow-hidden bg-ink text-white">
+  <div class="wrap grid gap-12 py-14 lg:grid-cols-[1fr_1.4fr] lg:py-16">
+    <div>
+      <a href="/" aria-label="Candibly home" class="group inline-flex items-center gap-2.5 text-signal-lift">
+        <svg viewBox="0 0 32 32" class="size-8 shrink-0 transition-transform duration-500 group-hover:scale-105" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+        <path d="M4 13v6M9 9v14M14 5v22M19 10v12M24 7v18M29 13v6"/>
+      </g>
+    </svg>
+        <span class="font-display text-[21px] font-bold tracking-[-0.05em] text-white">candibly</span>
+      </a>
+      <p class="mt-5 max-w-sm text-sm leading-relaxed text-white/70">An AI receptionist for US home service teams. Every call answered, qualified, and booked, nights and weekends included.</p>
+      <div class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <a href="https://cal.com/aivox-agency/15min?overlayCalendar=true" class="btn-signal min-h-0 px-4 py-2.5 text-xs">Book a free demo <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+        <a href="https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F" class="link-dark">Message on WhatsApp <svg viewBox="0 0 16 16" class="size-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M2 8h11M9 4l4 4-4 4"/>
+      </svg></a>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
+      <div>
+        <p class="label mb-4 text-signal-lift">Product</p>
+        <ul class="space-y-3 text-sm text-white/70">
+          <li><a class="transition-colors hover:text-white" href="/#how">How it works</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#call">Hear a real call</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#intake">Call intake</a></li>
+          <li><a class="transition-colors hover:text-white" href="/#cost">Missed-call cost</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-signal-lift">Trades</p>
+        <ul class="space-y-3 text-sm text-white/70">
+          <li><a class="transition-colors hover:text-white" href="/industries/roofing.html">Roofing</a></li>
+          <li><a class="transition-colors hover:text-white" href="/industries/hvac.html">HVAC</a></li>
+          <li><a class="transition-colors hover:text-white" href="/industries/plumbing.html">Plumbing</a></li>
+          <li><a class="transition-colors hover:text-white" href="/industries/electrical.html">Electrical</a></li>
+          <li><a class="transition-colors hover:text-white" href="/industries/landscaping.html">Landscaping</a></li>
+          <li><a class="transition-colors hover:text-white" href="/industries/auto-detailing.html">Auto detailing</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-signal-lift">Guides</p>
+        <ul class="space-y-3 text-sm text-white/70">
+          <li><a class="transition-colors hover:text-white" href="/guides/what-is-an-ai-receptionist.html">What is an AI receptionist?</a></li>
+          <li><a class="transition-colors hover:text-white" href="/guides/how-to-forward-calls-to-an-ai-receptionist.html">How to forward calls</a></li>
+          <li><a class="transition-colors hover:text-white" href="/guides/missed-call-cost.html">Missed-call cost maths</a></li>
+          <li><a class="transition-colors hover:text-white" href="/compare/">Compare options</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-signal-lift">Company</p>
+        <ul class="space-y-3 text-sm text-white/70">
+          <li><a class="transition-colors hover:text-white" href="/blog.html">Blog</a></li>
+          <li><a class="transition-colors hover:text-white" href="/security.html">Security</a></li>
+          <li><a class="transition-colors hover:text-white" href="/privacy.html">Privacy</a></li>
+          <li><a class="transition-colors hover:text-white" href="/terms.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap flex flex-wrap items-center justify-between gap-4 border-t border-white/10 py-5">
+    <p class="label text-white/55">© 2026 Candibly. Built for the trades.</p>
+    <a href="#main" class="label text-white/55 transition-colors hover:text-white">Back to top ↑</a>
+  </div>
+  <div class="pointer-events-none select-none overflow-hidden" aria-hidden="true">
+    <p class="wrap translate-y-[22%] font-display text-[clamp(4rem,16vw,13rem)] font-bold leading-[0.72] tracking-[-0.06em] text-white/[0.055]">candibly</p>
+  </div>
+</footer>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+
+      /* scroll progress + header state */
+      var bar = document.getElementById('scrollbar');
+      var header = document.querySelector('header');
+      function onScroll() {
+        var max = root.scrollHeight - root.clientHeight;
+        var p = max > 0 ? root.scrollTop / max : 0;
+        if (bar) bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+        if (header) header.classList.toggle('is-scrolled', root.scrollTop > 8);
+      }
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', onScroll);
+      onScroll();
+
+      /* staggered reveals */
+      var items = [].slice.call(document.querySelectorAll('.reveal'));
+      var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if ('IntersectionObserver' in window && !still) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+          });
+        }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+        items.forEach(function (el, i) {
+          if (!el.style.getPropertyValue('--d')) el.style.setProperty('--d', (i % 3) * 80 + 'ms');
+          io.observe(el);
+        });
+      } else {
+        items.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      /* mobile menu: close on link, Escape, outside click */
+      var menu = document.querySelector('header details');
+      if (menu) {
+        menu.addEventListener('click', function (e) {
+          if (e.target.closest('a')) menu.removeAttribute('open');
+        });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') menu.removeAttribute('open');
+        });
+        document.addEventListener('click', function (e) {
+          if (menu.open && !menu.contains(e.target)) menu.removeAttribute('open');
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>

@@ -27,7 +27,7 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="apple-touch-icon" href="/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/tailwind.css?v=24f9b56b33">
+  <link rel="stylesheet" href="/assets/tailwind.css?v=aa20d5e3d8">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-N5CXY9WGXW"></script>
   <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'G-N5CXY9WGXW');</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.candibly.online/#organization","name":"Candibly","url":"https://www.candibly.online/","logo":"https://www.candibly.online/icon.png","description":"AI receptionist for US home service businesses. Answers inbound calls, qualifies the caller and books the job.","areaServed":"US","sameAs":["https://wa.me/923218835830"],"contactPoint":[{"@type":"ContactPoint","contactType":"sales","url":"https://cal.com/aivox-agency/15min","areaServed":"US"},{"@type":"ContactPoint","contactType":"customer support","url":"https://wa.me/923218835830","areaServed":"US"}]},{"@type":"WebSite","@id":"https://www.candibly.online/#website","name":"Candibly","url":"https://www.candibly.online/","inLanguage":"en-US","publisher":{"@id":"https://www.candibly.online/#organization"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.candibly.online/"},{"@type":"ListItem","position":2,"name":"Plumbing","item":"https://www.candibly.online/industries/plumbing.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will it tell a panicked caller how to shut off the water?","acceptedAnswer":{"@type":"Answer","text":"It can ask if the main valve is closed. How much more it should say is your call, because a wrong step on an old valve can make things worse. Decide the wording with us at setup."}},{"@type":"Question","name":"Can it tell a clog from a sewer main problem?","acceptedAnswer":{"@type":"Answer","text":"It asks how many drains are affected and what is coming up. That is enough to sort most calls. Your plumber still makes the diagnosis on site."}},{"@type":"Question","name":"What if two pipes burst at the same time across town?","acceptedAnswer":{"@type":"Answer","text":"Both callers get answered. You then see both addresses and both shutoff answers, so you can choose who to visit first."}},{"@type":"Question","name":"Can it weed out price shoppers?","acceptedAnswer":{"@type":"Answer","text":"It won't be rude to them. It asks about the job and offers a time. People who only want a number over the phone tend to say so, and that shows up in your notes."}},{"@type":"Question","name":"Do you handle calls from property managers?","acceptedAnswer":{"@type":"Answer","text":"Yes. Those need the unit number, the tenant's contact and who pays the bill. Let us know if you have managers whose calls should always come first."}},{"@type":"Question","name":"Can it cover nights only, while my office does days?","acceptedAnswer":{"@type":"Answer","text":"Yes. Forward your line when the office closes and take it back in the morning. Plenty of plumbing emergencies happen in that gap."}}]}]}</script>
@@ -53,6 +53,10 @@
         <a href="/#industries" aria-current="page" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-signal-deep">
           Industries
           <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-100"></span>
+        </a>
+        <a href="/compare/" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
+          Compare
+          <span class="absolute inset-x-0 bottom-0 h-px origin-left bg-signal transition-transform duration-300 scale-x-0 group-hover:scale-x-100"></span>
         </a>
         <a href="/#cost" class="group relative py-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] transition-colors text-ink-soft hover:text-ink">
           Missed-call cost
@@ -81,6 +85,9 @@
             </a>
             <a href="/#industries" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-signal-deep">
               Industries<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
+            </a>
+            <a href="/compare/" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
+              Compare<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
             </a>
             <a href="/#cost" class="flex items-center justify-between border-b border-line py-3.5 font-display text-lg text-ink">
               Missed-call cost<span class="font-mono text-xs text-ink-mute" aria-hidden="true">→</span>
@@ -434,7 +441,7 @@
       </svg></a>
       </div>
     </div>
-    <div class="grid grid-cols-2 gap-8 sm:grid-cols-3">
+    <div class="grid grid-cols-2 gap-8 sm:grid-cols-4">
       <div>
         <p class="label mb-4 text-signal-lift">Product</p>
         <ul class="space-y-3 text-sm text-white/70">
@@ -453,6 +460,15 @@
           <li><a class="transition-colors hover:text-white" href="/industries/electrical.html">Electrical</a></li>
           <li><a class="transition-colors hover:text-white" href="/industries/landscaping.html">Landscaping</a></li>
           <li><a class="transition-colors hover:text-white" href="/industries/auto-detailing.html">Auto detailing</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mb-4 text-signal-lift">Guides</p>
+        <ul class="space-y-3 text-sm text-white/70">
+          <li><a class="transition-colors hover:text-white" href="/guides/what-is-an-ai-receptionist.html">What is an AI receptionist?</a></li>
+          <li><a class="transition-colors hover:text-white" href="/guides/how-to-forward-calls-to-an-ai-receptionist.html">How to forward calls</a></li>
+          <li><a class="transition-colors hover:text-white" href="/guides/missed-call-cost.html">Missed-call cost maths</a></li>
+          <li><a class="transition-colors hover:text-white" href="/compare/">Compare options</a></li>
         </ul>
       </div>
       <div>

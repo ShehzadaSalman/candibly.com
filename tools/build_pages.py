@@ -8,6 +8,12 @@ import re
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "tools" / "source"
 BASE = "https://www.candibly.online"
+GA_ID = "G-N5CXY9WGXW"
+ANALYTICS = (
+    f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n'
+    "  <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } "
+    f"gtag('js', new Date()); gtag('config', '{GA_ID}');</script>"
+)
 CAL = "https://cal.com/aivox-agency/15min?overlayCalendar=true"
 WA = "https://wa.me/923218835830?text=hey%2C%20can%20you%20tell%20me%20more%20about%20candibly%20%3F"
 
@@ -64,6 +70,7 @@ def head(title, desc, path, og_desc=None, extra_head=""):
   <link rel="apple-touch-icon" href="/icon.png">
   {FONTS}
   <link rel="stylesheet" href="/assets/tailwind.css">
+  {ANALYTICS}
 {extra_head}'''
 
 

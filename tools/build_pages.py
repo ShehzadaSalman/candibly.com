@@ -5,8 +5,8 @@ import html
 import re
 
 from layout import (
-    ARROW, BASE, CAL, CHECK, FOOTER_LINE, OG_IMAGE, ORG_ID, PAUSE, PLAY,
-    ROOT, UPDATED, WA, faq_list, faq_schema, shell, write, write_sitemap,
+    ARROW, BASE, CAL, CHECK, FOOTER_LINE, OG_IMAGE, ORG_ID, PAUSE, PHONE, PLAY,
+    ROOT, UPDATED, WA, faq_list, faq_schema, phone_label, shell, write, write_sitemap,
 )
 
 SOURCE = ROOT / "tools" / "source"
@@ -142,13 +142,13 @@ INDUSTRY_HOME = "\n".join(
 PROBLEMS = [
     ("01 / Nights", "The office is closed. The phone isn't.", "Emergency calls don't wait for business hours."),
     ("02 / Peak hours", "Your crew is on a job. The line keeps ringing.", "Candibly covers the gap without another hire."),
-    ("03 / Voicemail", "A message is not a booked job.", "Callers usually hang up and dial someone else."),
+    ("03 / Voicemail", "A message is not a booked job.", "Voicemail can't ask what broke, check the calendar or set a time."),
 ]
 PROBLEMS_HTML = "\n".join(
     f'''        <article class="reveal group relative bg-paper px-6 py-8 transition-colors duration-300 hover:bg-paper-2 sm:px-7">
           <span class="absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-signal transition-transform duration-300 group-hover:scale-x-100" aria-hidden="true"></span>
           <p class="label text-signal-deep">{tag}</p>
-          <h2 class="mt-3.5 max-w-[16ch] font-display text-xl font-semibold leading-[1.15] tracking-[-0.025em]">{title}</h2>
+          <h3 class="mt-3.5 max-w-[16ch] font-display text-xl font-semibold leading-[1.15] tracking-[-0.025em]">{title}</h3>
           <p class="mt-2.5 text-sm leading-relaxed text-ink-mute">{body}</p>
         </article>'''
     for tag, title, body in PROBLEMS
@@ -186,13 +186,20 @@ RECORD_HTML = "\n".join(
     for k, v in RECORD_ROWS
 )
 
+LINK = 'class="font-medium text-signal-deep underline decoration-signal/40 underline-offset-4 hover:decoration-signal"'
 FAQS = [
-    ("Do I need to change my phone number?", "No. Keep your number and forward the calls you miss: after hours, peak times, or overflow. Setup is usually done within 24–48 hours."),
-    ("Will callers know it's an AI?", "It answers like a trained dispatcher. Clear, polite and brief. You can hear a real booking call above before deciding."),
-    ("We already have a receptionist.", "Good. Candibly covers the calls she can't take: nights, weekends, and the busy stretch when everyone's on a job."),
-    ("What about emergencies?", "You set the rules. Urgent calls can be routed to your on-call tech instead of being booked as a routine visit."),
-    ("Does it work with our CRM?", "Candibly connects to common CRMs, calendars and field-service tools including ServiceTitan, Jobber, HubSpot and Salesforce."),
-    ("Is there a contract?", "No. Month-to-month, no setup fee, cancel anytime."),
+    ("How much does Candibly cost?", "You pay month to month. There is no setup fee and no contract. We don't list prices on this page yet, so book a demo or message us on WhatsApp and we'll give you a price for your call volume."),
+    ("How long does setup take?", "Usually 24 to 48 hours. You tell us your services, service area, hours, emergency policy and handoff rules, and Candibly follows them on every call."),
+    ("Do I need to change my phone number?", "No. You keep your number and forward calls to Candibly. Most shops start with the calls they miss: after hours, at peak times, or when the line is busy."),
+    ("Will callers know it's an AI?", "Some will, some won't. Play the recorded call on this page and judge how it sounds. If you want callers told at the start that they're speaking with an AI, ask us about the greeting on the demo."),
+    ("Can it handle accents and noisy lines?", "Wind, road noise and a weak signal make any call harder, for a person or an AI. No system catches every word. Before you decide, listen to the recorded call on this page, and ask us on the demo to try the kind of calls you get."),
+    ("What happens with emergency calls?", "You set the rules. Urgent calls can be routed to your on-call tech instead of being booked as a routine visit."),
+    ("What happens when the AI can't help?", "You choose the handoff rules during setup, including who gets urgent calls. For the rest, your dispatcher gets a text with the caller's details when the call ends, so a person can call back."),
+    ("Are calls recorded, and do callers have to agree?", f'Candibly keeps call records and transcripts to run the service. The rules on recording depend on where you and the caller are. <a {LINK} href="https://www.law.cornell.edu/uscode/text/18/2511">Federal law</a> generally allows it when one person on the call agrees. Some states go further: <a {LINK} href="https://codes.findlaw.com/ca/penal-code/pen-sect-632/">California</a> requires everyone on a confidential call to agree. Check the rules for your state before you go live, and ask us how consent is handled on your line.'),
+    ("Which tools does Candibly work with?", "ServiceTitan, Jobber, HubSpot, Salesforce, Calendly and WhatsApp. Tell us what you run and we'll confirm what gets saved where before you start."),
+    ("What about spam calls?", f'Forwarding your number does not filter spam, so some will come through. Your phone company may offer call blocking or labeling that works before a call is forwarded. The <a {LINK} href="https://consumer.ftc.gov/articles/how-block-unwanted-calls-0">FTC explains the options</a>. Ask us on the demo how spam calls count toward your bill.'),
+    ("We already have a receptionist. Do we need this?", "It can work alongside them. Candibly covers the calls they can't take: nights, weekends, and the busy stretch when everyone's on a job."),
+    ("Can I cancel?", "Yes, at any time. Candibly is month to month, with no contract."),
 ]
 CALC_SCRIPT = '''  <script>
     (function () {
@@ -228,18 +235,21 @@ CALC_SCRIPT = '''  <script>
     })();
   </script>'''
 
+HERO_PHONE = f'<a href="tel:{PHONE}" class="btn-ghost">Call the demo line {phone_label()}</a>\n            ' if PHONE else ""
+
 HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white">
       <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(115%_85%_at_12%_-10%,rgba(196,67,42,.18),transparent_58%)]" aria-hidden="true"></div>
       <div class="wrap relative grid items-start gap-12 py-14 lg:grid-cols-[1.05fr_.95fr] lg:gap-16 lg:py-20">
         <div class="enter">
           <p class="eyebrow-dark"><span class="eyebrow-rule"></span>Built for US home service teams</p>
-          <h1 class="display mt-6 text-[clamp(2.5rem,5.2vw,4.5rem)]">
+          <h1 class="mt-6 font-display text-[clamp(1.35rem,2vw,1.75rem)] font-semibold leading-tight tracking-[-0.025em] text-white/90">AI receptionist for home service businesses</h1>
+          <p class="display mt-4 text-[clamp(2.5rem,5.2vw,4.5rem)]">
             Your phone rings.<br>Nobody answers.<br><span class="accent text-signal-lift">That's a job gone.</span>
-          </h1>
+          </p>
           <p class="mt-6 max-w-lg text-[17px] leading-[1.65] text-white/75">Candibly picks up every inbound call, finds out what the customer needs, and books the appointment before they dial the next contractor.</p>
           <div class="mt-8 flex flex-wrap items-center gap-x-7 gap-y-4">
             <a href="{CAL}" class="btn-signal">Book a free demo {ARROW}</a>
-            <a href="#call" class="link-dark py-2">Hear a real booking call <span aria-hidden="true">↓</span></a>
+            {HERO_PHONE}<a href="#call" class="link-dark py-2">Hear a real booking call <span aria-hidden="true">↓</span></a>
           </div>
           <ul class="mt-9 flex flex-wrap items-center gap-x-6 gap-y-2.5 border-t border-white/10 pt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-white/60">
             <li>No contracts</li>
@@ -292,7 +302,17 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       </div>
     </section>
 
-    <section class="border-y border-line bg-mist" aria-label="The problem">
+    <section id="what" class="scroll-mt-24 border-b border-line">
+      <div class="wrap grid gap-6 py-14 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-16">
+        <h2 class="display text-[clamp(2rem,3.1vw,2.8rem)]">What is Candibly?</h2>
+        <p class="max-w-2xl text-lg leading-[1.65] text-ink-soft">Candibly is an AI receptionist for US home service businesses: roofing, HVAC, plumbing, electrical and landscaping companies, plus auto detailers. It answers your phone 24/7, asks callers what they need, books the visit on your calendar, texts your dispatcher a summary, and saves the details to your CRM.</p>
+      </div>
+    </section>
+
+    <section class="border-b border-line bg-mist">
+      <div class="wrap pb-8 pt-14 lg:pt-16">
+        <h2 class="display text-[clamp(2rem,3.1vw,2.8rem)]">Why home service calls get missed</h2>
+      </div>
       <div class="wrap grid gap-px bg-line sm:grid-cols-3">
 {PROBLEMS_HTML}
       </div>
@@ -302,7 +322,8 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-20">
         <div class="reveal lg:sticky lg:top-24 lg:self-start">
           <p class="eyebrow"><span class="eyebrow-rule"></span>How it works</p>
-          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">From ring to<br>booked job.</h2>
+          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">How Candibly answers and books a call</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-ink-soft">From ring to booked job.</p>
           <p class="mt-5 max-w-sm leading-relaxed text-ink-soft">One number. Three steps. Nothing for your team to operate.</p>
           <a href="#call" class="link mt-6 py-2 text-ink">Listen to one {ARROW}</a>
         </div>
@@ -316,7 +337,8 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
         <div class="reveal">
           <p class="eyebrow-dark"><span class="eyebrow-rule"></span>Structured intake</p>
-          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">Every call,<br>dispatch-ready.</h2>
+          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">What the AI receptionist writes down</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-white/90">Every call, dispatch-ready.</p>
           <p class="mt-5 max-w-md leading-relaxed text-white/75">The same fields on every call, in the same order. Your team reads the sheet before the van pulls out, not after a game of phone tag.</p>
           <ul class="mt-7 space-y-3 text-sm text-white/75">
             <li class="flex items-start gap-3">{CHECK}<span>SMS to your dispatcher the moment the call ends.</span></li>
@@ -346,8 +368,9 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       <div class="wrap grid gap-10 py-16 lg:grid-cols-[.85fr_1.15fr] lg:gap-20 lg:py-20">
         <div class="reveal">
           <p class="eyebrow"><span class="eyebrow-rule"></span>What it costs you</p>
-          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">The calls you<br>never hear about.</h2>
-          <p class="mt-5 max-w-md leading-relaxed text-ink-soft">Most missed calls never leave a message, so the loss never shows up anywhere. Move the numbers to match your shop and see what a week of lost calls looks like.</p>
+          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">What a missed call costs a home service business</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-ink-soft">The calls you never hear about.</p>
+          <p class="mt-5 max-w-md leading-relaxed text-ink-soft">A caller who hangs up without a message leaves nothing to follow up. Move the numbers to match your shop and see what a month of missed calls could add up to.</p>
           <p class="mt-7 font-mono text-[11px] uppercase tracking-[0.12em] text-ink-mute">Illustrative model · not a quote</p>
         </div>
 
@@ -390,7 +413,7 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
             <div class="mt-5 flex h-1.5 w-full overflow-hidden bg-line" aria-hidden="true">
               <div id="res-bar" class="h-full bg-signal transition-[width] duration-300"></div>
             </div>
-            <p class="mt-3 text-xs leading-relaxed text-ink-mute">Every missed call counted at your average ticket. Change one number above and the point still stands.</p>
+            <p class="mt-3 text-xs leading-relaxed text-ink-mute">This counts every missed call as one job at your average value, so treat it as a ceiling. Some callers would not have booked, and some call back.</p>
           </div>
 
           <a href="{CAL}" class="btn-signal mt-7 w-full sm:w-auto">See it answer these {ARROW}</a>
@@ -398,10 +421,11 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       </div>
     </section>
 
-    <section class="wrap py-14 lg:py-16" aria-label="Integrations">
+    <section class="wrap py-14 lg:py-16">
       <div class="flex flex-col gap-7 border-y border-line py-9 sm:flex-row sm:items-center sm:justify-between">
         <div class="max-w-xs">
           <p class="label text-signal-deep">Integrations</p>
+          <h2 class="mt-3 font-display text-xl font-semibold leading-[1.15] tracking-[-0.025em]">Works with your CRM, calendar and field-service tools</h2>
           <p class="mt-2 text-sm leading-relaxed text-ink-soft">Your calendar, CRM and field-service stack. No new system to learn.</p>
         </div>
         <ul class="grid grid-cols-3 items-center gap-x-8 gap-y-6 sm:flex sm:flex-wrap sm:justify-end sm:gap-x-10">
@@ -418,9 +442,10 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
     <section id="industries" class="scroll-mt-24 border-y border-line bg-mist">
       <div class="wrap py-16 lg:py-20">
         <div class="flex flex-wrap items-end justify-between gap-8">
-          <div>
+          <div class="max-w-3xl">
             <p class="eyebrow"><span class="eyebrow-rule"></span>Industries</p>
-            <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">Built around your trade.</h2>
+            <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">AI receptionist for roofing, HVAC, plumbing, electrical, landscaping and detailing</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-ink-soft">Built around your trade.</p>
           </div>
           <p class="max-w-sm text-sm leading-relaxed text-ink-soft">Different calls, different urgency. Candibly is trained for the work you actually do.</p>
         </div>
@@ -430,11 +455,12 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
       </div>
     </section>
 
-    <section class="wrap py-16 lg:py-20">
+    <section id="faq" class="wrap scroll-mt-24 py-16 lg:py-20">
       <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
         <div class="reveal lg:sticky lg:top-24 lg:self-start">
           <p class="eyebrow"><span class="eyebrow-rule"></span>Questions</p>
-          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">Before you hand<br>over the phone.</h2>
+          <h2 class="display mt-5 text-[clamp(2rem,3.1vw,2.8rem)]">AI receptionist FAQ</h2>
+          <p class="mt-4 font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-ink-soft">Before you hand over the phone.</p>
           <p class="mt-5 max-w-xs text-sm leading-relaxed text-ink-soft">Still deciding? Send the question on WhatsApp and get a straight answer.</p>
           <a href="{WA}" class="link-quiet mt-3 py-2 text-signal-deep">Ask on WhatsApp {ARROW}</a>
         </div>
@@ -447,8 +473,8 @@ HOME = f'''    <section class="grain relative overflow-hidden bg-ink text-white"
     <section class="grain relative overflow-hidden bg-signal text-white">
       <div class="wrap relative grid items-end gap-8 py-14 lg:grid-cols-[1.15fr_.85fr] lg:py-16">
         <div>
-          <p class="label text-white/80">Next call</p>
-          <h2 class="display mt-4 text-[clamp(2rem,3.9vw,3.4rem)]">Answer it before your competitor <span class="accent">does.</span></h2>
+          <h2 class="label text-white/90">See the AI receptionist answer your next call</h2>
+          <p class="display mt-4 text-[clamp(2rem,3.9vw,3.4rem)]">Answer it before your competitor <span class="accent">does.</span></p>
         </div>
         <div class="flex flex-wrap gap-3 lg:justify-end">
           <a href="{CAL}" class="btn-light">Book a free demo {ARROW}</a>

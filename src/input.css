@@ -345,7 +345,7 @@
   }
 
   .doc table {
-    @apply my-8 block max-w-full overflow-x-auto border-collapse border border-line text-sm;
+    @apply my-8 block max-w-full overflow-x-auto border-collapse border border-line text-sm sm:table sm:w-full;
   }
 
   .doc th {

@@ -9,6 +9,8 @@ from layout import (
     ROOT, UPDATED, WA, faq_list, faq_schema, phone_label, shell, write, write_sitemap,
 )
 from trades import TRADES, TRADES_UPDATED
+from compare import COMPARE_CARDS, COMPARE_PAGES, COMPARE_UPDATED
+from guides import GUIDE_CARDS, GUIDES, GUIDES_UPDATED
 
 SOURCE = ROOT / "tools" / "source"
 
@@ -684,6 +686,284 @@ def industry_page(slug):
                  footer_line=d.get("footer", FOOTER_LINE))
 
 
+# ---------------------------------------------------------------- compare pages
+
+
+def compare_hub():
+    cards = "\n".join(
+        f'''          <a href="/compare/{slug}" class="group flex flex-col justify-between gap-6 bg-paper p-7 transition-colors duration-300 hover:bg-ink">
+            <div>
+              <p class="label text-signal-deep transition-colors group-hover:text-signal-lift">Comparison</p>
+              <h2 class="mt-4 font-display text-2xl font-semibold tracking-[-0.025em] transition-colors group-hover:text-white">{title}</h2>
+              <p class="mt-3 text-sm leading-relaxed text-ink-soft transition-colors group-hover:text-white/75">{desc}</p>
+            </div>
+            <span class="link text-ink transition-colors group-hover:text-signal-lift">Read comparison {ARROW}</span>
+          </a>'''
+        for slug, title, desc in COMPARE_CARDS
+    )
+    guide_links = "\n".join(
+        f'''          <li class="bg-paper"><a href="/guides/{slug}" class="group flex h-full flex-col gap-2 p-6 transition-colors duration-300 hover:bg-ink">
+            <span class="font-display text-lg font-semibold tracking-[-0.02em] transition-colors group-hover:text-white">{title}</span>
+            <span class="text-sm text-ink-mute transition-colors group-hover:text-white/70">{desc}</span>
+          </a></li>'''
+        for slug, title, desc, _ in GUIDE_CARDS
+    )
+    body = f'''    <section class="grain relative overflow-hidden bg-ink text-white">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_80%_at_10%_-10%,rgba(196,67,42,.16),transparent_60%)]" aria-hidden="true"></div>
+      <div class="wrap relative py-14 lg:py-18">
+        <p class="eyebrow-dark"><span class="eyebrow-rule"></span>Compare options</p>
+        <h1 class="display mt-6 max-w-3xl text-[clamp(2.3rem,4.6vw,3.8rem)]">How Candibly compares to other ways to answer the phone</h1>
+        <p class="mt-5 max-w-2xl text-[17px] leading-[1.65] text-white/75">Every option has real trade-offs. These side-by-side comparisons show where Candibly fits and where voicemail, a live answering service, or a full-time hire wins.</p>
+      </div>
+    </section>
+
+    <section class="wrap py-16 lg:py-20">
+      <div class="grid gap-px border border-line bg-line md:grid-cols-3">
+{cards}
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-mist">
+      <div class="wrap py-14 lg:py-16">
+        <h2 class="label text-signal-deep">Practical guides</h2>
+        <ul class="mt-6 grid gap-px border border-line bg-line md:grid-cols-3">
+{guide_links}
+        </ul>
+      </div>
+    </section>
+
+    <section class="grain relative overflow-hidden bg-signal text-white">
+      <div class="wrap relative flex flex-wrap items-center justify-between gap-8 py-14 lg:py-16">
+        <div class="max-w-2xl">
+          <h2 class="display text-[clamp(1.8rem,3.4vw,3rem)]">Hear how it sounds on a real call</h2>
+          <p class="mt-3 text-white/85">Listen to the recorded call on the homepage or book a short demo to test it with your own questions.</p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="{CAL}" class="btn-light">Book a free demo {ARROW}</a>
+          <a href="/#call" class="btn-ghost border-white/50">Hear the call</a>
+        </div>
+      </div>
+    </section>'''
+    return shell(
+        body,
+        "Compare AI Receptionist Options for Contractors | Candibly",
+        "Compare Candibly with voicemail, a live answering service, and hiring a receptionist. Honest tables showing where each option wins for home service shops.",
+        "/compare/",
+        "compare",
+        crumbs=[("Compare", "/compare/")],
+    )
+
+
+def compare_page(slug):
+    d = COMPARE_PAGES[slug]
+    other_label = d["h1"].split(" vs ", 1)[1].capitalize()
+    rows = "\n".join(
+        f'''              <tr class="border-b border-line align-top last:border-0">
+                <th scope="row" class="w-1/4 px-4 py-3.5 text-left font-semibold text-ink sm:px-5">{feat}</th>
+                <td class="w-[37.5%] px-4 py-3.5 text-ink sm:px-5">{cand}</td>
+                <td class="w-[37.5%] px-4 py-3.5 text-ink-soft sm:px-5">{other}</td>
+              </tr>'''
+        for feat, cand, other in d["rows"]
+    )
+    def points(items):
+        return "\n".join(
+            f'''            <li class="border-b border-line py-4 last:border-0">
+              <h3 class="font-display text-lg font-semibold tracking-[-0.02em] text-ink">{title}</h3>
+              <p class="mt-1.5 leading-relaxed text-ink-soft">{text}</p>
+            </li>'''
+            for title, text in items
+        )
+    related = "\n".join(
+        f'''          <li class="bg-paper"><a href="/compare/{s}" class="group flex h-full flex-col gap-2 p-6 transition-colors duration-300 hover:bg-ink">
+            <span class="font-display text-lg font-semibold tracking-[-0.02em] transition-colors group-hover:text-white">{title}</span>
+            <span class="text-sm text-ink-mute transition-colors group-hover:text-white/70">{desc}</span>
+          </a></li>'''
+        for s, title, desc in COMPARE_CARDS if s != slug
+    )
+    body = f'''    <section class="grain relative overflow-hidden bg-ink text-white">
+      <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_80%_at_10%_-10%,rgba(196,67,42,.16),transparent_60%)]" aria-hidden="true"></div>
+      <div class="wrap relative py-14 lg:py-18">
+        <p class="eyebrow-dark"><span class="eyebrow-rule"></span>{d["eyebrow"]}</p>
+        <h1 class="display mt-6 max-w-4xl text-[clamp(2.3rem,4.6vw,3.8rem)]">{d["h1"]}</h1>
+        <p class="mt-5 max-w-2xl font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-white/90 sm:text-2xl">{d["sub"]}</p>
+        <p class="mt-5 max-w-2xl text-[17px] leading-[1.65] text-white/75">{d["answer"]}</p>
+        <div class="mt-8 flex flex-wrap items-center gap-6">
+          <a href="{CAL}" class="btn-signal">Book a free demo {ARROW}</a>
+          <a href="/compare/" class="link-dark py-2">All comparisons</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap py-16 lg:py-20">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>Side by side</p>
+      <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">How they compare</h2>
+      <div class="mt-8 overflow-x-auto border border-line bg-paper">
+        <table class="w-full min-w-[600px] border-collapse text-sm leading-relaxed">
+          <thead>
+            <tr class="border-b border-line bg-mist">
+              <th scope="col" class="label px-4 py-3 text-left text-ink sm:px-5">What matters</th>
+              <th scope="col" class="label px-4 py-3 text-left text-signal-deep sm:px-5">Candibly</th>
+              <th scope="col" class="label px-4 py-3 text-left text-ink sm:px-5">{other_label}</th>
+            </tr>
+          </thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="border-y border-line bg-mist">
+      <div class="wrap grid gap-12 py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Honest trade-off</p>
+          <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">{d["other_wins_h2"]}</h2>
+          <ul class="mt-6 border-t border-line">
+{points(d["other_wins"])}
+          </ul>
+        </div>
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Why shops pick Candibly</p>
+          <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">{d["candibly_wins_h2"]}</h2>
+          <ul class="mt-6 border-t border-line">
+{points(d["candibly_wins"])}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap py-16 lg:py-20">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>Bottom line</p>
+      <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">{d["fit_h2"]}</h2>
+      <div class="mt-8 grid gap-6 md:grid-cols-2">
+        <div class="border border-line bg-paper-2 p-7">
+          <p class="label text-ink-mute">{other_label}</p>
+          <p class="mt-3 leading-relaxed text-ink-soft">{d["fit_other"]}</p>
+        </div>
+        <div class="border border-line bg-paper-2 p-7">
+          <p class="label text-signal-deep">Candibly</p>
+          <p class="mt-3 leading-relaxed text-ink-soft">{d["fit_candibly"]}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-mist">
+      <div class="wrap grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-20">
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Questions</p>
+          <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">Common questions</h2>
+        </div>
+        <div class="border-t border-line">
+{faq_list(d["faqs"])}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line">
+      <div class="wrap py-14 lg:py-16">
+        <h2 class="label text-signal-deep">Other comparisons</h2>
+        <ul class="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
+{related}
+        </ul>
+      </div>
+    </section>
+
+    <section class="grain relative overflow-hidden bg-signal text-white">
+      <div class="wrap relative flex flex-wrap items-center justify-between gap-8 py-14 lg:py-16">
+        <div class="max-w-2xl">
+          <h2 class="display text-[clamp(1.8rem,3.4vw,3rem)]">{d["cta_h2"]}</h2>
+          <p class="mt-3 text-white/85">{d["cta_p"]}</p>
+        </div>
+        <a href="{CAL}" class="btn-light">Book a free demo {ARROW}</a>
+      </div>
+    </section>'''
+    return shell(
+        body,
+        d["title"],
+        d["desc"],
+        f"/compare/{slug}",
+        "compare",
+        schema=[faq_schema(d["faqs"])],
+        crumbs=[("Compare", "/compare/"), (d["name"], f"/compare/{slug}")],
+    )
+
+
+# ---------------------------------------------------------------- guide pages
+
+
+def guide_page(slug):
+    d = GUIDES[slug]
+    faq_section = ""
+    schema = [{
+        "@type": "BlogPosting",
+        "headline": d["h1"],
+        "url": BASE + f"/guides/{slug}",
+        "mainEntityOfPage": BASE + f"/guides/{slug}",
+        "image": BASE + OG_IMAGE["path"],
+        "inLanguage": "en-US",
+        "datePublished": d["date_published"],
+        "dateModified": GUIDES_UPDATED,
+        "author": {"@id": ORG_ID},
+        "publisher": {"@id": ORG_ID},
+    }]
+    if d.get("faqs"):
+        schema.append(faq_schema(d["faqs"]))
+        faq_section = f'''    <section class="border-t border-line bg-mist">
+      <div class="wrap grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-20">
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Questions</p>
+          <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">Quick answers</h2>
+        </div>
+        <div class="border-t border-line">
+{faq_list(d["faqs"])}
+        </div>
+      </div>
+    </section>'''
+    other_guides = "\n".join(
+        f'''          <li class="bg-paper"><a href="/guides/{s}" class="group flex h-full flex-col gap-2 p-6 transition-colors duration-300 hover:bg-ink">
+            <span class="label text-ink-mute transition-colors group-hover:text-signal-lift">{read_time}</span>
+            <span class="font-display text-lg font-semibold tracking-[-0.02em] transition-colors group-hover:text-white">{title}</span>
+            <span class="text-sm text-ink-mute transition-colors group-hover:text-white/70">{desc}</span>
+          </a></li>'''
+        for s, title, desc, read_time in GUIDE_CARDS if s != slug
+    )
+    body = f'''    <section class="grain relative overflow-hidden bg-ink text-white">
+      <div class="wrap relative py-14 lg:py-18">
+        <p class="eyebrow-dark"><span class="eyebrow-rule"></span>{d["eyebrow"]}</p>
+        <h1 class="display mt-6 max-w-4xl text-[clamp(2rem,4vw,3.4rem)]">{d["h1"]}</h1>
+        <p class="mt-5 max-w-2xl text-[17px] leading-[1.65] text-white/75">{d["sub"]}</p>
+        <p class="mt-5 font-mono text-[11px] uppercase tracking-[0.14em] text-white/60">{d["meta_line"]}</p>
+      </div>
+    </section>
+    <article class="wrap doc py-14 lg:py-18">
+      <p class="muted"><a href="/compare/">← Compare options</a></p>
+      {d["body"]}
+      <div class="mt-14 flex flex-wrap items-center gap-6 border-t border-line pt-9">
+        <a href="{CAL}" class="btn-signal">Book a free demo {ARROW}</a>
+        <a href="/#call" class="link-quiet">Hear a real booking call</a>
+      </div>
+    </article>
+{faq_section}
+    <section class="border-t border-line">
+      <div class="wrap py-14 lg:py-16">
+        <h2 class="label text-signal-deep">More guides</h2>
+        <ul class="mt-6 grid gap-px border border-line bg-line md:grid-cols-2">
+{other_guides}
+        </ul>
+      </div>
+    </section>'''
+    return shell(
+        body,
+        d["title"],
+        d["desc"],
+        f"/guides/{slug}",
+        "",
+        og_type="article",
+        schema=schema,
+        crumbs=[("Guides", "/guides/what-is-an-ai-receptionist.html"), (d["name"], f"/guides/{slug}")],
+    )
+
+
 # ---------------------------------------------------------------- blog pages
 
 BLOG_INDEX = f'''    <section class="wrap py-14 lg:py-18">
@@ -870,6 +1150,11 @@ def main():
                               schema=HOME_SCHEMA))
     for slug in TRADES:
         write("industries/" + slug, industry_page(slug), TRADES_UPDATED)
+    write("compare/index.html", compare_hub(), COMPARE_UPDATED)
+    for slug in COMPARE_PAGES:
+        write("compare/" + slug, compare_page(slug), COMPARE_UPDATED)
+    for slug in GUIDES:
+        write("guides/" + slug, guide_page(slug), GUIDES_UPDATED)
     write("blog.html", shell(BLOG_INDEX, "AI Receptionist Blog for Home Service Teams | Candibly",
                              "Plain-English articles for contractors on AI receptionists, missed calls and booking more jobs, written for HVAC, plumbing, electrical and other trades.", "/blog.html", "blog", crumbs=[("Blog", "/blog.html")]))
     write("blog-silent-revolution.html", blog_article())

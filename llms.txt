@@ -11,7 +11,7 @@ Key facts:
 - Businesses keep their existing phone number and forward the calls they miss (after hours, peak times or overflow). Setup usually takes 24–48 hours.
 - Urgent calls can be routed to an on-call technician instead of being booked as a routine visit.
 - Month-to-month pricing with no contract and no setup fee. Cancel anytime.
-- Book a demo: https://cal.com/aivox-agency/15min
+- Book a demo: https://cal.com/candibly/15min
 
 ## Main pages
 
@@ -26,6 +26,19 @@ Key facts:
 - [Electrical](https://www.candibly.online/industries/electrical.html): Safety-sensitive requests, outages, panels, lighting and EV charger installs
 - [Landscaping](https://www.candibly.online/industries/landscaping.html): New project estimates, recurring maintenance, irrigation and seasonal work
 - [Auto Detailing](https://www.candibly.online/industries/auto-detailing.html): Mobile detailing, ceramic coating, paint correction bookings, quotes and reschedules
+
+## Compare
+
+- [Compare options](https://www.candibly.online/compare/): Side-by-side comparisons of Candibly against voicemail, live answering services, and hiring a receptionist
+- [Candibly vs voicemail](https://www.candibly.online/compare/candibly-vs-voicemail.html): Where voicemail is enough and where an AI receptionist books more urgent jobs
+- [Candibly vs a live answering service](https://www.candibly.online/compare/candibly-vs-answering-service.html): Human judgment and published per-call pricing compared with 24/7 AI intake
+- [Candibly vs hiring a receptionist](https://www.candibly.online/compare/candibly-vs-receptionist.html): Full-time office work versus after-hours and overflow phone coverage
+
+## Guides
+
+- [What is an AI receptionist?](https://www.candibly.online/guides/what-is-an-ai-receptionist.html): Plain-English overview of how AI receptionists work and what to check before buying
+- [How to forward calls to an AI receptionist](https://www.candibly.online/guides/how-to-forward-calls-to-an-ai-receptionist.html): Conditional vs unconditional forwarding, verified Verizon and Google Voice steps, and a test checklist
+- [How the missed-call cost calculator works](https://www.candibly.online/guides/missed-call-cost.html): Exact maths and assumptions behind the homepage calculator, and why the result is a ceiling
 
 ## Blog
 

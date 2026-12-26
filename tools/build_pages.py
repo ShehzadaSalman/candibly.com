@@ -5,9 +5,10 @@ import html
 import re
 
 from layout import (
-    ARROW, BASE, CAL, CHECK, FOOTER_LINE, OG_IMAGE, ORG_ID, PAUSE, PHONE, PLAY,
+    ARROW, BASE, CAL, CHECK, FOOTER_LINE, LIVE, OG_IMAGE, ORG_ID, PAUSE, PHONE, PLAY,
     ROOT, UPDATED, WA, faq_list, faq_schema, phone_label, shell, write, write_sitemap,
 )
+from trades import TRADES, TRADES_UPDATED
 
 SOURCE = ROOT / "tools" / "source"
 
@@ -489,88 +490,181 @@ def between(source, start, end):
     return source[i:j if j >= 0 else len(source)]
 
 
-def industry_data(path):
-    s = source_text(path)
-    eyebrow = clean(between(s, '<div class="eyebrow">', "</div>"))
-    h1 = clean(between(s, "<h1>", "</h1>"))
-    block = between(s, "<h1>", "</section>")
-    p = re.search(r"<p>(.*?)</p>", block, re.S)
-    intro = clean(p.group(1)) if p else ""
-    panel = between(s, '<div class="hero-panel">', "</ul>")
-    calls = [clean(x) for x in re.findall(r"<li>(.*?)</li>", panel, re.S)]
-    pos = s.find('<div class="section-head">')
-    head_block = s[pos:pos + 1400] if pos >= 0 else ""
-    h2 = clean(between(head_block, "<h2>", "</h2>")) or "Why it matters"
-    p2 = re.search(r"<p>(.*?)</p>", head_block, re.S)
-    why = clean(p2.group(1)) if p2 else ""
-    cards = [(clean(a), clean(b)) for a, b in re.findall(r'<article class="card"><h3>(.*?)</h3><p>(.*?)</p></article>', s, re.S)]
-    checks = [clean(x) for x in re.findall(r"<p>(.*?)</p>", between(s, '<div class="check-grid">', "</div>"), re.S)]
-    cta_block = between(s, '<section class="cta">', "</section>")
-    cta_h2 = clean(between(cta_block, "<h2>", "</h2>"))
-    cta_p = clean(between(cta_block, "<p>", "</p>"))
-    return dict(eyebrow=eyebrow, h1=h1, intro=intro, calls=calls, h2=h2, why=why,
-                cards=cards, checks=checks, cta_h2=cta_h2, cta_p=cta_p)
+def related_links(slug):
+    """The other five trades, plus the call library and pricing once they are live."""
+    links = [(f'AI receptionist for {TRADES[s]["h1"].split(" for ")[1]}', f"/industries/{s}", desc)
+             for _, s, desc in INDUSTRY_HOME_DATA if s != slug]
+    if LIVE["calls"]:
+        links.append(("Hear real calls", "/calls/", "Recorded calls with transcripts"))
+    if LIVE["pricing"]:
+        links.append(("Pricing", "/pricing.html", "Plans and what a minute costs"))
+    return links
 
 
-def industry_page(d, slug):
+def industry_page(slug):
+    d = TRADES[slug]
+    jump = "\n".join(
+        f'            <li class="border-b border-white/10 last:border-0"><a href="#call-{i}" class="flex items-start gap-3 py-3 transition-colors hover:text-white"><span class="mt-2 size-1 shrink-0 bg-signal-lift" aria-hidden="true"></span><span>{title}</span></a></li>'
+        for i, (title, _) in enumerate(d["calls"], 1)
+    )
     calls = "\n".join(
-        f'            <li class="flex items-start gap-3 border-b border-white/10 py-3 last:border-0"><span class="mt-2 size-1 shrink-0 bg-signal-lift" aria-hidden="true"></span><span>{html.escape(c)}</span></li>'
-        for c in d["calls"]
+        f'''          <li id="call-{i}" class="grid scroll-mt-24 gap-2 border-b border-line py-6 sm:grid-cols-[3.5rem_1fr] sm:gap-6">
+            <span class="label pt-1.5 text-ink-mute">0{i}</span>
+            <div>
+              <h3 class="font-display text-xl font-semibold tracking-[-0.025em]">{title}</h3>
+              <p class="mt-2 max-w-xl leading-relaxed text-ink-soft">{text}</p>
+            </div>
+          </li>''' for i, (title, text) in enumerate(d["calls"], 1)
     )
-    cards = "\n".join(
-        f'''            <div class="border-t border-line pt-5">
-              <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">{html.escape(t)}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-ink-soft">{html.escape(b)}</p>
-            </div>''' for t, b in d["cards"]
+    rows = "\n".join(
+        f'''              <tr class="border-b border-line align-top last:border-0">
+                <th scope="row" class="w-1/2 px-4 py-3.5 text-left font-semibold text-ink sm:px-5">{q}</th>
+                <td class="px-4 py-3.5 text-ink-soft sm:px-5">{why}</td>
+              </tr>''' for q, why in d["intake"]
     )
-    checks = "\n".join(
-        f'''            <li class="flex items-start gap-3 border-b border-line py-3.5 text-sm text-ink-soft">{CHECK}<span>{html.escape(c)}</span></li>''' for c in d["checks"]
+
+    def rules(items):
+        return "\n".join(
+            f'            <li class="flex items-start gap-3 border-b border-line py-3 text-ink-soft last:border-0">{CHECK}<span>{item}</span></li>'
+            for item in items)
+
+    season = "\n".join(f'          <p class="text-lg leading-[1.65] text-ink-soft">{p}</p>' for p in d["season"])
+    message = "\n".join(
+        f'''            <div class="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 px-5 py-3 sm:grid-cols-[8rem_1fr]">
+              <dt class="font-mono text-[11px] uppercase tracking-[0.12em] text-white/55">{k}</dt>
+              <dd class="text-right font-mono text-[13px] text-white sm:text-sm">{v}</dd>
+            </div>''' for k, v in d["message"]
     )
+    related = "\n".join(
+        f'''          <li class="bg-paper"><a href="{href}" class="group flex h-full flex-col gap-2 p-6 transition-colors duration-300 hover:bg-ink">
+            <span class="font-display text-lg font-semibold tracking-[-0.02em] transition-colors group-hover:text-white">{name}</span>
+            <span class="text-sm text-ink-mute transition-colors group-hover:text-white/70">{desc}</span>
+          </a></li>''' for name, href, desc in related_links(slug)
+    )
+    h2 = 'class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]"'
     body = f'''    <section class="grain relative overflow-hidden bg-ink text-white">
       <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(110%_80%_at_10%_-10%,rgba(196,67,42,.16),transparent_60%)]" aria-hidden="true"></div>
       <div class="wrap relative grid gap-12 py-14 lg:grid-cols-[1.1fr_.9fr] lg:py-18">
         <div class="enter">
-          <p class="eyebrow-dark"><span class="eyebrow-rule"></span>{html.escape(d["eyebrow"])}</p>
-          <h1 class="display mt-6 text-[clamp(2.3rem,4.6vw,3.8rem)]">{html.escape(d["h1"])}</h1>
-          <p class="mt-6 max-w-xl text-[17px] leading-[1.65] text-white/75">{html.escape(d["intro"])}</p>
+          <p class="eyebrow-dark"><span class="eyebrow-rule"></span>{d["name"]}</p>
+          <h1 class="display mt-6 text-[clamp(2.3rem,4.6vw,3.8rem)]">{d["h1"]}</h1>
+          <p class="mt-5 max-w-xl font-display text-xl font-semibold leading-snug tracking-[-0.025em] text-white/90 sm:text-2xl">{d["sub"]}</p>
+          <p class="mt-5 max-w-xl text-[17px] leading-[1.65] text-white/75">{d["answer"]}</p>
           <div class="mt-8 flex flex-wrap items-center gap-6">
             <a href="{CAL}" class="btn-signal">Book a free demo {ARROW}</a>
             <a href="/#call" class="link-dark py-2">Hear a real call <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        <div class="enter border border-white/15 bg-[#16222e] p-6 sm:p-7" style="--d:140ms">
-          <p class="label text-signal-lift">Common calls Candibly handles</p>
+        <div class="enter self-start border border-white/15 bg-[#16222e] p-6 sm:p-7" style="--d:140ms">
+          <p class="label text-signal-lift">Common calls</p>
           <ul class="mt-4 font-mono text-sm text-white/80">
-{calls}
+{jump}
           </ul>
         </div>
       </div>
     </section>
 
     <section class="wrap py-16 lg:py-20">
-      <div class="grid gap-10 lg:grid-cols-[1fr_1fr] lg:gap-20">
+      <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
         <div class="lg:sticky lg:top-24 lg:self-start">
-          <p class="eyebrow"><span class="eyebrow-rule"></span>Why it matters</p>
-          <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">{html.escape(d["h2"])}</h2>
+          <p class="eyebrow"><span class="eyebrow-rule"></span>The calls</p>
+          <h2 {h2}>{d["calls_h2"]}</h2>
         </div>
-        <div>
-          <p class="text-lg leading-[1.65] text-ink-soft">{html.escape(d["why"])}</p>
-          <div class="mt-10 grid gap-8 sm:grid-cols-2">
-{cards}
-          </div>
-        </div>
+        <ol class="border-t border-line">
+{calls}
+        </ol>
       </div>
     </section>
 
     <section class="border-y border-line bg-mist">
-      <div class="wrap grid gap-10 py-16 lg:grid-cols-2 lg:gap-20 lg:py-20">
+      <div class="wrap grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-20">
         <div>
-          <p class="eyebrow"><span class="eyebrow-rule"></span>Workflows</p>
-          <h2 class="display mt-5 text-[clamp(1.9rem,3vw,2.6rem)]">Trained on the jobs you actually get.</h2>
-          <p class="mt-5 max-w-md leading-relaxed text-ink-soft">Tell us your service area, services, emergency policy and handoff rules. Candibly follows them on every call.</p>
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Intake</p>
+          <h2 {h2}>{d["intake_h2"]}</h2>
+          <p class="mt-5 max-w-md leading-relaxed text-ink-soft">{d["intake_intro"]}</p>
         </div>
-        <ul class="border-t border-line">
-{checks}
+        <div class="border border-line bg-paper">
+          <table class="w-full border-collapse text-sm leading-relaxed">
+            <thead>
+              <tr class="border-b border-line">
+                <th scope="col" class="label px-4 py-3 text-left text-signal-deep sm:px-5">Question</th>
+                <th scope="col" class="label px-4 py-3 text-left text-signal-deep sm:px-5">Why ask it</th>
+              </tr>
+            </thead>
+            <tbody>
+{rows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap py-16 lg:py-20">
+      <p class="eyebrow"><span class="eyebrow-rule"></span>Routing</p>
+      <h2 {h2}>{d["route_h2"]}</h2>
+      <div class="mt-10 grid gap-10 sm:grid-cols-2 lg:gap-20">
+        <div>
+          <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">Treat as urgent</h3>
+          <ul class="mt-3 border-t border-line">
+{rules(d["urgent"])}
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-display text-lg font-semibold tracking-[-0.02em]">Book as routine</h3>
+          <ul class="mt-3 border-t border-line">
+{rules(d["routine"])}
+          </ul>
+        </div>
+      </div>
+      <p class="mt-8 max-w-3xl leading-relaxed text-ink-soft">{d["route_note"]}</p>
+    </section>
+
+    <section class="border-t border-line bg-mist">
+      <div class="wrap grid gap-10 py-16 lg:grid-cols-[.8fr_1.2fr] lg:gap-20 lg:py-20">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Busy seasons</p>
+          <h2 {h2}>{d["season_h2"]}</h2>
+        </div>
+        <div class="space-y-5">
+{season}
+        </div>
+      </div>
+    </section>
+
+    <section class="grain relative overflow-hidden bg-steel text-white">
+      <div class="wrap grid items-center gap-12 py-16 lg:grid-cols-2 lg:gap-16 lg:py-20">
+        <div>
+          <p class="eyebrow-dark"><span class="eyebrow-rule"></span>After the call</p>
+          <h2 {h2}>{d["receive_h2"]}</h2>
+          <p class="mt-5 max-w-md leading-relaxed text-white/75">{d["receive"]}</p>
+        </div>
+        <figure class="relative m-0 border border-white/15 bg-ink/70">
+          <p class="label border-b border-white/10 px-5 py-3.5 text-signal-lift">Text to your team</p>
+          <dl class="divide-y divide-white/10">
+{message}
+          </dl>
+          <figcaption class="border-t border-white/10 px-5 py-3 text-[11px] leading-relaxed text-white/55">Made-up example, not a real customer.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wrap py-16 lg:py-20">
+      <div class="grid gap-10 lg:grid-cols-[.8fr_1.2fr] lg:gap-20">
+        <div class="lg:sticky lg:top-24 lg:self-start">
+          <p class="eyebrow"><span class="eyebrow-rule"></span>Questions</p>
+          <h2 {h2}>{d["faq_h2"]}</h2>
+        </div>
+        <div class="border-t border-line">
+{faq_list(d["faqs"])}
+        </div>
+      </div>
+    </section>
+
+    <section class="border-t border-line bg-mist">
+      <div class="wrap py-14 lg:py-16">
+        <h2 class="label text-signal-deep">Other trades</h2>
+        <ul class="mt-6 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-5">
+{related}
         </ul>
       </div>
     </section>
@@ -578,45 +672,17 @@ def industry_page(d, slug):
     <section class="grain relative overflow-hidden bg-signal text-white">
       <div class="wrap relative flex flex-wrap items-center justify-between gap-8 py-14 lg:py-16">
         <div class="max-w-2xl">
-          <h2 class="display text-[clamp(1.8rem,3.4vw,3rem)]">{html.escape(d["cta_h2"])}</h2>
-          <p class="mt-3 text-white/85">{html.escape(d["cta_p"])}</p>
+          <h2 class="display text-[clamp(1.8rem,3.4vw,3rem)]">{d["cta_h2"]}</h2>
+          <p class="mt-3 text-white/85">{d["cta_p"]}</p>
         </div>
         <a href="{CAL}" class="btn-light">Schedule a demo {ARROW}</a>
       </div>
     </section>'''
-    meta = INDUSTRIES[slug]
-    return shell(body, meta["title"], meta["desc"], f"/industries/{slug}", "industries",
-                 crumbs=[(meta["name"], f"/industries/{slug}")],
-                 footer_line=meta.get("footer", FOOTER_LINE))
+    return shell(body, d["title"], d["desc"], f"/industries/{slug}", "industries",
+                 schema=[faq_schema(d["faqs"])],
+                 crumbs=[(d["name"], f"/industries/{slug}")],
+                 footer_line=d.get("footer", FOOTER_LINE))
 
-
-INDUSTRIES = {
-    "roofing.html": dict(
-        name="Roofing",
-        title="AI Receptionist for Roofing Contractors | Candibly",
-        desc="Candibly answers roofing calls day and night, asks about the leak or storm damage, and books the estimate while your crew is still up on the roof."),
-    "hvac.html": dict(
-        name="HVAC",
-        title="AI Receptionist for HVAC Companies, 24/7 | Candibly",
-        desc="Candibly answers HVAC calls 24/7, takes down the system, the problem and the urgency, and books the repair or tune-up straight onto your calendar."),
-    "plumbing.html": dict(
-        name="Plumbing",
-        title="AI Receptionist for Plumbing Contractors | Candibly",
-        desc="Candibly answers plumbing calls day and night, sorts a burst pipe from a slow drain, and books the visit or alerts your on-call plumber by the rules."),
-    "electrical.html": dict(
-        name="Electrical",
-        title="AI Receptionist for Electrical Contractors | Candibly",
-        desc="Candibly answers calls for electricians 24/7, flags the ones that sound unsafe, and books panel, lighting and EV charger work onto your calendar."),
-    "landscaping.html": dict(
-        name="Landscaping",
-        title="AI Receptionist for Landscaping Companies | Candibly",
-        desc="Candibly answers landscaping and lawn care calls while your crews are outside, takes the property details, and books estimates on your calendar."),
-    "auto-detailing.html": dict(
-        name="Auto detailing",
-        title="AI Receptionist for Auto Detailing Shops | Candibly",
-        desc="Candibly answers detailing calls while your hands are on a car, asks about the vehicle and the package, and books the job in the shop or on the road.",
-        footer="An AI receptionist for US auto detailers. Shop and mobile bookings answered, qualified and scheduled, evenings and weekends included."),
-}
 
 # ---------------------------------------------------------------- blog pages
 
@@ -802,8 +868,8 @@ def main():
                               "Candibly is an AI receptionist for US home service businesses. It answers calls 24/7, takes the job details, books the visit and texts your dispatcher.",
                               "/", "home", PLAYER_SCRIPT + "\n" + CALC_SCRIPT,
                               schema=HOME_SCHEMA))
-    for slug in INDUSTRIES:
-        write("industries/" + slug, industry_page(industry_data("industries/" + slug), slug))
+    for slug in TRADES:
+        write("industries/" + slug, industry_page(slug), TRADES_UPDATED)
     write("blog.html", shell(BLOG_INDEX, "AI Receptionist Blog for Home Service Teams | Candibly",
                              "Plain-English articles for contractors on AI receptionists, missed calls and booking more jobs, written for HVAC, plumbing, electrical and other trades.", "/blog.html", "blog", crumbs=[("Blog", "/blog.html")]))
     write("blog-silent-revolution.html", blog_article())

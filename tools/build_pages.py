@@ -1097,7 +1097,7 @@ def doc_from_fragment(fragment):
     return "\n      ".join(out)
 
 
-def legal_page(path, title, desc):
+def legal_page(path, title, desc, robots="index,follow"):
     s = source_text(path)
     fragment = between(s, "<main", "</main>")
     fragment = fragment[fragment.find(">") + 1:]
@@ -1118,7 +1118,7 @@ def legal_page(path, title, desc):
       </div>
     </article>'''
     return shell(body, title, desc, f"/{path}", "security" if path == "security.html" else "",
-                 crumbs=[(title.split(":")[0].split(" for ")[0], f"/{path}")])
+                 crumbs=[(title.split(":")[0].split(" for ")[0], f"/{path}")], robots=robots)
 
 
 NOT_FOUND = f'''    <section class="wrap py-24 text-center sm:py-32">
@@ -1160,6 +1160,12 @@ def main():
     write("blog-silent-revolution.html", blog_article())
     for path, (title, desc) in LEGAL.items():
         write(path, legal_page(path, title, desc), LEGAL_UPDATED)
+    # Public but unlisted: noindex keeps it out of search and the sitemap. Do not
+    # block it in robots.txt, or crawlers never see the noindex tag.
+    write("clinic-demo-privacy.html", legal_page(
+        "clinic-demo-privacy.html", "WhatsApp Clinic Assistant Privacy Policy | Candibly",
+        "How the Candibly WhatsApp clinic assistant demo collects, uses, shares and deletes your information.",
+        robots="noindex"))
     write("404.html", shell(NOT_FOUND, "Page not found | Candibly", "That page isn't available.", "/404.html",
                             robots="noindex,follow"))
     write_sitemap()
